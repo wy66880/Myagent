@@ -51,6 +51,14 @@ CHECKLIST_BLOCKS = [
     "- **证据范围**:",
 ]
 
+FORBIDDEN_SECTIONS = (
+    ("## 核心内容", "## 知识主体"),
+    ("## 相关知识元", "## 关系"),
+    ("## 在层级体系中的位置", "frontmatter 的 primary_* 与 topic_memberships"),
+    ("## 参考文献", "frontmatter 的 sources"),
+    ("## 定义", "## 描述 或 ## 知识主体"),
+)
+
 CORRUPTION_PATTERNS = [
     (re.compile(r"�"), "replacement character U+FFFD（疑似编码损坏）"),
     (re.compile(r"[鍩锛銆鐨绋]"), "常见 mojibake 汉字片段（疑似 UTF-8/GBK 解码损坏）"),
@@ -129,6 +137,30 @@ def check_missing_sections(files: list[Path]) -> list[dict]:
             findings.append({
                 "file": path.relative_to(BASE).as_posix(),
                 "issue": "缺少 '## 验证状态' 区块",
+            })
+    return findings
+
+
+def check_forbidden_sections(files: list[Path]) -> list[dict]:
+    findings: list[dict] = []
+    for path in files:
+        text = read_text(path)
+        body = extract_body(text)
+        body_line_offset = text[: len(text) - len(body)].count("\n")
+        seen: set[str] = set()
+        for old, new in FORBIDDEN_SECTIONS:
+            if old in seen:
+                continue
+            name = old.removeprefix("##").strip()
+            match = re.search(rf"^##\s*{re.escape(name)}\s*$", body, re.MULTILINE)
+            if not match:
+                continue
+            seen.add(old)
+            line = body_line_offset + body[: match.start()].count("\n") + 1
+            findings.append({
+                "file": path.relative_to(BASE).as_posix(),
+                "issue": f"正文出现已废弃节 '{old}'，应改为 '{new}'",
+                "line": line,
             })
     return findings
 
@@ -420,6 +452,7 @@ def run_all_checks(files: list[Path]) -> dict[str, list[dict]]:
     results["english_headings"] = check_english_headings(files)
     results["placeholder_content"] = check_placeholder_content(files)
     results["fm_body_verify_conflict"] = check_fm_body_verify_conflict(files)
+    results["forbidden_sections"] = check_forbidden_sections(files)
     results["type_summary"] = [{"type": k, "count": v} for k, v in type_summary(files).items()]
 
     return results
@@ -445,10 +478,11 @@ def get_content_quality_summary() -> dict:
         "english_headings": len(results.get("english_headings", [])),
         "placeholder_content": len(results.get("placeholder_content", [])),
         "fm_body_verify_conflict": len(results.get("fm_body_verify_conflict", [])),
+        "forbidden_sections_warnings": len(results.get("forbidden_sections", [])),
         "total_files": len(files),
         "total_findings": sum(
             len(v) for k, v in results.items()
-            if k != "type_summary" and isinstance(v, list)
+            if k not in {"type_summary", "forbidden_sections"} and isinstance(v, list)
         ),
     }
 
@@ -471,7 +505,10 @@ def main():
     print(f"审查范围: {len(all_files)} 个知识元", file=sys.stderr)
     results = run_all_checks(all_files)
 
-    total_findings = sum(len(v) for k, v in results.items() if k != "type_summary" and isinstance(v, list))
+    total_findings = sum(
+        len(v) for k, v in results.items()
+        if k not in {"type_summary", "forbidden_sections"} and isinstance(v, list)
+    )
 
     if args.summary:
         summary = {
@@ -492,6 +529,7 @@ def main():
                 "english_headings": len(results.get("english_headings", [])),
                 "placeholder_content": len(results.get("placeholder_content", [])),
                 "fm_body_verify_conflict": len(results.get("fm_body_verify_conflict", [])),
+                "forbidden_sections_warnings": len(results.get("forbidden_sections", [])),
                 "total_files": len(all_files),
                 "total_findings": total_findings,
             }
@@ -528,6 +566,7 @@ def main():
                 "english_headings": "英文 section 标题",
                 "placeholder_content": "占位内容",
                 "fm_body_verify_conflict": "FM-正文验证矛盾",
+                "forbidden_sections": "已废弃节名（警告，不阻断）",
             }.get(category, category)
 
             print(f"\n## {cat_label} ({len(findings)} 项)")

@@ -63,6 +63,47 @@ class DeterministicContentIntegrityTests(unittest.TestCase):
 
         self.assertEqual(len(results["placeholder_content"]), 1)
 
+    def write_body(self, root: Path, body: str) -> Path:
+        path = root / "04-knowledge" / "units" / "terms" / "synthetic.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            "---\ntitle: 测试对象（Test Object）\nname_en: Test Object\ntype: term\n---\n" + body,
+            encoding="utf-8",
+        )
+        return path
+
+    def test_forbidden_section_reports_migration_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = self.write_body(root, "\n## 描述\n\n说明\n\n## 核心内容\n\n内容\n")
+            with patch.object(audit_content_quality, "BASE", root):
+                findings = audit_content_quality.check_forbidden_sections([unit])
+
+        self.assertEqual(len(findings), 1)
+        self.assertIn("## 知识主体", findings[0]["issue"])
+        self.assertIsInstance(findings[0]["line"], int)
+
+    def test_current_sections_are_not_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = self.write_body(
+                root,
+                "\n## 描述\n\n说明\n\n## 知识主体\n\n内容\n\n## 来源语境\n\n语境\n\n## 关系\n\n无。\n",
+            )
+            with patch.object(audit_content_quality, "BASE", root):
+                findings = audit_content_quality.check_forbidden_sections([unit])
+
+        self.assertEqual(findings, [])
+
+    def test_prose_mention_is_not_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = self.write_body(root, "\n## 描述\n\n旧的 ## 核心内容 节已移除。\n")
+            with patch.object(audit_content_quality, "BASE", root):
+                findings = audit_content_quality.check_forbidden_sections([unit])
+
+        self.assertEqual(findings, [])
+
 
 if __name__ == "__main__":
     unittest.main()
