@@ -1,0 +1,64 @@
+{
+  "processing_profile": "compact-v4",
+  "doc_id": "web-2026-prehistory-ch1",
+  "fingerprint_mode": "text_crlf_to_lf_v1",
+  "source_assets": [
+    {
+      "path": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+      "sha256": "sha256:b3044e8f5ee828bd94be95fc3a01db76b6e8c11b23de12be4dcd44c3fb7b6438",
+      "role": "primary_text",
+      "language": "zh",
+      "original_path": "C:\\Users\\ASUS\\MinerU\\5第1章史前时代(1).pdf-17c0326b-8bc2-498a-8010-80683ce10ab1\\MinerU_markdown_202611241705552_ee9381dc.md"
+    }
+  ],
+  "input_fingerprint": "sha256:4654c741a6420012fa74482053d88b768a16292026cc3d83c03f871f26a916ce",
+  "processing_scope": {
+    "mode": "full_asset",
+    "assets": [
+      "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md"
+    ]
+  },
+  "coverage": {
+    "source_blocks_total": 16,
+    "source_blocks_reviewed": 16,
+    "unread_blocks": 0,
+    "blocks_without_candidate_review": 0,
+    "scope_assets_total": 1,
+    "scope_assets_reviewed": 1,
+    "scope_lines_total": 145,
+    "scope_lines_reviewed": 145
+  },
+  "candidate_counts": {
+    "total": 24,
+    "by_knowledge_match": {
+      "novel": 23,
+      "undetermined": 1
+    },
+    "by_candidate_type": {
+      "unit": 20,
+      "claim": 4
+    }
+  },
+  "status": "completed",
+  "semantic_acceptance": {
+    "reread_status": "accepted_with_findings",
+    "reviewer_kind": "agent",
+    "reviewer_id": "claude-code",
+    "reviewed_at": "2026-11-24T00:00:00Z",
+    "source_version": "sha256:4654c741a6420012fa74482053d88b768a16292026cc3d83c03f871f26a916ce",
+    "omission_count": 0,
+    "acceptance_boundary": "逐行复读 1–145 行、7 个二级标题、6 张图与图注；覆盖 source blocks 与候选召回；不含正式 KU 写回与外部事实验证"
+  },
+  "output_hashes": {
+    "source-map.jsonl": "sha256:8e04e81503fc3aee798b76cff6c4be1058cc553a0ac1a7a7c929ac80b060ac50",
+    "semantic-units.jsonl": "sha256:44b027612ff8523cdf4366a695fe600cee6edf6ffb515601b02ac8f4c55b3a33",
+    "candidate-ledger.jsonl": "sha256:c9d501d4ea9f0074e1d678f7995248e3a5c0a129ded5b1e7f3b6a4286e05306e",
+    "summary.md": "sha256:074c94f671f460bb9b202b1fa29a74efe96afbbfff95109b14fdbbc3244f29e4"
+  },
+  "baseline": {
+    "doc_id": "web-2026-prehistory-ch1",
+    "source_fingerprint": "sha256:4654c741a6420012fa74482053d88b768a16292026cc3d83c03f871f26a916ce",
+    "source_scope": "single MinerU Markdown; full.md, PDF and image assets excluded from processing_scope",
+    "created_at": "2026-11-24"
+  }
+}
