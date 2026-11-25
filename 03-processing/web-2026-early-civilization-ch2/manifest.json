@@ -1,0 +1,67 @@
+{
+  "processing_profile": "compact-v4",
+  "doc_id": "web-2026-early-civilization-ch2",
+  "fingerprint_mode": "text_crlf_to_lf_v1",
+  "source_assets": [
+    {
+      "path": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+      "sha256": "sha256:cd90e58486560c4313583a57e90e0a2c5b111f22317fbd2a528ca4518e913ae8",
+      "role": "primary_text",
+      "language": "zh",
+      "original_path": "C:\\Users\\ASUS\\MinerU\\6第2章早期文明.pdf-5f5e1922-205f-4d7c-8ecd-50de37703643\\MinerU_markdown_202611251519326_412f7187.md"
+    }
+  ],
+  "input_fingerprint": "sha256:4cbcc472392cf1335e6eb828d3af09c32fa65eaae3f5837209a125a38c066fdf",
+  "processing_scope": {
+    "mode": "full_asset",
+    "assets": [
+      "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md"
+    ]
+  },
+  "coverage": {
+    "source_blocks_total": 22,
+    "source_blocks_reviewed": 22,
+    "unread_blocks": 0,
+    "blocks_without_candidate_review": 0,
+    "scope_assets_total": 1,
+    "scope_assets_reviewed": 1,
+    "scope_lines_total": 368,
+    "scope_lines_reviewed": 368
+  },
+  "candidate_counts": {
+    "total": 66,
+    "by_knowledge_match": {
+      "novel": 65,
+      "existing_target": 0,
+      "potential_duplicate": 0,
+      "potential_conflict": 0,
+      "undetermined": 1
+    },
+    "by_candidate_type": {
+      "unit": 53,
+      "claim": 13
+    }
+  },
+  "status": "completed",
+  "semantic_acceptance": {
+    "reread_status": "accepted_with_findings",
+    "reviewer_kind": "agent",
+    "reviewer_id": "claude-code",
+    "reviewed_at": "2026-11-25T00:00:00Z",
+    "source_version": "sha256:4cbcc472392cf1335e6eb828d3af09c32fa65eaae3f5837209a125a38c066fdf",
+    "omission_count": 0,
+    "acceptance_boundary": "逐行复读 1-368 行、12 个二级标题、11 张图注与 6 处跨页断句；覆盖 source blocks 与候选召回；不含正式 KU 写回与外部事实验证"
+  },
+  "output_hashes": {
+    "source-map.jsonl": "sha256:391d6f06ef22bd3e3e5b23013f65040fddeda26561d65afbbbe7207f771f8987",
+    "semantic-units.jsonl": "sha256:fe55c9bb349c34016fc444ef0d81bb6323a92ba1d92c9d7c3239e97b79d6e3e1",
+    "candidate-ledger.jsonl": "sha256:ba2263002c6a4453ad27d1e0f94ef711a54d91ef2a9a48e010b94fb71eedb603",
+    "summary.md": "sha256:4a18669d66a39e926c1eee2ac18035a953f875422d0c1c5292158acbe2536834"
+  },
+  "baseline": {
+    "doc_id": "web-2026-early-civilization-ch2",
+    "source_fingerprint": "sha256:4cbcc472392cf1335e6eb828d3af09c32fa65eaae3f5837209a125a38c066fdf",
+    "source_scope": "single MinerU Markdown; full.md, PDF and image assets excluded from processing_scope",
+    "created_at": "2026-11-25"
+  }
+}
