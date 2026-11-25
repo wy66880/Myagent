@@ -73,7 +73,7 @@ description: >
 - 新来源包使用 `compact-v4`，即上述五类工件；`manifest.json` 记录 profile、来源指纹、覆盖计数、状态和四类逻辑输出哈希。
 - 文件只在规模或恢复边界确有需要时分片，manifest 必须记录顺序和哈希；分片不得重建空 chapter 目录。
 - 旧 `legacy-chapter` 目录只作为历史 provenance，不是活跃 profile，也不得作为新任务模板；现行摄入与补审统一使用 compact-v4。
-- 当前已有三个通过机械验证和 Agent 语义验收的 compact-v4 包；不得为“升级格式”重复摄入已接受范围。
+- 当前 compact-v4 包的数量与验收状态以 `03-processing/` 实际目录与各自 manifest 为准；不得为“升级格式”重复摄入已接受范围。
 
 机械校验入口：`python scripts/validate_processing_package.py 03-processing/<doc-id>`。
 

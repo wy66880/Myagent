@@ -1,4 +1,4 @@
-# Taxonomy Registry — 类型体系成长注册表 v4.0
+# Taxonomy Registry — 类型体系成长注册表
 
 本文件定义当前领域知识库的知识元类型注册规则。
 

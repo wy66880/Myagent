@@ -1,6 +1,6 @@
-# Infographic Knowledge Distillation
+# MyAgent 知识蒸馏
 
-信息图表史知识蒸馏系统。仓库采用结构节点、知识元、断言与证据三层架构，并以工作流优先、证据可追溯和状态诚实为执行边界。
+人文社科知识蒸馏系统。仓库采用结构节点、知识元、断言与证据三层架构，并以工作流优先、证据可追溯和状态诚实为执行边界。
 
 > 当前版本：v5.3.0（2026-08-07） | 结构健康、层级挂载与知识成熟度以 `06-runtime/state/current-health.json` 为准 | 运行批次导航见 `06-runtime/automation/index.md`
 

@@ -7,7 +7,7 @@
 - **领域名称**：信息可视化史与信息图表史
 - **核心研究对象**：视觉传知工具、图形方法、信息可视化实践及其理论传统
 - **当前知识规模**：以 `06-runtime/state/current-health.json` 的实时扫描为准
-- **当前 hierarchy**：v7.1
+- **当前 hierarchy**：未生成（以 health 快照为准）
 - **基础类型覆盖**：12 类目录（实时覆盖以 `06-runtime/state/current-health.json` 为准）
 - **当前 Level 2 维度**：5 个核心维度
 
@@ -45,7 +45,7 @@
 本项目默认按 workflow-first 工作流执行。以下命令只用于生成辅助状态快照，不是领域配置、知识裁决或工作流完成标准：
 
 ```powershell
-C:\Users\001\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe scripts\audit_repo.py
+E:/知识蒸馏/.venv/Scripts/python.exe scripts/audit_repo.py
 ```
 
 该辅助工具会实时统计：

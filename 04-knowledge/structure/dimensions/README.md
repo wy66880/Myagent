@@ -1,3 +1,3 @@
 # structure/dimensions
 
-维度（Dimension）是 Level 2 分析轴。当前 A–E 五个维度在本目录 materialize；33 个 Level 3 Theme 的详细组织以 `../themes/` 与 `../hierarchy/dimension-*.md` 为权威。
+维度（Dimension）是 Level 2 分析轴。本目录当前未 materialize 维度节点；权威维度表见 `01-domain/dimension-registry.md`。

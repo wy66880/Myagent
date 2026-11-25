@@ -56,6 +56,10 @@ def main() -> int:
             destination = (sandbox / rel).resolve()
             if not source.is_relative_to(root) or not destination.is_relative_to(sandbox):
                 raise ValueError("Manifest path escapes package: " + rel)
+            if source.is_dir():
+                # 本机把 .claude/skills/* 占位改为 Junction（手册第9节）后，
+                # resolve() 会解引用成目录；沙箱不需要占位内容，跳过即可。
+                continue
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, destination)
         for rel in EXTRA_CURRENT_FILES:

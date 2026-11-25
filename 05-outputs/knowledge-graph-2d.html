@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Infographic Knowledge Distillation 项目总览：目标、架构、技术路径、知识图谱、当前进展与下一步。">
+<meta name="description" content="MyAgent 知识蒸馏 · 二维归档快照：目标、架构、技术路径、知识图谱、当前进展与下一步。">
 <link rel="icon" href="assets/ikd-mark.png">
-<title>Infographic Knowledge Distillation — 项目总览与知识图谱</title>
+<title>MyAgent 知识蒸馏 — 二维归档快照</title>
 <script src="vendor/d3.v7.9.0.min.js"></script>
 <script src="knowledge-graph-2d-data.js"></script>
 <style>
@@ -1281,7 +1281,7 @@ h3 {
   <div class="header-inner">
     <a class="brand" href="#overview" aria-label="返回项目总览">
       <img class="brand-mark-image" src="assets/ikd-mark.png" alt="" width="36" height="36">
-      <span class="brand-copy"><strong>信息图表史知识基础设施</strong><span>Infographic Knowledge Distillation</span></span>
+      <span class="brand-copy"><strong>MyAgent 知识蒸馏</strong><span>Knowledge Distillation · 2D Archive</span></span>
     </a>
     <nav class="site-nav" aria-label="页面导航">
       <a href="#overview">总览</a><a href="#architecture">结构</a><a href="#books">书目</a><a href="#knowledge-graph">图谱</a><a href="#pipeline">技术路径</a><a href="#progress">进展</a><a href="#next">下一步</a>
@@ -1297,16 +1297,16 @@ h3 {
   <section id="overview" class="hero" aria-labelledby="overview-title">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="hero-kicker">学术档案目录 · 信息图表史</p>
-        <h1 id="overview-title">信息图表史<br>知识基础设施</h1>
-        <p class="hero-en">One corpus. Five dimensions. Thirty-three questions.</p>
+        <p class="hero-kicker">人文社科知识蒸馏 · 二维历史归档</p>
+        <h1 id="overview-title">知识蒸馏<br>工作流原型</h1>
+        <p class="hero-en">One domain. Five dimensions. Evidence-traceable by design.</p>
         <p class="hero-lede">从三部核心著作出发，连接作品、人物、方法与历史语境；让来源、关系与研究判断都可回到证据。</p>
         <div class="hero-actions"><a class="primary-action" href="#architecture">浏览研究框架</a><a class="secondary-action" href="#knowledge-graph">打开知识图谱</a></div>
       </div>
       <div class="hero-visual" aria-label="知识图谱预览">
         <span class="hero-preview-label">Live corpus preview</span>
         <svg id="heroGraph" role="img" aria-label="知识图谱节点与关系预览"></svg>
-        <div class="hero-graph-card"><strong>William Playfair</strong><span>人物 · 统计图形史</span><p>连接作品、出版物与方法节点。完整图谱支持筛选、缩放和证据详情。</p></div>
+        <div class="hero-graph-card"><strong>设计（design）</strong><span>术语 · 首篇写回 KU</span><p>来自真实来源的候选决策与证据链。图谱支持筛选、缩放和证据详情；当前仅 1 个已写回知识元。</p></div>
       </div>
     </div>
     <div class="hero-footer">
@@ -1318,7 +1318,7 @@ h3 {
           </div>
           <div class="visual-key" aria-label="节点与连线说明"><span class="key-item"><i class="key-ring"></i>圈：当前选择</span><span class="key-item"><i class="key-line"></i>线：普通关系</span><span class="key-item"><i class="key-line strong"></i>线：选中路径</span></div>
         </div>
-        <div class="project-scale" aria-label="项目规模"><strong><span id="overviewNodeCount">1,273</span> 图节点 · <span id="overviewRelationCount">2,711</span> 关系记录</strong><br>264 个显式层级锚点 · 130/130 机械检查 · 展示更新 2026-07-31</div>
+        <div class="project-scale" aria-label="项目规模"><strong><span id="overviewNodeCount">1</span> 图节点 · <span id="overviewRelationCount">0</span> 关系记录</strong><br>1 个显式层级锚点 · 机械检查以 health 快照为准 · 归档口径 2026-11-25</div>
       </div>
     </div>
   </section>
@@ -1349,32 +1349,25 @@ h3 {
           </div>
           <div class="hierarchy-level">
             <div class="level-label">Level 4<span>知识元锚点</span></div>
-            <div><div class="theme-band"><strong>16 个涌现主题</strong>跨维度连接议题与知识元，例如地图与权力、数据倡导、新闻图形史。</div><p class="hierarchy-note"><span id="architectureNodeCount">1,273</span> 个图谱节点中，目前有 264 个显式层级锚点。结构口径与图谱口径分开标注，未挂载对象不被机械归类。</p></div>
+            <div><div class="theme-band"><strong>5 个注册维度</strong>来自 01-domain/dimension-registry.md 的当前配置；dimension/theme/topic 节点尚未 materialize。</div><p class="hierarchy-note"><span id="architectureNodeCount">1</span> 个图谱节点中，目前有 1 个显式层级锚点。结构口径与图谱口径分开标注，未挂载对象不被机械归类。</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="books" class="section content-width" aria-labelledby="books-title">
-      <div class="section-heading"><p class="eyebrow">Distilled monographs</p><h2 id="books-title">三部书，三条<br>知识路径</h2><p class="section-lede">每本书按书目身份、研究问题、材料方法、学术贡献和蒸馏结果介绍。数据可交叉重叠，不以三书相加替代全库总量。</p></div>
+      <div class="section-heading"><p class="eyebrow">Ingested sources</p><h2 id="books-title">真实来源，<br>可追溯处理包</h2><p class="section-lede">二维归档口径下的两章 MinerU 转写来源：候选决策、证据链与首篇写回均可回溯。来源均为无作者/无出版年的捕获式描述，不虚构书目元数据。</p></div>
       <div class="book-list">
         <article class="book-card" aria-labelledby="brinton-book-title">
-          <img class="book-cover" src="assets/cover-brinton-1914.png" alt="Graphic Methods for Presenting Facts 项目书目封面缩略图" width="128" height="171" loading="lazy">
-          <div class="book-main"><div class="book-author">Willard C. Brinton · 1914</div><h3 class="book-title" id="brinton-book-title">《以图表呈现事实》</h3><p class="book-title-en">Graphic Methods for Presenting Facts</p><p class="book-citation">New York: The Engineering Magazine Company, 1914. 实用方法论专著，17 章、254 幅图版。</p><dl class="book-summary"><div><dt>研究问题</dt><dd>事实如何用曲线、条形、面积、地图与比较图准确表达。</dd></div><div><dt>材料与方法</dt><dd>以实例、反例和图版比较建立尺度、基线与标注规范。</dd></div><div><dt>学术贡献</dt><dd>记录统计图形转向组织管理与公共沟通的早期实践。</dd></div></dl></div>
-          <aside class="book-data" aria-label="Brinton 蒸馏数据"><h4 class="book-data-heading">蒸馏结果</h4><div class="book-stat-grid"><div class="book-stat"><strong>163</strong><span>关联知识元</span></div><div class="book-stat"><strong>115</strong><span>来源命中 claim</span></div><div class="book-stat"><strong>743</strong><span>证据命中关系</span></div></div><div class="book-progress">18/18 processing units · 候选审计完成</div><div class="type-breakdown"><div>术语 <strong>107</strong></div><div>程序 <strong>35</strong></div><div>人物 <strong>9</strong></div><div>其他 <strong>12</strong></div></div></aside>
+          <div class="book-main"><div class="book-author">捕获式来源 · MinerU Markdown 转写</div><h3 class="book-title" id="brinton-book-title">第1章 史前时代</h3><p class="book-title-en">web-2026-prehistory-ch1</p><p class="book-citation">《第1章 史前时代》（MinerU Markdown 转写；无作者与出版年元数据）。工作流调试包，候选决策已留痕。</p><dl class="book-summary"><div><dt>处理状态</dt><dd>compact-v4 五类工件齐备，机械校验通过。</dd></div><div><dt>写回情况</dt><dd>首篇 KU「设计（design）」已由此来源写回。</dd></div></dl></div>
+          <aside class="book-data" aria-label="第1章处理数据"><h4 class="book-data-heading">候选统计</h4><div class="book-stat-grid"><div class="book-stat"><strong>24</strong><span>候选总数</span></div><div class="book-stat"><strong>19</strong><span>approved</span></div><div class="book-stat"><strong>4</strong><span>needs_evidence</span></div></div><div class="book-progress">1 deferred · 1 KU 已写回</div><div class="type-breakdown"><div>来源类型 <strong>web</strong></div><div>层级 <strong>domain</strong></div></div></aside>
         </article>
         <article class="book-card" aria-labelledby="lima-book-title">
-          <img class="book-cover" src="assets/cover-lima-circles-2017.png" alt="Book of Circles 项目书目封面缩略图" width="128" height="171" loading="lazy">
-          <div class="book-main"><div class="book-author">Manuel Lima · 2017</div><h3 class="book-title" id="lima-book-title">《圆圈之书：视觉化的知识领域》</h3><p class="book-title-en">Book of Circles: Visualizing Spheres of Knowledge</p><p class="book-citation">New York: Princeton Architectural Press, 2017. 视觉文化史与类型学专著，7 个家族、21 种模式。</p><dl class="book-summary"><div><dt>研究问题</dt><dd>圆形为何跨文化反复成为知识组织与视觉表达的基本形式。</dd></div><div><dt>材料与方法</dt><dd>比较 300 余幅图像，以历史、符号学与认知研究建立类型谱系。</dd></div><div><dt>学术贡献</dt><dd>把圆形从形式母题推进为可比较、可检验的视觉语法。</dd></div></dl></div>
-          <aside class="book-data" aria-label="Lima 蒸馏数据"><h4 class="book-data-heading">蒸馏结果</h4><div class="book-stat-grid"><div class="book-stat"><strong>234</strong><span>关联知识元</span></div><div class="book-stat"><strong>51</strong><span>来源命中 claim</span></div><div class="book-stat"><strong>427</strong><span>证据命中关系</span></div></div><div class="book-progress">6/6 processing units · 写回裁决完成</div><div class="type-breakdown"><div>人物 <strong>76</strong></div><div>作品 <strong>51</strong></div><div>术语 <strong>46</strong></div><div>其他 <strong>61</strong></div></div></aside>
-        </article>
-        <article class="book-card" aria-labelledby="rendgen-book-title">
-          <img class="book-cover" src="assets/cover-rendgen-history-2019.png" alt="History of Information Graphics 项目书目封面缩略图" width="128" height="171" loading="lazy">
-          <div class="book-main"><div class="book-author">Sandra Rendgen, editor · 2019</div><h3 class="book-title" id="rendgen-book-title">《信息图表史》</h3><p class="book-title-en">History of Information Graphics</p><p class="book-citation">Cologne: TASCHEN, 2019. 编著式历史图集，9 章、462 页，约 400 件历史案例。</p><dl class="book-summary"><div><dt>研究问题</dt><dd>信息图形如何跨时期参与知识生产、传播和社会组织。</dd></div><div><dt>材料与方法</dt><dd>以年代叙事、作品图录与专题收藏并行组织历史视觉材料。</dd></div><div><dt>学术贡献</dt><dd>提供最广的对象与出处网络，同时保留欧美馆藏偏向的边界。</dd></div></dl></div>
-          <aside class="book-data" aria-label="Rendgen 蒸馏数据"><h4 class="book-data-heading">蒸馏结果</h4><div class="book-stat-grid"><div class="book-stat"><strong>898</strong><span>关联知识元</span></div><div class="book-stat"><strong>94</strong><span>来源命中 claim</span></div><div class="book-stat"><strong>1,180</strong><span>证据命中关系</span></div></div><div class="book-progress">10/10 processing units · 摄入完成</div><div class="type-breakdown"><div>作品 <strong>355</strong></div><div>人物 <strong>291</strong></div><div>术语 <strong>139</strong></div><div>其他 <strong>113</strong></div></div></aside>
+          <div class="book-main"><div class="book-author">捕获式来源 · MinerU Markdown 转写</div><h3 class="book-title" id="lima-book-title">早期文明时期</h3><p class="book-title-en">web-2026-early-civilization-ch2</p><p class="book-citation">《早期文明时期》（MinerU Markdown 转写；无作者与出版年元数据）。含 cand-006 边界改判追加留痕。</p><dl class="book-summary"><div><dt>处理状态</dt><dd>compact-v4 五类工件齐备，含 civilization 类型改判裁决。</dd></div><div><dt>写回情况</dt><dd>候选决策完成，尚未写回 KU。</dd></div></dl></div>
+          <aside class="book-data" aria-label="第2章处理数据"><h4 class="book-data-heading">候选统计</h4><div class="book-stat-grid"><div class="book-stat"><strong>66</strong><span>候选总数</span></div><div class="book-stat"><strong>52</strong><span>approved</span></div><div class="book-stat"><strong>13</strong><span>needs_evidence</span></div></div><div class="book-progress">1 deferred · 0 KU 已写回</div><div class="type-breakdown"><div>来源类型 <strong>web</strong></div><div>改判 <strong>cand-006</strong></div></div></aside>
         </article>
       </div>
-      <div class="book-method-note"><strong>统计边界：</strong>“关联知识元”按当前 doc_id 回溯；同一对象可由多本书共同支撑。关系数是证据命中的索引行，不等于去重后的抽象命题。</div>
+      <div class="book-method-note"><strong>统计边界：</strong>候选状态取自各处理包 <code>candidate-ledger.jsonl</code> 的实时统计；追加裁决不改写原账本（R1）。当前仅 1 个 KU 写回，其余候选仍待写回或补证。来源 citation 为捕获式描述，不承诺书目真实性。</div>
     </section>
   </div>
 
@@ -1385,7 +1378,7 @@ h3 {
         <div class="graph-toolbar"><div class="graph-summary" id="graphSummary" aria-live="polite"><span>节点 <strong>—</strong></span><span>可视关系 <strong>—</strong></span><span>类型 <strong>8</strong></span></div><div class="graph-actions" aria-label="图谱视图控制"><button class="graph-button" type="button" id="zoomOutButton">缩小</button><button class="graph-button" type="button" id="zoomResetButton">复位</button><button class="graph-button" type="button" id="zoomInButton">放大</button></div></div>
         <div class="graph-layout">
           <aside class="graph-sidebar" aria-label="图谱筛选">
-            <label class="search-label" for="searchInput">搜索标题、英文名或标签</label><input class="search-input" type="search" id="searchInput" placeholder="例如：地图、Playfair" autocomplete="off">
+            <label class="search-label" for="searchInput">搜索标题、英文名或标签</label><input class="search-input" type="search" id="searchInput" placeholder="例如：设计、design" autocomplete="off">
             <div class="filter-heading">知识元类型</div><div class="legend" id="legend"></div><button class="reset-filter" type="button" id="resetFilterButton">清除筛选</button><p class="filter-status" id="filterStatus" aria-live="polite">正在载入图谱…</p>
             <div class="filter-heading">连线语义</div><div class="relation-key"><span class="key-item"><i class="key-line"></i>显式关系</span><span class="key-item"><i class="key-line" style="border-top-style:dashed"></i>规则推断</span><span class="key-item"><i class="key-line strong"></i>选中邻接路径</span></div>
           </aside>
@@ -1404,20 +1397,20 @@ h3 {
 
     <section id="progress" class="section content-width" aria-labelledby="progress-title">
       <div class="section-heading"><p class="eyebrow">Current progress</p><h2 id="progress-title">工程门禁稳定，<br>证据深化进行中</h2><p class="section-lede">完成事实、运行信号和待审语义工作分开呈现。健康评分说明结构可运行，不等同于逐条学术验收。</p></div>
-      <div class="progress-facts"><article class="progress-fact"><strong>1,273/1,273</strong><h3>证据引用可解析</h3><p>可回溯门禁通过，语义独立验证仍按队列推进。</p></article><article class="progress-fact"><strong>266/266</strong><h3>claim 来源完整</h3><p>断言均保留来源与 source span。</p></article><article class="progress-fact"><strong>2,536/2,536</strong><h3>显式关系有证据</h3><p>另有 175 条规则推断关系，保持分层。</p></article><article class="progress-fact"><strong>34/34</strong><h3>章节阅读覆盖</h3><p>覆盖台账和连续性记录通过结构检查。</p></article></div>
-      <ol class="batch-timeline" aria-label="最近关键执行批次"><li class="batch-item"><div class="batch-id">BATCH 284</div><div><h3>孤立知识元复核</h3><p>193 个信号已分类；无待审窗口，弱关联未被自动升级。</p></div><div class="batch-result">0 条知识写回</div></li><li class="batch-item"><div class="batch-id">BATCH 289</div><div><h3>单来源交叉验证</h3><p>5 个优先对象完成审查；1 个无净增量，4 个延后。</p></div><div class="batch-result">0 条 apply</div></li><li class="batch-item"><div class="batch-id">BATCH 290</div><div><h3>外部资源分诊</h3><p>25 个对象均进入来源收集队列，未把 QID 当作语义补足。</p></div><div class="batch-result">25 条待 collect</div></li></ol>
-      <div class="scope-note"><strong>当前边界：</strong>1,054 个知识元仍呈现单来源信号。已有链接只作为导航或身份锚点，不自动改变置信度、共识或验证状态。</div>
+      <div class="progress-facts"><article class="progress-fact"><strong>1</strong><h3>已写回 KU</h3><p>首篇「设计（design）」已通过审计写回；其余候选待写回。</p></article><article class="progress-fact"><strong>1</strong><h3>结构节点</h3><p>当前 materialize 1 个 domain；dimension/theme/topic 展开属研究债务。</p></article><article class="progress-fact"><strong>90</strong><h3>候选总数</h3><p>两章调试包 24 + 66，含 approved 与 needs_evidence 等状态。</p></article><article class="progress-fact"><strong>267</strong><h3>测试通过</h3><p>portable/run_tests.py 267 passed、16 subtests；内容质量发现 0。</p></article></div>
+      <ol class="batch-timeline" aria-label="最近关键执行批次"><li class="batch-item"><div class="batch-id">WRITE-BACK 1</div><div><h3>首篇 KU 写回</h3><p>ch1 的 cand-001「设计（design）」写入 04-knowledge/units，必需字段与证据链审计通过。</p></div><div class="batch-result">KU 0 → 1</div></li><li class="batch-item"><div class="batch-id">REROUTE</div><div><h3>cand-006 边界改判</h3><p>新增 civilization 类型，奥贝德文明改判；追加式裁决留痕，原账本未改写。</p></div><div class="batch-result">类型 8 → 12</div></li><li class="batch-item"><div class="batch-id">INDEX 1</div><div><h3>索引与健康快照</h3><p>按手册 11.1 顺序生成 health、关系索引、翻译索引与图谱数据。</p></div><div class="batch-result">产物已生成</div></li></ol>
+      <div class="scope-note"><strong>当前边界：</strong>1 个 KU、1 个 domain 节点，90 个候选中大部分仍待写回或补证；topic 节点尚未 materialize。已有链接只作为导航或身份锚点，不自动改变置信度、共识或验证状态。</div>
     </section>
 
     <section id="next" class="section content-width" aria-labelledby="next-title">
-      <div class="section-heading"><p class="eyebrow">Next work</p><h2 id="next-title">下一步沿证据链<br>向前推进</h2><p class="section-lede">优先完成已分诊对象的权威来源收集，再形成 evidence JSONL，经过语义裁决后才进入有限写回。</p></div>
-      <div class="next-grid"><article class="next-card primary"><span class="next-state">Priority 1 · ready</span><h3>收集外部来源</h3><p>按身份、定义、历史或方法目标寻找独立权威证据。</p></article><article class="next-card"><span class="next-state">Priority 2 · review</span><h3>形成证据与裁决</h3><p>核对来源独立性、断言范围和对象消歧；不足则继续延后。</p></article><article class="next-card"><span class="next-state">Priority 3 · gated</span><h3>有限写回与刷新</h3><p>仅对有净状态变化的记录执行 apply，并重建图谱与快照。</p></article></div>
-      <div class="sources-panel"><strong>口径说明：</strong>本页以当前健康快照、层级 v6.1、关系索引与最近运行批次为事实入口；机械检查、语义审查和正式验收保持区分。</div>
+      <div class="section-heading"><p class="eyebrow">Next work</p><h2 id="next-title">从工作流跑通，<br>走向规模写回</h2><p class="section-lede">下一阶段把已验收的候选分批写回知识库、补齐结构层级，并逐项消化历史遗留的规则漂移。</p></div>
+      <div class="next-grid"><article class="next-card primary"><span class="next-state">Priority 1 · write-back</span><h3>分批写回已批准候选</h3><p>从两章 71 个 approved 候选按批次写回，保持追加式裁决与证据链可回溯。</p></article><article class="next-card"><span class="next-state">Priority 2 · hierarchy</span><h3>补齐结构与层级节点</h3><p>materialize dimension/theme/topic 节点，让现有 KU 的层级挂载逐步完整。</p></article><article class="next-card"><span class="next-state">Priority 3 · drift</span><h3>清理规则漂移遗留</h3><p>逐项处理 audit_rule_drift 的历史 finding；不造占位、不放宽校验。</p></article></div>
+      <div class="sources-panel"><strong>口径说明：</strong>本页为二维归档快照，以当前健康快照、关系索引与候选账本为事实入口；机械检查、语义审查和正式验收保持区分。</div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer"><div class="footer-inner"><span>Infographic Knowledge Distillation · Academic archive &amp; graph</span><span>Project v5.2.1 · D3 archive retained 2026-08-03</span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>MyAgent 知识蒸馏 · 二维归档快照</span><span>Project v5.3.0 · archive口径 2026-11-25</span></div></footer>
 <div class="tooltip" id="tooltip" role="status"></div>
 
 <script>
@@ -1571,7 +1564,7 @@ function renderHeroPreview() {
     .filter((link) => ids.has(endpointId(link.source)) && ids.has(endpointId(link.target)))
     .slice(0, 360)
     .map((link) => ({ ...link, source: endpointId(link.source), target: endpointId(link.target) }));
-  const previewFocus = "persons:william-playfair";
+  const previewFocus = "terms:design";
   const previewNeighbors = new Set([previewFocus]);
   for (const relation of links) {
     if (relation.source === previewFocus) previewNeighbors.add(relation.target);

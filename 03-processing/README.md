@@ -46,4 +46,4 @@ python scripts/validate_processing_package.py 03-processing/<doc-id>
 
 ## 历史边界
 
-现有 `legacy-chapter` 目录是只读 provenance，不是现行处理 profile，不回填旧模板，也不作为新任务入口。现行摄入和补审只使用 compact-v4。
+`legacy-chapter` 不是现行处理 profile，不回填旧模板，也不作为新任务入口。现行摄入和补审只使用 compact-v4。

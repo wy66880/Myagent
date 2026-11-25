@@ -1,4 +1,4 @@
-# Knowledge Distillation - 按需披露总纲 v5.3.0
+# MyAgent 知识蒸馏 - 按需披露总纲 v5.3.0
 
 本文件是系统权威入口，只保留总纲、边界、优先级与索引。
 流程细节、字段清单、模板、异常分支和历史运行记录必须下沉到最近的 skill、reference 或 runtime 索引。

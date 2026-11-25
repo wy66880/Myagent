@@ -7,6 +7,10 @@ scripts/archive/
 # Claude Code local settings (contains API keys, personal config)
 .claude/settings.local.json
 
+# 本机 Skill 目录联接（手册第9节）：Junction 解引用出的重复文件与占位备份，均非仓库内容
+.claude/skills-placeholder-backup/
+.claude/skills/*/
+
 # Environment and local configs
 .env
 .env.local
