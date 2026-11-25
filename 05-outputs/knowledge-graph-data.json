@@ -1,14 +1,62 @@
 {
-  "nodes": [],
+  "nodes": [
+    {
+      "id": "terms:design",
+      "title": "设计（design）",
+      "name_en": "design",
+      "type": "term",
+      "type_zh": "术语",
+      "color": "#10B981",
+      "tags": [
+        "设计",
+        "史前",
+        "工具制造"
+      ],
+      "confidence": "medium",
+      "consensus": "tentative",
+      "sub_type": "concept_name",
+      "source_count": "1",
+      "evidence_status": "source_backed",
+      "description": "**中文：** 「设计」在来源中指有目的的工具制造活动及其后续形态：从能人（Homo habilis）在旧石器时代早期的工具制造，延伸到工业化时期的批量生产；来源以两者「目的性」相似作为使用同一术语的理由。\n\n**English:** In this source, \"design\" denotes purposeful tool-making and its later forms: from ",
+      "path": "terms/design.md",
+      "primary_domain": "information-visualization-history-and-theory",
+      "secondary_domains": [],
+      "primary_dimension": "A",
+      "primary_theme": "A.1",
+      "secondary_themes": [],
+      "role_in_theme": "term_anchor",
+      "topic_memberships": [
+        {
+          "topic": "topics/prehistoric-tool-making.md",
+          "role": "term_anchor"
+        }
+      ],
+      "hierarchy_scope_note": "A.1 提供主导航；该 KU 为单来源 tentative 术语，完整主题与议题审查属研究债务。"
+    }
+  ],
   "links": [],
   "structure": {
-    "domains": [],
+    "domains": [
+      {
+        "id": "information-visualization-history-and-theory",
+        "code": "information-visualization-history-and-theory",
+        "title": "信息可视化的历史与理论",
+        "name_en": "",
+        "core_question": "",
+        "primary_domain": "information-visualization-history-and-theory",
+        "primary_dimension": "",
+        "parent_theme": "",
+        "secondary_themes": [],
+        "summary": "",
+        "path": "domains/information-visualization-history-and-theory.md"
+      }
+    ],
     "dimensions": [],
     "themes": [],
     "topics": []
   },
   "stats": {
-    "total_nodes": 0,
+    "total_nodes": 1,
     "total_links": 0,
     "relation_index_total": 0,
     "skipped_non_unit_relations": 0,
@@ -18,18 +66,22 @@
       "place": 0,
       "work": 0,
       "publication": 0,
-      "term": 0,
+      "term": 1,
       "procedure": 0,
-      "event": 0
+      "event": 0,
+      "political_entity": 0,
+      "family": 0,
+      "archive": 0,
+      "civilization": 0
     },
     "hierarchy": {
-      "domain_assigned": 0,
-      "dimension_assigned": 0,
-      "theme_assigned": 0,
-      "topic_assigned": 0
+      "domain_assigned": 1,
+      "dimension_assigned": 1,
+      "theme_assigned": 1,
+      "topic_assigned": 1
     },
     "structure_nodes": {
-      "domains": 0,
+      "domains": 1,
       "dimensions": 0,
       "themes": 0,
       "topics": 0

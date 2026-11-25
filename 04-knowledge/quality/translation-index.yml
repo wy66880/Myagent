@@ -1,2 +1,9 @@
-# 新项目空翻译投影；使用 build_translation_index.py 重建。
-[]
+generated: '2026-11-25'
+total: 1
+index:
+- slug: terms/design
+  type: terms
+  name_en: design
+  title: 设计（design）
+  name_original: ''
+  language_original: ''

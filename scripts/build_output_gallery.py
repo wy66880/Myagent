@@ -46,6 +46,7 @@ EXCLUDED_OUTPUT_FILES = {
     "05-outputs/drafts/.gitkeep",
     "05-outputs/retrospects/.gitkeep",
     "05-outputs/output-registry.yml",
+    "05-outputs/knowledge-graph-2d-manifest.json",
     "05-outputs/index/README.md",
     "05-outputs/index/output-gallery.md",
 }

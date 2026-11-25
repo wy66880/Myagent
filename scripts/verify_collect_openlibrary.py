@@ -26,7 +26,7 @@ UNITS = BASE / "04-knowledge" / "units"
 SEARCH_API = "https://openlibrary.org/search.json"
 HEADERS = {
     "Accept": "application/json",
-    "User-Agent": "Infographic-Knowledge-Distillation/5.3 (+https://github.com/fengbaifan/Infographic-Knowledge-Distillation)",
+    "User-Agent": "MyAgent-Knowledge-Distillation/5.3 (+https://github.com/wy66880/Myagent)",
 }
 HTTP_TIMEOUT = 25
 MAX_API_RETRIES = 2
