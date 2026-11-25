@@ -22,6 +22,8 @@ description: >
 - 把来源追加到 `02-sources/<doc-id>/`，记录 citation、hash、语言和原始资产。
 - `02-sources/` 不改写、不删除。
 - `doc-id` 使用 `YYYY-author-keyword`，网页捕获使用 `web-YYYY-keyword`；仓库文本使用 UTF-8 无 BOM 与 LF，摄入不得为格式统一覆盖原文。
+- 无作者/无出版年的捕获式来源（含 MinerU/OCR 转写、网页捕获、无署名电子文本）一律用 `web-YYYY-keyword`，不用 `YYYY-author-keyword`：`YYYY` 为捕获年份，`keyword` 为来源标题核心词（小写、连字符连接）；同批次撞名时追加 `-ch1`、`-ch2` 等序号。
+- 此类来源的 `citation` 按 `references/citation.md`「无作者/无出版年捕获式来源」模板填写，不虚构作者、不填 `n.d.`、不用 `Anon.` 占位。
 - `manifest.json.fingerprint_mode` 必须为 `text_crlf_to_lf_v1`；`source_assets` 逐文件记录仓库规范化 SHA-256：只将 Git checkout 的 CRLF 规范为 LF，编码、BOM 和其他内容字节保持敏感。任何缺失、算法标识异常或实际内容哈希变化都使有效状态自动转为 `reopened_source_drift`，但不覆盖历史工件。
 - `source_assets` 表示参与来源版本指纹的资产；`processing_scope.assets` 表示本包实际接受语义验收的资产。二者不得混写，补审包允许 scope 是 source assets 的真子集。
 
