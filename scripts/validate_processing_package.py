@@ -36,6 +36,11 @@ KNOWLEDGE_MATCH_STATUSES = {
     "undetermined",
 }
 SEMANTIC_ACCEPTANCE_STATUSES = {"accepted", "accepted_with_findings"}
+CANDIDATE_STATES = {
+    "candidate", "needs_evidence", "ready_for_review", "approved", "applied",
+    "no_delta", "deferred", "rejected", "blocked",
+}
+DECISION_STATUSES = {"pending", "approved", "deferred", "rejected", "blocked"}
 SEMANTIC_ACCEPTANCE_REQUIRED_FIELDS = {
     "reread_status",
     "reviewer_kind",
@@ -147,6 +152,9 @@ def compact_package_issues(package: Path, root: Path = BASE) -> list[str]:
 
     for item in candidates:
         candidate_id = item.get("candidate_id") or "<missing>"
+        state = item.get("state")
+        if state not in CANDIDATE_STATES:
+            issues.append(f"candidate {candidate_id}: invalid state {state!r}")
         missing_fields = sorted(CANDIDATE_REQUIRED_FIELDS - set(item))
         if missing_fields:
             issues.append(f"candidate {candidate_id}: missing envelope fields {missing_fields}")
@@ -157,6 +165,9 @@ def compact_package_issues(package: Path, root: Path = BASE) -> list[str]:
             missing_decision = sorted({"status", "reason", "decided_by", "decided_at"} - set(decision))
             if missing_decision:
                 issues.append(f"candidate {candidate_id}: missing decision fields {missing_decision}")
+            decision_status = decision.get("status")
+            if decision_status not in DECISION_STATUSES:
+                issues.append(f"candidate {candidate_id}: invalid decision status {decision_status!r}")
         payload = item.get("payload")
         knowledge_match = payload.get("knowledge_match") if isinstance(payload, dict) else None
         if not isinstance(knowledge_match, dict):

@@ -42,6 +42,13 @@ candidate -> needs_evidence -> ready_for_review -> approved -> applied
                                   -> deferred / rejected / blocked
 ```
 
+`state` 与 `decision.status` 的合法取值（供机械校验，禁止使用表外值）：
+
+- `state`（9）：`candidate`、`needs_evidence`、`ready_for_review`、`approved`、`applied`、`no_delta`、`deferred`、`rejected`、`blocked`
+- `decision.status`（5）：`pending`、`approved`、`deferred`、`rejected`、`blocked`
+
+`active`、`terminal`、`historical_non_replay` 是派生 `lifecycle_class`，不是 `state`。
+
 `deferred` 只有在 evidence、target 状态、规则版本或用户指令发生变化后才能重新入队。仅因重新运行脚本不得复活。
 
 统一候选投影额外计算 `lifecycle_class`：`active`、`terminal`、`historical_non_replay`。它是派生调度字段，不回写历史 R1 账本。`applied/no_delta/rejected` 属于 terminal；只读迁移引用属于 historical_non_replay；backlog 和研究债务只统计 active。

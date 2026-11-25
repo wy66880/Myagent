@@ -295,3 +295,60 @@ class CompactProcessingPackageTests(unittest.TestCase):
             issues = validator.compact_package_issues(package, root=root)
 
         self.assertTrue(any("uncovered lines" in issue for issue in issues))
+
+    def test_candidate_rejects_unknown_state_and_decision_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "02-sources" / "example" / "original.md"
+            source.parent.mkdir(parents=True)
+            source.write_text("source\n", encoding="utf-8")
+            package = root / "03-processing" / "example"
+            package.mkdir(parents=True)
+            candidate = {
+                "candidate_id": "cand-1",
+                "origin_type": "source",
+                "origin_ref": "su001",
+                "candidate_type": "unit",
+                "payload": {"knowledge_match": {"status": "novel", "target_refs": []}},
+                "evidence_refs": [],
+                "state": "bogus_state",
+                "decision": {"status": "bogus_status", "reason": "x", "decided_by": "Agent", "decided_at": "2026-08-01"},
+                "created_at": "2026-08-01T00:00:00Z",
+                "updated_at": "2026-08-01T00:00:00Z",
+            }
+            (package / "source-map.jsonl").write_text(json.dumps({
+                "block_id": "b001",
+                "source_file": "02-sources/example/original.md",
+                "line_start": 1,
+                "line_end": 1,
+                "read_status": "read",
+                "semantic_unit_refs": ["su001"],
+                "candidate_refs": ["cand-1"],
+            }) + "\n", encoding="utf-8")
+            (package / "semantic-units.jsonl").write_text(
+                json.dumps({"semantic_unit_id": "su001", "source_block_refs": ["b001"]}) + "\n",
+                encoding="utf-8",
+            )
+            (package / "candidate-ledger.jsonl").write_text(json.dumps(candidate) + "\n", encoding="utf-8")
+            (package / "summary.md").write_text("# Summary\n", encoding="utf-8")
+            (package / "manifest.json").write_text(json.dumps({
+                "processing_profile": "compact-v4",
+                "status": "completed",
+                **source_contract(root, source),
+                "coverage": {
+                    "source_blocks_total": 1,
+                    "source_blocks_reviewed": 1,
+                    "unread_blocks": 0,
+                    "blocks_without_candidate_review": 0,
+                    "scope_assets_total": 1,
+                    "scope_assets_reviewed": 1,
+                    "scope_lines_total": 1,
+                    "scope_lines_reviewed": 1,
+                },
+                "output_hashes": {name: digest(package / name) for name in validator.LOGICAL_FILES},
+            }), encoding="utf-8")
+
+            issues = validator.compact_package_issues(package, root=root)
+
+        self.assertIn("candidate cand-1: invalid state 'bogus_state'", issues)
+        self.assertIn("candidate cand-1: invalid decision status 'bogus_status'", issues)
