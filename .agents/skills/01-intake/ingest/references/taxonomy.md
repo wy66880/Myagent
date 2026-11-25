@@ -60,7 +60,7 @@ claim 存储在 quality/claim-registry.yml 索引中。
 
 # political_entity（政治实体）：英文名（小写、短横线）
 <english-name-dashed>.md
-规则：国家、帝国、王国、城邦、文明等政治共同体；区别于 place（纯地理空间）与 institution（组织机构）。
+规则：国家、帝国、王国、城邦等具有政治组织与治理结构的政治共同体；文明/文化共同体归 civilization；区别于 place（纯地理空间）与 institution（组织机构）。
 
 # family（家族/支系）：英文名（小写、短横线）
 <family-name-dashed>.md
@@ -69,6 +69,10 @@ claim 存储在 quality/claim-registry.yml 索引中。
 # archive（文献与档案）：题名（小写、短横线）
 <document-title-dashed>.md
 规则：未刊档案、手稿、书信、记录；已出版书目文本归 publication。
+
+# civilization（文明/文化）：英文名（小写、短横线）
+<english-name-dashed>.md
+规则：文明/文化共同体、考古学文化、文化传统；政治实体归 political_entity，地理坐标归 place。
 ```
 
 ### 命名禁忌（必须遵守）
@@ -137,7 +141,7 @@ claim 存储在 quality/claim-registry.yml 索引中。
 ## 类型总览
 
 ```
-Knowledge Units（11 类）
+Knowledge Units（12 类）
 │
 ├── Person             ── 可被指认为个人的行动者（设计师/学者/艺术家/工程师/哲学家）
 ├── Institution        ── 具有组织结构、制度目标的实体（博物馆/图书馆/学校/报社）
@@ -147,9 +151,10 @@ Knowledge Units（11 类）
 ├── Term               ── 稳定术语、概念名称、设计原则、分类名称
 ├── Procedure          ── 可被执行/复用/传授的操作性知识（工艺/方法/流程）
 ├── Event              ── 特定时间/地点/参与者的历史发生项
-├── Political Entity   ── 具有政治组织、治理结构或文明/国家身份的政治实体
+├── Political Entity   ── 具有政治组织与治理结构的政治实体（国家/帝国/王国/城邦）；文明/文化身份归 civilization
 ├── Family             ── 有据家族/支系；同姓不证明同族
-└── Archive            ── 未刊档案、手稿、书信与记录；已出版书目文本归 publication
+├── Archive            ── 未刊档案、手稿、书信与记录；已出版书目文本归 publication
+└── Civilization       ── 文明/文化共同体、考古学文化、文化传统
 
 Structure Nodes（5 类）
 │
@@ -340,7 +345,7 @@ academic_significance: >
 ```
 
 > 注意：places 的 yaml block **内仍保留 sources 字段**（因为 places 通常没有独立的引用文献）。
-> 国家、帝国、王国、城邦、文明等政治实体归 `political_entity`，不归 `place`。
+> 国家、帝国、王国、城邦等政治实体归 `political_entity`，不归 `place`；文明/文化共同体归 `civilization`，也不归 `place`。
 
 ## Political Entity（政治实体）
 
@@ -353,6 +358,10 @@ academic_significance: >
 ## Archive（文献与档案）
 
 命名见上。只收未刊档案、手稿、书信、记录；已出版书目文本归 `publication`。字段与正文结构见 `body-template.md` 的 `archive` 节。
+
+## Civilization（文明/文化）
+
+命名见上。文明/文化共同体、考古学文化与文化传统归 civilization；具有政治组织与治理结构的国家/帝国/王国/城邦归 political_entity；地理坐标归 place。字段与正文结构见 `body-template.md` 的 `civilization` 节。
 
 ---
 

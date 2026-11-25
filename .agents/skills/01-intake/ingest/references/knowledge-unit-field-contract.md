@@ -1,6 +1,6 @@
 # Knowledge Unit 字段与存储契约 v2.0
 
-本文件是 `04-knowledge/units/**/*.md` 的唯一字段与 frontmatter 存储权威。11 类 KU 为 `person`、`institution`、`place`、`work`、`publication`、`term`、`procedure`、`event`、`political_entity`、`family`、`archive`；structure node、claim 和 Cluster 不使用 KU `type`。
+本文件是 `04-knowledge/units/**/*.md` 的唯一字段与 frontmatter 存储权威。12 类 KU 为 `person`、`institution`、`place`、`work`、`publication`、`term`、`procedure`、`event`、`political_entity`、`family`、`archive`、`civilization`；structure node、claim 和 Cluster 不使用 KU `type`。
 
 ## 一、字段口径（14 语义 + 6 机械）
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `title` | 必填 | 格式「中文名（English Name）」 |
 | `name_en` | 必填 | 英文名；来源无英文名时由 Agent 转写并记录依据 |
-| `type` | 必填 | 11 类之一 |
+| `type` | 必填 | 12 类之一 |
 | `sources` | 必填 | 每条含 `citation`、`location`、`doc_id`（当前 schema 可存于 `evidence_ref.doc_id`） |
 | `created` | 必填 | 记录创建日期 |
 | `updated` | 必填 | 每次实质更新写一行：ISO 日期 + 摘要；仅写日期的旧值仍合法 |
@@ -45,7 +45,7 @@
 ```yaml
 title: 中文名（English Name）
 name_en: English Name
-type: person | institution | place | work | publication | term | procedure | event | political_entity | family | archive
+type: person | institution | place | work | publication | term | procedure | event | political_entity | family | archive | civilization
 sources:
   - citation: "Chicago 17th 可引用条目"
     location: "chapter / page / figure / source span"
@@ -168,6 +168,7 @@ sources:
 | political_entity | `name_original`、`name_zh`、`period_active`、`territory`、`governance_type`、`associated_persons`、`related_events` |
 | family | `name_original`、`name_zh`、`family_nature`、`origin_place`、`earliest_activity`、`end_period`、`main_region`、`branches`、`members`、`marriages`、`titles_inheritance`、`patronage`、`property_collections`、`family_history` |
 | archive | `title_original`、`document_type`、`language`、`carrier`、`author`、`editor`、`translator`、`scribe`、`correspondents`、`date_created`、`place_created`、`version`、`repository`、`collection`、`call_number`、`transcription_citation`、`related_research` |
+| civilization | `name_original`、`name_zh`、`period_active`、`core_region`、`defining_traits`、`related_cultures`、`related_sites`、`related_events` |
 
 ## 六、文件与正文边界
 

@@ -22,7 +22,7 @@ UNITS = ROOT / "04-knowledge" / "units"
 RELATION_INDEX = ROOT / "04-knowledge" / "quality" / "relation-index.yml"
 
 LLM_FIRST_TYPES = {"terms", "procedures"}
-DIRECT_TYPES = {"persons", "institutions", "places", "works", "publications", "events", "political_entities", "families", "archives"}
+DIRECT_TYPES = {"persons", "institutions", "places", "works", "publications", "events", "political_entities", "families", "archives", "civilizations"}
 
 
 @dataclass(frozen=True)

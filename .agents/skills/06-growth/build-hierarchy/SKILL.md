@@ -24,7 +24,7 @@ Level 5 KU          通过 topic_memberships 提供材料
 cluster             可扫描任意层级的发现候选，不是结构节点
 ```
 
-正式节点分别物化在 `04-knowledge/structure/domains/`、`dimensions/`、`themes/` 和 `topics/`。Level 4 只组织 11 类 KU；claim 保留在 assertion/evidence 层。
+正式节点分别物化在 `04-knowledge/structure/domains/`、`dimensions/`、`themes/` 和 `topics/`。Level 4 只组织 12 类 KU；claim 保留在 assertion/evidence 层。
 
 ## 流程
 

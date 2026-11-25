@@ -460,6 +460,7 @@ TYPE_MATCHER = {
     "political_entity": match_generic_entity,
     "family": match_generic_entity,
     "archive": match_generic_entity,
+    "civilization": match_generic_entity,
 }
 
 

@@ -8,7 +8,7 @@
 - **核心研究对象**：视觉传知工具、图形方法、信息可视化实践及其理论传统
 - **当前知识规模**：以 `06-runtime/state/current-health.json` 的实时扫描为准
 - **当前 hierarchy**：v7.1
-- **基础类型覆盖**：11 类目录（实时覆盖以 `06-runtime/state/current-health.json` 为准）
+- **基础类型覆盖**：12 类目录（实时覆盖以 `06-runtime/state/current-health.json` 为准）
 - **当前 Level 2 维度**：5 个核心维度
 
 ## 二、配置文件
@@ -19,7 +19,7 @@
 | `domain-registry.md` | Level 1 Domain：当前实例、候选 Domain 与演化边界 |
 | `dimension-registry.md` | Level 2 维度体系：当前核心维度、候选维度、拆分/合并/弃用规则 |
 | `workflow-overrides.md` | 当前领域的对象、候选、层级演化与状态诚实覆盖规则 |
-| `other-pool.md` | 十一类无法归入对象的积累池、阈值与类型涌现判断 |
+| `other-pool.md` | 十二类无法归入对象的积累池、阈值与类型涌现判断 |
 
 ## 三、候选观察队列
 
@@ -27,7 +27,7 @@
 |---|---|
 | `04-knowledge/structure/taxonomy/type-candidates.md` | 类型候选观察队列 |
 | `04-knowledge/structure/dimension-candidates.md` | 维度候选观察队列 |
-| `04-knowledge/structure/taxonomy/other-pool.jsonl` | 无法归入十一类的对象积累池（不建卡、不计入类型统计） |
+| `04-knowledge/structure/taxonomy/other-pool.jsonl` | 无法归入十二类的对象积累池（不建卡、不计入类型统计） |
 
 ## 四、当前执行约束
 

@@ -100,7 +100,7 @@ def _normalize_target_path(target, source=None):
     return normalized
 
 def iter_all_units():
-    for dname in ["persons","institutions","places","works","publications","terms","procedures","events","political_entities","families","archives"]:
+    for dname in ["persons","institutions","places","works","publications","terms","procedures","events","political_entities","families","archives","civilizations"]:
         d = UNITS / dname
         if d.exists():
             for f in sorted(d.glob("*.md")):
@@ -112,14 +112,14 @@ all_paths = set()
 
 def _target_type_from_path(target):
     target = _normalize_target_path(target)
-    for d in ["persons","institutions","places","works","publications","terms","procedures","events","political_entities","families","archives","topics","themes","domains","dimensions","claim"]:
+    for d in ["persons","institutions","places","works","publications","terms","procedures","events","political_entities","families","archives","civilizations","topics","themes","domains","dimensions","claim"]:
         if f"/{d}/" in target or target.startswith(f"{d}/"):
             return _unit_type_from_dir(d)
     return "unknown"
 
 def _infer_type(target):
     target = _normalize_target_path(target)
-    for d in ["persons","institutions","places","works","publications","terms","procedures","events","political_entities","families","archives"]:
+    for d in ["persons","institutions","places","works","publications","terms","procedures","events","political_entities","families","archives","civilizations"]:
         if f"/{d}/" in target or target.startswith(f"{d}/"):
             return {
                 "persons": "involves_person","institutions": "associated_institution",

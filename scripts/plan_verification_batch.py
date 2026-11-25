@@ -21,7 +21,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT_PREFIX = "04-knowledge/units/"
-UNIT_DIRS = {"persons", "institutions", "places", "works", "publications", "terms", "procedures", "events", "political_entities", "families", "archives"}
+UNIT_DIRS = {"persons", "institutions", "places", "works", "publications", "terms", "procedures", "events", "political_entities", "families", "archives", "civilizations"}
 
 
 def read_jsonl(path: Path) -> list[dict]:

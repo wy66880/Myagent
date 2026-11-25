@@ -44,6 +44,7 @@ BASE_UNIT_TYPES = [
     "political_entities",
     "families",
     "archives",
+    "civilizations",
 ]
 
 # Deprecated directories (for backward-compatibility detection only)
@@ -61,6 +62,7 @@ TYPE_DIR_MAP = {
     "political_entities": "political_entity",
     "families": "family",
     "archives": "archive",
+    "civilizations": "civilization",
     # deprecated (for detection only)
     "concepts": "[DEPRECATED] concept",
     "techniques": "[DEPRECATED] technique",

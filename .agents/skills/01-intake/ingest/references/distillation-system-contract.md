@@ -20,7 +20,7 @@ Source Signal
 2. 脚本负责校验、hash、索引、collect、dry-run 与已批准机械写回。
 3. `02-sources/` 只追加。
 4. 证据不足必须保留不确定状态。
-5. A-E 五维度、33 个稳定 Theme 代码、11 类 KU 与 4 类 structure node 不因摄入工具变化而被改写；Topic 数和实时 KU 数以现行结构与 health 快照为准。
+5. A-E 五维度、33 个稳定 Theme 代码、12 类 KU 与 4 类 structure node 不因摄入工具变化而被改写；Topic 数和实时 KU 数以现行结构与 health 快照为准。
 
 ## 三、覆盖证明
 

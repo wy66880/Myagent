@@ -4,13 +4,13 @@
 
 ## 一、设计原则
 
-1. **基础类型先行**：11 类 knowledge unit，4 类 structure node；Cluster 属于发现候选，不是结构类型。
+1. **基础类型先行**：12 类 knowledge unit，4 类 structure node；Cluster 属于发现候选，不是结构类型。
 2. **发现优先于预设**：新类型必须来自摄入、查询、审查中的反复结构性需求。
 3. **类型晋升有证据**：候选类型必须证明现有类型无法清晰表达其语义角色。
 4. **迁移可恢复**：新增、合并、弃用类型须保留映射记录（见 taxonomy-migration-map.json）。
 5. **领域可替换**：不同垂直领域可扩展不同类型，但共享同一套生命周期和审查协议。
 
-## 二、Knowledge Units（11 类基础类型）
+## 二、Knowledge Units（12 类基础类型）
 
 | 目录 | type | 角色 |
 |------|------|------|
@@ -25,6 +25,7 @@
 | `political_entities/` | `political_entity` | 具有政治组织、治理结构或文明/国家身份的政治实体（国家/帝国/王国/城邦/文明等） |
 | `families/` | `family` | 有据家族/支系；同姓不证明同族 |
 | `archives/` | `archive` | 未刊档案、手稿、书信、记录；已出版书目文本归 `publication` |
+| `civilizations/` | `civilization` | 文明/文化共同体、考古学文化、文化传统；政治实体归 political_entity |
 
 ## 三、Structure Nodes（4 类）
 
@@ -64,4 +65,4 @@
 
 ## 六、Other Pool（类型积累池）
 
-无法归入当前 11 类正式类型的对象进入 `04-knowledge/structure/taxonomy/other-pool.jsonl`。`other` 不是第 12 类，也不是任何类型的子类；池中对象不建 KU 卡、不进入类型统计。阈值（同一 cluster ≥5 个同类项，或 ≥3 个独立来源）与判断结果见 `01-domain/other-pool.md`。
+无法归入当前 12 类正式类型的对象进入 `04-knowledge/structure/taxonomy/other-pool.jsonl`。`other` 不是第 12 类，也不是任何类型的子类；池中对象不建 KU 卡、不进入类型统计。阈值（同一 cluster ≥5 个同类项，或 ≥3 个独立来源）与判断结果见 `01-domain/other-pool.md`。

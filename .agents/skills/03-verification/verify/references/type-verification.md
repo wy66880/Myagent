@@ -1,6 +1,6 @@
 # 按类型验证流程 v4.0
 
-> 本文件定义当前 11 类 Knowledge Unit 与 claim / structure node 的验证优先级。优先级不表示“命中即通过”，而表示应优先收集哪类 evidence。
+> 本文件定义当前 12 类 Knowledge Unit 与 claim / structure node 的验证优先级。优先级不表示“命中即通过”，而表示应优先收集哪类 evidence。
 
 所有验证必须遵守：
 
@@ -187,7 +187,21 @@ collect 阶段只收集 evidence，不直接写库。apply 阶段才允许更新
 - 刊录本不等于原件；正文页码与 sources 定位分开。
 - 未刊档案归 archive；已出版书目文本归 publication。
 
-## 十三、Claim
+## 十三、Civilization（文明/文化）
+
+优先级：
+
+1. 考古学文化报告、遗址发掘报告、区域文化序列。
+2. 学术文献与权威百科对文化命名、分期和分布的交叉核对。
+3. 与政治实体、地点和族群的边界核对。
+
+写回规则：
+
+- 文明/文化需至少两类独立来源；单一来源只能保留为 tentative。
+- 考古学文化分期与文化归属须分开核对，不得把现代国族身份直接套用于史前文化。
+- 不与政治实体身份混淆；政治组织与治理结构归 political_entity。
+
+## 十四、Claim
 
 claim 不属于 KU。claim 验证走 `quality/claim-registry.yml` 与 evidence 绑定。
 
@@ -204,7 +218,7 @@ claim 不属于 KU。claim 验证走 `quality/claim-registry.yml` 与 evidence �
 - Wikipedia / Wikidata 命中通常不能验证解释性 claim。
 - 只有来源支持的 claim 可标 `source_backed`；多源强证据后才可考虑 `partially_verified` 或更高状态。
 
-## 十四、Structure Node
+## 十五、Structure Node
 
 domain / dimension / theme / topic 不是 KU；cluster 是 discovery candidate，也不是 KU。
 

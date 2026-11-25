@@ -63,6 +63,7 @@ DEFAULT_ROLE_BY_TYPE = {
     "political_entity": "historical_context",
     "family": "historical_context",
     "archive": "supporting_source",
+    "civilization": "historical_context",
 }
 
 

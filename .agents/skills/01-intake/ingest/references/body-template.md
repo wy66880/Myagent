@@ -1,6 +1,6 @@
 # 知识元正文模板 v5.0
 
-> 当前正文模板只适用于 11 类 KU：person / institution / place / work / publication / term / procedure / event / political_entity / family / archive。旧 ideas / concepts / techniques / cases 不再作为 KU 类型。
+> 当前正文模板只适用于 12 类 KU：person / institution / place / work / publication / term / procedure / event / political_entity / family / archive / civilization。旧 ideas / concepts / techniques / cases 不再作为 KU 类型。
 >
 > 本批保留正文 `## 验证状态`；`limits` 留在该节，不迁入 frontmatter。验证状态迁入 frontmatter 暂缓。
 
@@ -271,6 +271,23 @@ frontmatter 负责：
 - **call_number**:
 - **transcription_citation**:
 - **related_research**:
+```
+
+### civilization
+
+> 文明/文化共同体、考古学文化、文化传统；与政治实体、地点区分。初始模板，字段待实例校准。
+
+```markdown
+## 知识主体
+
+- **name_original**:
+- **name_zh**:
+- **period_active**:
+- **core_region**:
+- **defining_traits**:
+- **related_cultures**:
+- **related_sites**:
+- **related_events**:
 ```
 
 ## 四、值的形式与可追溯

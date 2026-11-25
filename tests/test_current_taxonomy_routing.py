@@ -10,10 +10,10 @@ from scripts import verify_collect_wikipedia
 
 
 class CurrentTaxonomyRoutingTests(unittest.TestCase):
-    def test_wikidata_matchers_cover_current_eleven_types(self):
+    def test_wikidata_matchers_cover_current_twelve_types(self):
         self.assertEqual(
             set(verify_collect_wikidata.TYPE_MATCHER),
-            {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive"},
+            {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive", "civilization"},
         )
 
     def test_claim_scope_uses_current_term_and_event_types(self):
@@ -24,10 +24,10 @@ class CurrentTaxonomyRoutingTests(unittest.TestCase):
         self.assertEqual(verify_collect_wikidata.infer_claim_scope("archive", "strong"), "entity_identity_only")
         self.assertEqual(verify_collect_wikidata.infer_claim_target("procedure", "term_existence"), "term")
 
-    def test_wikipedia_scope_uses_current_eleven_type_taxonomy(self):
+    def test_wikipedia_scope_uses_current_twelve_type_taxonomy(self):
         self.assertEqual(
             set(verify_collect_wikipedia.TYPE_ALIASES.values()),
-            {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive"},
+            {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive", "civilization"},
         )
         self.assertEqual(verify_collect_wikipedia.infer_claim_scope("term"), "term_existence")
         self.assertEqual(verify_collect_wikipedia.infer_claim_scope("procedure"), "term_existence")

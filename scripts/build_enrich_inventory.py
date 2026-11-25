@@ -14,7 +14,7 @@ import yaml
 
 BASE = Path(__file__).resolve().parents[1]
 DEFAULT_UNITS = BASE / "04-knowledge" / "units"
-UNIT_DIRS = ("persons", "institutions", "places", "works", "publications", "terms", "procedures", "events", "political_entities", "families", "archives")
+UNIT_DIRS = ("persons", "institutions", "places", "works", "publications", "terms", "procedures", "events", "political_entities", "families", "archives", "civilizations")
 
 
 _IRREGULAR_UNIT_DIRS = {"political_entities": "political_entity", "families": "family"}

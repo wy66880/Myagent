@@ -26,6 +26,7 @@ TYPE_COLORS = {
     "political_entity": "#84CC16",
     "family": "#F97316",
     "archive": "#64748B",
+    "civilization": "#14B8A6",
 }
 TYPE_ZH = {
     "person": "人物",
@@ -39,6 +40,7 @@ TYPE_ZH = {
     "political_entity": "政治实体",
     "family": "家族",
     "archive": "文献与档案",
+    "civilization": "文明/文化",
 }
 
 

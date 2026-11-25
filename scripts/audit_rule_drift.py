@@ -27,7 +27,7 @@ DIRECT_BATCH_REFERENCE = re.compile(r"06-runtime/automation/[^`\s)]+/")
 MAIN_FETCH_REFSPEC = "+refs/heads/main:refs/remotes/origin/main"
 EXPECTED_ORIGIN_URL = "https://github.com/fengbaifan/Infographic-Knowledge-Distillation.git"
 DEPRECATED_UNIT_TYPES = {"ideas", "propositions", "arguments", "concepts", "techniques", "cases"}
-CURRENT_UNIT_TYPES = {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive"}
+CURRENT_UNIT_TYPES = {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive", "civilization"}
 CURRENT_UNIT_DIRECTORIES = (
     {f"{unit_type}s" for unit_type in CURRENT_UNIT_TYPES if unit_type not in {"political_entity", "family"}}
     | {"political_entities", "families"}

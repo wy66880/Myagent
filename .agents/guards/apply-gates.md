@@ -9,7 +9,7 @@
 1. processing manifest 明确声明 profile；新来源使用 `compact-v4`，历史包保留 legacy profile。
 2. 当前 profile 要求的 source spans、reading coverage、candidate ledger 和 decision ledger 均存在且闭合；不得同时要求两套 profile 的重复工件。
 3. source span 或 source citation 已绑定。
-4. 类型在当前 11 类 KU 受控词表中。
+4. 类型在当前 12 类 KU 受控词表中。
 5. 至少 1 个真实 source，且 `source_count` 与来源记录一致。
 6. Agent 已完成语义阅读与类型裁决；机械覆盖检查不能替代该判断。
 

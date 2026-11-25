@@ -4,7 +4,7 @@
 
 ## 一、对象与层级
 
-1. 当前基础对象为 11 类 KU、4 类 structure node 与 assertion/evidence 层；能用 `sub_type` 表达的问题不晋升为新类型；国家、帝国、王国、城邦、文明等政治实体归 `political_entity`，不归 `place`；家族/支系归 `family`；未刊档案归 `archive`；已出版书目文本归 `publication`。
+1. 当前基础对象为 12 类 KU、4 类 structure node 与 assertion/evidence 层；能用 `sub_type` 表达的问题不晋升为新类型；国家、帝国、王国、城邦、文明等政治实体归 `political_entity`，不归 `place`；家族/支系归 `family`；未刊档案归 `archive`；已出版书目文本归 `publication`；文明/文化共同体归 `civilization`，不归 `political_entity` 或 `place`。
 2. canonical hierarchy 为 `domain -> dimension -> theme -> topic -> KU`。
 3. 当前 Level 1 是“信息可视化的历史与理论”；A–E 是 Level 2 维度，不是五个 domain。
 4. A.1/B.2 等稳定代码是 Level 3 Theme；Topic 是可研究问题，KU 可以通过多个 `topic_memberships` 支持多个 Topic。

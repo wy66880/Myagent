@@ -334,7 +334,7 @@ def check_empty_frontmatter_values(files: list[Path]) -> list[dict]:
     return findings
 
 
-TYPE_NAMES_BARE = {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive"}
+TYPE_NAMES_BARE = {"person", "institution", "place", "work", "publication", "term", "procedure", "event", "political_entity", "family", "archive", "civilization"}
 
 PLACEHOLDER_PATTERNS = [
     "待补充", "TODO", "TBD", "相关描述", "相关内容", "重要概念",

@@ -26,7 +26,7 @@ HIERARCHY_FIELDS = ("primary_domain", "primary_dimension", "primary_theme", "top
 FRONTMATTER_RE = re.compile(r"\A(?:\ufeff)?---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9'-]{2,}|[\u4e00-\u9fff]{2,}")
 UNIT_LINK_RE = re.compile(r"\.\./\.\./units/([A-Za-z0-9_./-]+\.md)")
-UNIT_DIRS = ("persons", "institutions", "places", "works", "publications", "terms", "procedures", "events", "political_entities", "families", "archives")
+UNIT_DIRS = ("persons", "institutions", "places", "works", "publications", "terms", "procedures", "events", "political_entities", "families", "archives", "civilizations")
 ALLOWED_ROLES = {
     "term_anchor",
     "representative_work",
@@ -54,6 +54,7 @@ DEFAULT_ROLE_BY_TYPE = {
     "political_entity": "historical_context",
     "family": "historical_context",
     "archive": "supporting_source",
+    "civilization": "historical_context",
 }
 
 

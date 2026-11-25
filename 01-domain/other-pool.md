@@ -4,7 +4,7 @@
 
 `other` 不是第十二类，也不是任何正式类型的 `sub_type`。它是一个**类型积累池**：
 
-- 只接收分析后无法归入当前正式类型集合（现为 11 类）的对象。
+- 只接收分析后无法归入当前正式类型集合（现为 12 类）的对象。
 - 池中对象**不建 KU 卡**，不写入 `04-knowledge/units/`。
 - 池中对象**不进入类型统计**：不进入 `by_type`、知识图谱类型统计、health 类型覆盖或任何正式类型计数。
 - 池中对象必须**保留完整记录**，以便阈值触发后做类型涌现判断。
@@ -41,7 +41,7 @@
   "recorded_at": "YYYY-MM-DD",
   "working_label_zh": "<中文工作名>",
   "working_label_en": "<English working label>",
-  "why_unclassifiable": "<为什么现有 11 类都无法容纳>",
+  "why_unclassifiable": "<为什么现有 12 类都无法容纳>",
   "boundary_tests": [
     {
       "type": "<被排除的正式类型>",
