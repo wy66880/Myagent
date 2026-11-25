@@ -130,7 +130,7 @@ frontmatter 负责：
 - **related_events**:
 ```
 
-> 政治实体（国家、帝国、王国、城邦、文明）使用 `political_entity`，不使用 place 模板。
+> 政治实体（国家、帝国、王国、城邦）使用 `political_entity`；文明/文化归 `civilization`；二者均不使用 place 模板。
 
 ### work
 

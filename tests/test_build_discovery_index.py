@@ -215,3 +215,34 @@ class DiscoveryIndexTests(unittest.TestCase):
         self.assertEqual(candidates[0]["state"], "needs_evidence")
         self.assertTrue(any("transition expected state approved but found needs_evidence" in issue for issue in manifest["issues"]))
         self.assertTrue(any("unknown candidate unknown" in issue for issue in manifest["issues"]))
+
+    def test_processing_decision_ledger_is_indexed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "03-processing" / "example" / "candidate-ledger.jsonl"
+            source.parent.mkdir(parents=True)
+            source.write_text(json.dumps(candidate("creator-a", "source", "unit")) + "\n", encoding="utf-8")
+            transition_path = root / "03-processing" / "example" / "candidate-decision-ledger.jsonl"
+            transition_path.write_text(json.dumps({
+                "candidate_id": "creator-a",
+                "expected_state": "needs_evidence",
+                "state": "deferred",
+                "decision": {
+                    "status": "deferred",
+                    "reason": "Boundary review reroute.",
+                    "decided_by": "Agent",
+                    "decided_at": "2026-11-25",
+                },
+                "updated_at": "2026-11-25",
+            }) + "\n", encoding="utf-8")
+            (root / "06-runtime" / "automation").mkdir(parents=True)
+
+            candidates, manifest = build_discovery_index.build(root)
+
+        self.assertEqual(candidates[0]["state"], "deferred")
+        self.assertEqual(manifest["applied_candidate_transition_counts"], {"needs_evidence->deferred": 1})
+        self.assertIn(
+            "03-processing/example/candidate-decision-ledger.jsonl",
+            manifest["candidate_transition_source_counts"],
+        )
+        self.assertEqual(manifest["issues"], [])

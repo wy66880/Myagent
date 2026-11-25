@@ -97,13 +97,18 @@ def candidate_sources(root: Path) -> list[Path]:
 
 
 def candidate_decision_sources(root: Path) -> list[Path]:
+    paths: set[Path] = set()
+    processing = root / "03-processing"
+    if processing.is_dir():
+        paths.update(
+            path for path in processing.rglob("candidate-decision-ledger.jsonl") if path.is_file()
+        )
     runtime = root / "06-runtime" / "automation"
-    if not runtime.is_dir():
-        return []
-    return sorted(
-        (path for path in runtime.rglob("candidate-decision-ledger.jsonl") if path.is_file()),
-        key=lambda path: path.relative_to(root).as_posix(),
-    )
+    if runtime.is_dir():
+        paths.update(
+            path for path in runtime.rglob("candidate-decision-ledger.jsonl") if path.is_file()
+        )
+    return sorted(paths, key=lambda path: path.relative_to(root).as_posix())
 
 
 def load_source(path: Path) -> list[dict]:
