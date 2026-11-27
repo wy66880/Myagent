@@ -23,10 +23,10 @@
 
 ## 三、候选观察队列
 
-| 文件 | 职责 |
+| 对象 | 职责 |
 |---|---|
-| `04-knowledge/structure/taxonomy/type-candidates.md` | 类型候选观察队列 |
-| `04-knowledge/structure/dimension-candidates.md` | 维度候选观察队列 |
+| 类型候选观察队列（尚未 materialize） | 当前无候选观察记录；属研究债务，不建空文件 |
+| 维度候选观察队列（尚未 materialize） | 当前无候选观察记录；属研究债务，不建空文件 |
 | `04-knowledge/structure/taxonomy/other-pool.jsonl` | 无法归入十二类的对象积累池（不建卡、不计入类型统计） |
 
 ## 四、当前执行约束

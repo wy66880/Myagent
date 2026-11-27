@@ -1,2 +1,103 @@
-# 新项目输出登记；尚无输出。
-[]
+version: "1.0"
+records:
+  - output_id: knowledge-graph
+    output_type: knowledge_graph
+    artifact_patterns:
+      - 05-outputs/knowledge-graph.html
+      - 05-outputs/knowledge-graph-data.json
+      - 05-outputs/knowledge-graph-data.js
+      - 05-outputs/knowledge-graph-v2.css
+    used_units:
+      - events/battle-of-kadesh.md
+      - civilizations/acheulean.md
+      - civilizations/ancient-egypt.md
+      - civilizations/erlitou.md
+      - civilizations/indus-valley.md
+      - civilizations/longshan.md
+      - civilizations/minoan.md
+      - civilizations/oldowan.md
+      - civilizations/olmec.md
+      - civilizations/phoenicians.md
+      - civilizations/sumer.md
+      - civilizations/ubaid.md
+      - civilizations/uruk.md
+      - civilizations/yangshao.md
+      - political_entities/carthage.md
+      - political_entities/shang-dynasty.md
+      - political_entities/xia-dynasty.md
+      - political_entities/zhou-dynasty.md
+      - places/banpo-site.md
+      - places/langdale-pike.md
+      - places/mesopotamia.md
+      - places/mohenjo-daro.md
+      - places/olduvai-gorge.md
+      - publications/kaogongji.md
+      - procedures/levallois-technique.md
+      - procedures/piece-mold-casting.md
+      - procedures/polished-stone-axe-production.md
+      - procedures/pottery-making.md
+      - terms/bireme.md
+      - terms/bronze-inscriptions.md
+      - terms/cave-and-rock-art.md
+      - terms/chariot.md
+      - terms/civilization-urban-society.md
+      - terms/cuneiform.md
+      - terms/design.md
+      - terms/ding-bronze-vessel.md
+      - terms/early-civilizations-period.md
+      - terms/egyptian-hieroglyphs.md
+      - terms/legalism.md
+      - terms/long-count-calendar.md
+      - terms/mode-1-5-tool-classification.md
+      - terms/neolithic.md
+      - terms/oracle-bone-script.md
+      - terms/papyrus.md
+      - terms/pharaoh.md
+      - terms/phoenician-alphabet.md
+      - terms/pictographic-writing.md
+      - terms/plow.md
+      - terms/potters-wheel.md
+      - terms/proto-bantu.md
+      - terms/small-seal-script.md
+      - terms/stone-age-periods.md
+      - terms/trireme.md
+    used_claims: []
+    used_relations: []
+    source_refs:
+      - web-2026-prehistory-ch1
+      - web-2026-early-civilization-ch2
+    uncertain_points:
+      - 包含 53 个 KU 的展示快照；均为单来源、未做外部事实验证
+    candidate_refs: []
+    file_back_status: not_reviewed
+
+  - output_id: knowledge-graph-2d-snapshot
+    output_type: knowledge_graph_snapshot
+    artifact_patterns:
+      - 05-outputs/knowledge-graph-2d.html
+      - 05-outputs/knowledge-graph-2d-data.json
+      - 05-outputs/knowledge-graph-2d-data.js
+    used_units: []
+    used_claims: []
+    used_relations: []
+    source_refs: []
+    uncertain_points:
+      - 早期二维快照数据为空，未与当前知识库同步；仅作历史存档
+    candidate_refs: []
+    file_back_status: not_reviewed
+
+  - output_id: support-assets
+    output_type: support_asset
+    artifact_patterns:
+      - 05-outputs/assets/cover-brinton-1914.png
+      - 05-outputs/assets/cover-lima-circles-2017.png
+      - 05-outputs/assets/cover-rendgen-history-2019.png
+      - 05-outputs/assets/ikd-mark.png
+    used_units: []
+    used_claims: []
+    used_relations: []
+    source_refs: []
+    uncertain_points:
+      - 静态封面/标识资产，来源与用途未逐一核验
+    candidate_refs: []
+    file_back_status: not_reviewed

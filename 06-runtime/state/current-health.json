@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-27T15:31:49",
+  "timestamp": "2026-11-27T17:41:48",
   "rule_authority": {
     "agents_dir_exists": true,
     "agents_settings_exists": true,
@@ -12,9 +12,9 @@
     "legacy_references": 0
   },
   "summary": {
-    "total_units": 1,
-    "type_coverage": "1/12",
-    "base_type_coverage": "1/12",
+    "total_units": 53,
+    "type_coverage": "7/12",
+    "base_type_coverage": "7/12",
     "structure_node_coverage": "1/4",
     "deprecated_type_drift": 0,
     "hierarchy_version": "missing"
@@ -28,29 +28,29 @@
   "structure_node_type_issues": [],
   "hierarchy_structure_issues": [],
   "hierarchy_assignment": {
-    "total_units": 1,
+    "total_units": 53,
     "complete_assignments": 0,
-    "units_missing_any_assignment": 1,
+    "units_missing_any_assignment": 53,
     "field_coverage": {
-      "primary_domain": "1/1",
-      "primary_dimension": "1/1",
-      "primary_theme": "1/1",
-      "topic_memberships": "0/1"
+      "primary_domain": "53/53",
+      "primary_dimension": "53/53",
+      "primary_theme": "53/53",
+      "topic_memberships": "0/53"
     }
   },
   "counts_by_type": {
     "persons": 0,
     "institutions": 0,
-    "places": 0,
+    "places": 5,
     "works": 0,
-    "publications": 0,
-    "terms": 1,
-    "procedures": 0,
-    "events": 0,
-    "political_entities": 0,
+    "publications": 1,
+    "terms": 25,
+    "procedures": 4,
+    "events": 1,
+    "political_entities": 4,
     "families": 0,
     "archives": 0,
-    "civilizations": 0
+    "civilizations": 13
   },
   "required_field_missing": {
     "title": [],
@@ -83,10 +83,77 @@
       "04-knowledge/units/terms/design.md"
     ],
     "location": [
-      "04-knowledge/units/terms/design.md"
+      "04-knowledge/units/publications/kaogongji.md",
+      "04-knowledge/units/terms/bireme.md",
+      "04-knowledge/units/terms/bronze-inscriptions.md",
+      "04-knowledge/units/terms/cave-and-rock-art.md",
+      "04-knowledge/units/terms/chariot.md",
+      "04-knowledge/units/terms/civilization-urban-society.md",
+      "04-knowledge/units/terms/cuneiform.md",
+      "04-knowledge/units/terms/design.md",
+      "04-knowledge/units/terms/ding-bronze-vessel.md",
+      "04-knowledge/units/terms/early-civilizations-period.md",
+      "04-knowledge/units/terms/egyptian-hieroglyphs.md",
+      "04-knowledge/units/terms/legalism.md",
+      "04-knowledge/units/terms/long-count-calendar.md",
+      "04-knowledge/units/terms/mode-1-5-tool-classification.md",
+      "04-knowledge/units/terms/neolithic.md",
+      "04-knowledge/units/terms/oracle-bone-script.md",
+      "04-knowledge/units/terms/papyrus.md",
+      "04-knowledge/units/terms/pharaoh.md",
+      "04-knowledge/units/terms/phoenician-alphabet.md",
+      "04-knowledge/units/terms/pictographic-writing.md",
+      "04-knowledge/units/terms/plow.md",
+      "04-knowledge/units/terms/potters-wheel.md",
+      "04-knowledge/units/terms/proto-bantu.md",
+      "04-knowledge/units/terms/small-seal-script.md",
+      "04-knowledge/units/terms/stone-age-periods.md",
+      "04-knowledge/units/terms/trireme.md",
+      "04-knowledge/units/procedures/levallois-technique.md",
+      "04-knowledge/units/procedures/piece-mold-casting.md",
+      "04-knowledge/units/procedures/polished-stone-axe-production.md",
+      "04-knowledge/units/procedures/pottery-making.md",
+      "04-knowledge/units/events/battle-of-kadesh.md",
+      "04-knowledge/units/political_entities/carthage.md",
+      "04-knowledge/units/political_entities/shang-dynasty.md",
+      "04-knowledge/units/political_entities/xia-dynasty.md",
+      "04-knowledge/units/political_entities/zhou-dynasty.md",
+      "04-knowledge/units/civilizations/acheulean.md",
+      "04-knowledge/units/civilizations/ancient-egypt.md",
+      "04-knowledge/units/civilizations/erlitou.md",
+      "04-knowledge/units/civilizations/indus-valley.md",
+      "04-knowledge/units/civilizations/longshan.md",
+      "04-knowledge/units/civilizations/minoan.md",
+      "04-knowledge/units/civilizations/oldowan.md",
+      "04-knowledge/units/civilizations/olmec.md",
+      "04-knowledge/units/civilizations/phoenicians.md",
+      "04-knowledge/units/civilizations/sumer.md",
+      "04-knowledge/units/civilizations/ubaid.md",
+      "04-knowledge/units/civilizations/uruk.md",
+      "04-knowledge/units/civilizations/yangshao.md"
     ]
   },
   "recommended_field_missing_by_type": {
+    "places": {
+      "sub_type": 0,
+      "tags": 0,
+      "evidence_status": 0,
+      "aliases": 0,
+      "status": 0,
+      "conflicts": 0,
+      "links": 0,
+      "location": 0
+    },
+    "publications": {
+      "sub_type": 0,
+      "tags": 0,
+      "evidence_status": 0,
+      "aliases": 0,
+      "status": 0,
+      "conflicts": 0,
+      "links": 0,
+      "location": 1
+    },
     "terms": {
       "sub_type": 0,
       "tags": 0,
@@ -95,7 +162,47 @@
       "status": 1,
       "conflicts": 1,
       "links": 1,
+      "location": 25
+    },
+    "procedures": {
+      "sub_type": 0,
+      "tags": 0,
+      "evidence_status": 0,
+      "aliases": 0,
+      "status": 0,
+      "conflicts": 0,
+      "links": 0,
+      "location": 4
+    },
+    "events": {
+      "sub_type": 0,
+      "tags": 0,
+      "evidence_status": 0,
+      "aliases": 0,
+      "status": 0,
+      "conflicts": 0,
+      "links": 0,
       "location": 1
+    },
+    "political_entities": {
+      "sub_type": 0,
+      "tags": 0,
+      "evidence_status": 0,
+      "aliases": 0,
+      "status": 0,
+      "conflicts": 0,
+      "links": 0,
+      "location": 4
+    },
+    "civilizations": {
+      "sub_type": 0,
+      "tags": 0,
+      "evidence_status": 0,
+      "aliases": 0,
+      "status": 0,
+      "conflicts": 0,
+      "links": 0,
+      "location": 13
     }
   },
   "frontmatter_missing": [],
@@ -140,9 +247,9 @@
     "chunk_meta_missing": 0
   },
   "evidence_ref": {
-    "sources_with_evidence_ref": 1,
+    "sources_with_evidence_ref": 53,
     "sources_without_evidence_ref": 0,
-    "evidence_ref_resolvable": 1,
+    "evidence_ref_resolvable": 53,
     "evidence_ref_broken": 0
   },
   "claim_traceability": {
@@ -226,151 +333,8 @@
     ]
   },
   "rule_drift": {
-    "findings": 32,
-    "details": [
-      {
-        "issue": "active_reference_target_missing",
-        "file": "01-domain/index.md",
-        "path": "04-knowledge/structure/dimension-candidates.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": "01-domain/index.md",
-        "path": "04-knowledge/structure/taxonomy/type-candidates.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/06-growth/synthesize/SKILL.md",
-        "path": "06-runtime/state/candidate-index.jsonl"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/07-output/retrospect/SKILL.md",
-        "path": "06-runtime/state/candidate-index.jsonl"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/08-inspection/inspector/SKILL.md",
-        "path": "06-runtime/state/discovery-manifest.json"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "04-knowledge/structure/dimension-candidates.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "04-knowledge/structure/hierarchy/index.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "05-outputs/index/index.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "05-outputs/index/persons.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "05-outputs/index/places.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "05-outputs/index/publications.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "05-outputs/index/works.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md",
-        "path": "06-runtime/state/candidate-index.jsonl"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/00-coordination/system-upgrade/references/runtime-artifact-retention.md",
-        "path": "06-runtime/state/generated-projections-manifest.json"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/assets/cover-brinton-1914.png"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/assets/cover-lima-circles-2017.png"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/assets/cover-rendgen-history-2019.png"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/assets/ikd-mark.png"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/exports/.gitkeep"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/index/.gitkeep"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph-2d-data.js"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph-2d-data.json"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph-2d.html"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph-data.js"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph-data.json"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph-v2.css"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/knowledge-graph.html"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/vendor/README.md"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/vendor/d3.LICENSE.txt"
-      },
-      {
-        "issue": "output_artifact_unregistered",
-        "path": "05-outputs/vendor/d3.v7.9.0.min.js"
-      },
-      {
-        "issue": "output_gallery_stale",
-        "file": "05-outputs/index/output-gallery.md"
-      },
-      {
-        "issue": "output_navigation_snapshot_input_missing",
-        "file": "05-outputs/index/index.md"
-      }
-    ]
+    "findings": 0,
+    "details": []
   },
   "architecture_drift": {
     "deprecated_type_drift": 0,
@@ -387,7 +351,8 @@
         "language_original": "0/0",
         "name_zh": "0/0",
         "translation_status": "0/0"
-      }
+      },
+      "field_source": "frontmatter"
     },
     "institutions": {
       "total": 0,
@@ -396,7 +361,8 @@
         "name_original_language": "0/0",
         "name_zh": "0/0",
         "translation_status": "0/0"
-      }
+      },
+      "field_source": "frontmatter"
     },
     "works": {
       "total": 0,
@@ -404,30 +370,41 @@
         "title_original": "0/0",
         "title_original_language": "0/0",
         "title_zh": "0/0"
-      }
+      },
+      "field_source": "frontmatter"
     },
     "publications": {
-      "total": 0,
+      "total": 1,
       "coverage": {
-        "title_original": "0/0",
-        "title_original_language": "0/0",
-        "title_zh": "0/0"
+        "title_original": "1/1",
+        "title_original_language": "1/1",
+        "title_zh": "1/1"
+      },
+      "field_source": "body",
+      "warnings": {
+        "frontmatter_only": {},
+        "body_frontmatter_mismatch": {}
       }
     },
     "terms": {
-      "total": 1,
+      "total": 25,
       "coverage": {
-        "term_original": "0/1",
-        "term_zh": "0/1",
-        "academic_translation_status": "0/1"
+        "term_original": "25/25",
+        "term_zh": "25/25",
+        "academic_translation_status": "25/25"
+      },
+      "field_source": "body",
+      "warnings": {
+        "frontmatter_only": {},
+        "body_frontmatter_mismatch": {}
       }
     }
   },
   "translation_index_integrity": {
     "index_exists": true,
-    "expected": 1,
-    "indexed": 1,
-    "declared_total": 1,
+    "expected": 26,
+    "indexed": 26,
+    "declared_total": 26,
     "missing": [],
     "stale": [],
     "duplicate": [],
@@ -445,8 +422,10 @@
     "relation_type_coverage": "0/67"
   },
   "output_file_back": {
-    "total_outputs": 0,
-    "status_counts": {},
+    "total_outputs": 3,
+    "status_counts": {
+      "not_reviewed": 3
+    },
     "deferred": 0
   },
   "runtime_artifact_retention": {
@@ -461,26 +440,26 @@
   "structural_health": {
     "score_kind": "structural_contract_health",
     "max_score": 130,
-    "total": 116,
+    "total": 122,
     "rule_authority": 20,
-    "frontmatter": 17,
+    "frontmatter": 20,
     "verification_semantics": 20,
     "traceability": 7,
     "dataflow": 10,
     "report_freshness": 10,
-    "engineering_safety": 2,
+    "engineering_safety": 5,
     "recall_quality": 15,
     "semantic_artifact_integrity": 15
   },
   "knowledge_structure_quality": {
     "score_kind": "knowledge_schema_and_state_integrity",
     "max_score": 65,
-    "total": 55,
+    "total": 53,
     "disambiguation": 15,
     "type_correctness": 10,
     "enum_validity": 10,
     "verification_coverage": 10,
-    "recommended_fields": 10,
+    "recommended_fields": 8,
     "hierarchy_assignment": 0
   },
   "evidence_quality": {
@@ -494,41 +473,99 @@
   },
   "knowledge_maturity": {
     "metric_kind": "unscored_semantic_maturity",
-    "total_units": 1,
+    "total_units": 53,
     "source_count_distribution": {
-      "single_source": 1
+      "single_source": 53
     },
     "confidence_distribution": {
-      "medium": 1
+      "medium": 53
     },
     "consensus_distribution": {
-      "tentative": 1
+      "disputed": 1,
+      "tentative": 52
     },
     "evidence_status_distribution": {
-      "source_backed": 1
+      "source_backed": 53
     },
     "isolated_units": {
-      "count": 1,
+      "count": 53,
       "sample": [
-        "terms/design.md"
+        "civilizations/acheulean.md",
+        "civilizations/ancient-egypt.md",
+        "civilizations/erlitou.md",
+        "civilizations/indus-valley.md",
+        "civilizations/longshan.md",
+        "civilizations/minoan.md",
+        "civilizations/oldowan.md",
+        "civilizations/olmec.md",
+        "civilizations/phoenicians.md",
+        "civilizations/sumer.md",
+        "civilizations/ubaid.md",
+        "civilizations/uruk.md",
+        "civilizations/yangshao.md",
+        "events/battle-of-kadesh.md",
+        "places/banpo-site.md",
+        "places/langdale-pike.md",
+        "places/mesopotamia.md",
+        "places/mohenjo-daro.md",
+        "places/olduvai-gorge.md",
+        "political_entities/carthage.md",
+        "political_entities/shang-dynasty.md",
+        "political_entities/xia-dynasty.md",
+        "political_entities/zhou-dynasty.md",
+        "procedures/levallois-technique.md",
+        "procedures/piece-mold-casting.md"
       ]
     },
     "candidate_debt": {
-      "total": 0,
-      "by_state": {},
-      "by_candidate_type": {}
+      "total": 36,
+      "by_origin_type": {
+        "source": 36
+      },
+      "by_candidate_type": {
+        "claim": 17,
+        "unit": 19
+      },
+      "by_state": {
+        "deferred": 19,
+        "needs_evidence": 17
+      },
+      "by_package": {
+        "ch1": 12,
+        "ch2": 24
+      }
     },
     "candidate_inventory": {
-      "total": 0,
-      "by_state": {},
-      "by_candidate_type": {}
+      "total": 90,
+      "by_origin_type": {
+        "source": 90
+      },
+      "by_candidate_type": {
+        "claim": 17,
+        "unit": 73
+      },
+      "by_state": {
+        "applied": 52,
+        "deferred": 19,
+        "needs_evidence": 17,
+        "no_delta": 1,
+        "rejected": 1
+      },
+      "by_lifecycle_class": {
+        "active": 36,
+        "terminal": 54
+      },
+      "by_package": {
+        "ch1": 24,
+        "ch2": 66
+      }
     },
     "research_debt": {
-      "single_source_units": 1,
-      "tentative_units": 1,
+      "single_source_units": 53,
+      "tentative_units": 52,
       "low_confidence_units": 0,
-      "candidates_needing_evidence": 0,
-      "units_missing_hierarchy_assignment": 1
+      "candidates_needing_evidence": 17,
+      "units_missing_hierarchy_assignment": 53
     }
   },
   "content_quality": {
@@ -549,7 +586,7 @@
     "placeholder_content": 0,
     "fm_body_verify_conflict": 0,
     "forbidden_sections_warnings": 0,
-    "total_files": 1,
+    "total_files": 53,
     "total_findings": 0
   }
 }

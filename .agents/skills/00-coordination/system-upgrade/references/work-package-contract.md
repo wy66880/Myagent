@@ -33,6 +33,8 @@ created_at: ISO-8601
 updated_at: ISO-8601
 ```
 
+`candidate_id` 在单包内是本地稳定 ID。统一候选投影必须按处理包命名空间化为 `<package_id>-<local_candidate_id>`，并在投影记录中保留 `package_id`、`local_candidate_id` 和 `package_path`；原始 `candidate-ledger.jsonl` 不改写，`local_candidate_id` 保留原始 provenance。跨包重复 ID 若不命名空间化，投影必须 fail closed。
+
 正式状态：
 
 ```text

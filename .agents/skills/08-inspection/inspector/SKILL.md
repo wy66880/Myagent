@@ -20,7 +20,7 @@ Inspector 报告仓库当前状态与下一可执行边界，不重写规则，�
 - `scripts/audit_repo.py`: read-only live audit.
 - `06-runtime/state/current-health.json`: generated snapshot.
 - `06-runtime/governance/governance-backlog.md`: categorized derived backlog.
-- `06-runtime/state/discovery-manifest.json`: active candidate baseline.
+- `discovery-manifest.json`: active candidate baseline（处理包候选已按 `<package_id>-<local_candidate_id>` 命名空间化）。
 
 ## 必须区分
 

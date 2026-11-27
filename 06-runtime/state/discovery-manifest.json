@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.1",
+  "generator": "scripts/build_discovery_index.py",
+  "parameters": [],
+  "baseline_input_fingerprint": "sha256:91ca91b3db92b0901c812ebbba250763eead3f2121d02ceb57dfd605861cf356",
+  "input_state": {
+    "03-processing/web-2026-early-civilization-ch2/candidate-ledger.jsonl": "sha256:ba2263002c6a4453ad27d1e0f94ef711a54d91ef2a9a48e010b94fb71eedb603",
+    "03-processing/web-2026-prehistory-ch1/candidate-ledger.jsonl": "sha256:c9d501d4ea9f0074e1d678f7995248e3a5c0a129ded5b1e7f3b6a4286e05306e",
+    "04-knowledge/quality/relation-candidates.yml": "sha256:ccdcad35555a93c685390e7fb11d8457b51b3d9714e072b40736afbb60b7764a",
+    "03-processing/web-2026-early-civilization-ch2/candidate-decision-ledger.jsonl": "sha256:c65748aa8f3010c14a391ceda16e40322ffc4bc4c7f0d27a510148191da57932",
+    "03-processing/web-2026-prehistory-ch1/candidate-decision-ledger.jsonl": "sha256:194cd4f59e84bbe6a39d45537e3308caf756c82a4ca07d9a2e2afc16a84f07ba"
+  },
+  "source_counts": {
+    "03-processing/web-2026-early-civilization-ch2/candidate-ledger.jsonl": 66,
+    "03-processing/web-2026-prehistory-ch1/candidate-ledger.jsonl": 24,
+    "04-knowledge/quality/relation-candidates.yml": 0
+  },
+  "candidate_transition_source_counts": {
+    "03-processing/web-2026-early-civilization-ch2/candidate-decision-ledger.jsonl": 67,
+    "03-processing/web-2026-prehistory-ch1/candidate-decision-ledger.jsonl": 24
+  },
+  "applied_candidate_transition_counts": {
+    "approved->applied": 51,
+    "approved->deferred": 18,
+    "approved->no_delta": 1,
+    "approved->rejected": 1,
+    "deferred->deferred": 1,
+    "deferred->ready_for_review": 1,
+    "needs_evidence->needs_evidence": 17,
+    "ready_for_review->applied": 1
+  },
+  "candidate_counts": {
+    "total": 90,
+    "by_origin_type": {
+      "source": 90
+    },
+    "by_candidate_type": {
+      "claim": 17,
+      "unit": 73
+    },
+    "by_state": {
+      "applied": 52,
+      "deferred": 19,
+      "needs_evidence": 17,
+      "no_delta": 1,
+      "rejected": 1
+    },
+    "by_lifecycle_class": {
+      "active": 36,
+      "terminal": 54
+    },
+    "by_package": {
+      "ch1": 24,
+      "ch2": 66
+    }
+  },
+  "actionable_candidate_counts": {
+    "total": 36,
+    "by_origin_type": {
+      "source": 36
+    },
+    "by_candidate_type": {
+      "claim": 17,
+      "unit": 19
+    },
+    "by_state": {
+      "deferred": 19,
+      "needs_evidence": 17
+    },
+    "by_package": {
+      "ch1": 12,
+      "ch2": 24
+    }
+  },
+  "legacy_projection_normalizations": {
+    "needs_evidence_decision_to_pending": 17,
+    "origin_type_semantic_unit_to_source": 90
+  },
+  "issues": [],
+  "output_hashes": {
+    "06-runtime/state/candidate-index.jsonl": "sha256:8a79b037a2144bbcb02cda12c21a3f040f09b013ae13d08b033d8d6699039888"
+  }
+}

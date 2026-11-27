@@ -195,6 +195,35 @@ def body_only_required_fields_check(text: str) -> list[str]:
     return result
 
 
+BODY_KNOWLEDGE_FIELD_RE = re.compile(
+    r"^\s*-\s+\*\*(?P<field>[^*]+?)\*\*\s*:\s*(?P<value>.*)$",
+    re.MULTILINE,
+)
+
+
+def body_knowledge_fields(text: str) -> dict[str, str]:
+    """Read `- **field**: value` entries from the `## 知识主体` section.
+
+    Type-specific fields are body-only by contract; frontmatter is not the
+    authority for them (knowledge-unit-field-contract.md §V).
+    """
+    _, body = split_frontmatter_body(text)
+    heading = re.search(r"^##\s+知识主体\s*$", body, re.MULTILINE)
+    if not heading:
+        return {}
+    section = body[heading.end():]
+    next_heading = re.search(r"^##\s+", section, re.MULTILINE)
+    if next_heading:
+        section = section[:next_heading.start()]
+    fields: dict[str, str] = {}
+    for match in BODY_KNOWLEDGE_FIELD_RE.finditer(section):
+        field = match.group("field").strip()
+        value = match.group("value").strip()
+        if field and field not in fields:
+            fields[field] = value
+    return fields
+
+
 def discover_unit_types(base: Path) -> list[str]:
     units = base / "04-knowledge" / "units"
     discovered = sorted(path.name for path in units.iterdir() if path.is_dir()) if units.exists() else []
@@ -1485,6 +1514,10 @@ TRANSLATION_FIELD_GROUPS = {
 
 TRANSLATION_INDEX_TYPES = ["persons", "terms", "publications", "works", "institutions"]
 
+# Type-specific translation fields are authoritative in `## 知识主体`;
+# frontmatter is only a compatibility/index location, not the source of truth.
+TRANSLATION_BODY_FIELD_GROUPS = {"terms", "publications"}
+
 
 def translation_coverage_gap_count(translation_health: dict) -> int:
     gaps = 0
@@ -1501,6 +1534,10 @@ def translation_coverage_gap_count(translation_health: dict) -> int:
     return gaps
 
 
+def _normalized_translation_value(value: str) -> str:
+    return value.strip().strip('"').strip("'").strip()
+
+
 def translation_health_check(base: Path) -> dict:
     units = base / "04-knowledge" / "units"
     result = {}
@@ -1510,16 +1547,44 @@ def translation_health_check(base: Path) -> dict:
         d = units / type_name
         if not d.exists():
             continue
-        fcount = len(list(d.glob("*.md")))
+        files = sorted(d.glob("*.md"))
+        fcount = len(files)
+        file_data = []
+        for f in files:
+            text = f.read_text(encoding="utf-8")
+            body_values = body_knowledge_fields(text) if type_name in TRANSLATION_BODY_FIELD_GROUPS else {}
+            file_data.append((f, text, body_values))
         field_coverage = {}
+        frontmatter_only: dict[str, list[str]] = {}
+        mismatches: dict[str, list[str]] = {}
         for fld in fields:
             cnt = 0
-            for f in d.glob("*.md"):
-                frontmatter = extract_frontmatter(f.read_text(encoding="utf-8"))
-                if re.search(rf"^{fld}:", frontmatter, re.MULTILINE):
-                    cnt += 1
+            for f, text, body_values in file_data:
+                if type_name in TRANSLATION_BODY_FIELD_GROUPS:
+                    body_value = body_values.get(fld, "")
+                    fm_value = scalar_frontmatter_field(text, fld)
+                    if body_value:
+                        cnt += 1
+                        if fm_value and _normalized_translation_value(fm_value) != _normalized_translation_value(body_value):
+                            mismatches.setdefault(fld, []).append(f.relative_to(base).as_posix())
+                    elif fm_value:
+                        frontmatter_only.setdefault(fld, []).append(f.relative_to(base).as_posix())
+                else:
+                    frontmatter = extract_frontmatter(text)
+                    if re.search(rf"^{re.escape(fld)}:", frontmatter, re.MULTILINE):
+                        cnt += 1
             field_coverage[fld] = f"{cnt}/{fcount}"
-        result[type_name] = {"total": fcount, "coverage": field_coverage}
+        entry = {
+            "total": fcount,
+            "coverage": field_coverage,
+            "field_source": "body" if type_name in TRANSLATION_BODY_FIELD_GROUPS else "frontmatter",
+        }
+        if type_name in TRANSLATION_BODY_FIELD_GROUPS:
+            entry["warnings"] = {
+                "frontmatter_only": dict(sorted(frontmatter_only.items())),
+                "body_frontmatter_mismatch": dict(sorted(mismatches.items())),
+            }
+        result[type_name] = entry
     return result
 
 

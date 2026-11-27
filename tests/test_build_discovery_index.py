@@ -61,9 +61,40 @@ class DiscoveryIndexTests(unittest.TestCase):
 
             candidates, manifest = build_discovery_index.build(root)
 
-        self.assertEqual([item["candidate_id"] for item in candidates], ["relation-a", "source-a"])
+        self.assertEqual([item["candidate_id"] for item in candidates], ["example-source-a", "relation-a"])
+        self.assertEqual(candidates[0]["local_candidate_id"], "source-a")
+        self.assertEqual(candidates[0]["package_id"], "example")
+        self.assertEqual(candidates[0]["package_path"], "example")
         self.assertEqual(manifest["candidate_counts"]["by_origin_type"], {"relation_graph": 1, "source": 1})
+        self.assertEqual(manifest["candidate_counts"]["by_package"], {"<none>": 1, "example": 1})
         self.assertEqual(manifest["actionable_candidate_counts"]["total"], 2)
+        self.assertEqual(manifest["issues"], [])
+
+    def test_processing_packages_namespace_duplicate_candidate_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for package in ("web-2026-prehistory-ch1", "web-2026-early-civilization-ch2"):
+                source = root / "03-processing" / package / "candidate-ledger.jsonl"
+                source.parent.mkdir(parents=True)
+                source.write_text(
+                    json.dumps(candidate("cand-001", "source", "unit")) + "\n",
+                    encoding="utf-8",
+                )
+            (root / "06-runtime" / "automation").mkdir(parents=True)
+
+            candidates, manifest = build_discovery_index.build(root)
+
+        self.assertEqual(
+            [item["candidate_id"] for item in candidates],
+            ["ch1-cand-001", "ch2-cand-001"],
+        )
+        self.assertEqual([item["local_candidate_id"] for item in candidates], ["cand-001", "cand-001"])
+        self.assertEqual([item["package_id"] for item in candidates], ["ch1", "ch2"])
+        self.assertEqual(
+            [item["package_path"] for item in candidates],
+            ["web-2026-prehistory-ch1", "web-2026-early-civilization-ch2"],
+        )
+        self.assertEqual(manifest["candidate_counts"]["by_package"], {"ch1": 1, "ch2": 1})
         self.assertEqual(manifest["issues"], [])
 
     def test_conflicting_duplicate_id_fails_closed(self):

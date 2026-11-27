@@ -30,7 +30,7 @@ description: >
 
 ## 候选与成熟边界
 
-所有来源、知识、关系图、外部研究和 output 发现共用 work-package candidate envelope，类型为 `unit`、`claim`、`relation`、`evidence`、`theme`、`topic`、`cluster` 或 `hierarchy_change`。`scripts/build_discovery_index.py` 将活跃账本确定性投影为 `06-runtime/state/candidate-index.jsonl` 和 `discovery-manifest.json`；重复 ID 冲突必须 fail closed。
+所有来源、知识、关系图、外部研究和 output 发现共用 work-package candidate envelope，类型为 `unit`、`claim`、`relation`、`evidence`、`theme`、`topic`、`cluster` 或 `hierarchy_change`。`scripts/build_discovery_index.py` 将活跃账本确定性投影为统一候选索引（`candidate-index.jsonl`）和发现清单（`discovery-manifest.json`）；处理包候选按 `<package_id>-<local_candidate_id>` 命名空间化，原始本地 ID 保留在 `local_candidate_id`，重复全局 ID 冲突必须 fail closed。
 
 ```text
 candidate -> needs_evidence -> ready_for_review -> approved -> applied | no_delta

@@ -24,11 +24,12 @@
 - `04-knowledge/quality/claim-registry.yml`
 - `04-knowledge/quality/relation-index.yml`
 - `04-knowledge/quality/translation-index.yml`
-- `04-knowledge/structure/hierarchy/index.md`
 - `04-knowledge/structure/domains/`
 - `04-knowledge/structure/dimensions/`
 - `04-knowledge/structure/topics/`
 - `04-knowledge/structure/themes/`
+
+尚未 materialize 的结构层级索引（计划路径 `structure/hierarchy/index.md`）：当前 hierarchy 未完整挂载，属研究债务，不创建空索引。
 
 边界：
 - 权威索引可以被输出层读取，但输出层不得反向覆盖其事实口径。
@@ -58,11 +59,9 @@
 
 当前仓库中的浏览导航：
 - `05-outputs/index/index.md`
-- `05-outputs/index/persons.md`
-- `05-outputs/index/places.md`
-- `05-outputs/index/publications.md`
-- `05-outputs/index/works.md`
 - `05-outputs/index/README.md`
+
+按实体类型拆分的 persons / places / publications / works 导航页尚未 materialize：当前只有 terms 一个 KU，无对应实体数据，属研究债务，不创建空页面。
 
 边界：
 - 浏览导航可以引用快照统计，但必须声明其为导航层说明，不是权威状态本体。
@@ -77,10 +76,13 @@
 
 当前仓库中的候选状态：
 - `04-knowledge/quality/relation-candidates.yml`
-- `04-knowledge/structure/dimension-candidates.md`
 - `04-knowledge/structure/taxonomy/`
 - `04-knowledge/quality/conflicts/`（冲突复核与裁决记录，不是 KU 类型）
 - `06-runtime/state/candidate-index.jsonl`（统一派生候选视图，不是知识事实）
+
+维度候选观察队列（`dimension-candidates.md`）尚未 materialize；当前无候选观察记录，属研究债务，不创建空文件。
+
+统一候选视图（`candidate-index.jsonl` / `discovery-manifest.json`）已 materialize。处理包候选使用 `<package_id>-<local_candidate_id>`（当前 `ch1-cand-001` … `ch2-cand-066`），原始本地 ID 保留在 `local_candidate_id`；跨包重复全局 ID 仍由生成器 fail-closed。
 
 边界：
 - 候选状态不是输出导航，也不是权威索引。

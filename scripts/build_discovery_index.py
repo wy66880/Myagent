@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from copy import deepcopy
 from collections import Counter
 from pathlib import Path
@@ -111,6 +112,57 @@ def candidate_decision_sources(root: Path) -> list[Path]:
     return sorted(paths, key=lambda path: path.relative_to(root).as_posix())
 
 
+def processing_package(path: Path, root: Path) -> tuple[str, str] | None:
+    """Return (package_id, package_path) for a 03-processing ledger."""
+    try:
+        relative = path.relative_to(root / "03-processing")
+    except ValueError:
+        return None
+    if not relative.parts:
+        return None
+    package_path = relative.parts[0]
+    match = re.search(r"(ch\d+)$", package_path)
+    package_id = match.group(1) if match else package_path
+    return package_id, package_path
+
+
+def namespace_candidate(item: dict, package_id: str, package_path: str) -> dict:
+    """Project a package-local candidate ID into a global candidate ID."""
+    local_id = str(item.get("candidate_id") or "").strip()
+    if not local_id or (item.get("package_id") and item.get("local_candidate_id")):
+        return item
+    namespaced = deepcopy(item)
+    namespaced["local_candidate_id"] = local_id
+    namespaced["package_id"] = package_id
+    namespaced["package_path"] = package_path
+    namespaced["candidate_id"] = f"{package_id}-{local_id}"
+    return namespaced
+
+
+def resolve_candidate_id(
+    local_id: str,
+    package_id: str | None,
+    indexed: dict[str, dict],
+) -> tuple[str | None, str | None]:
+    """Resolve an append-only transition target without rewriting its ledger."""
+    if package_id:
+        global_id = f"{package_id}-{local_id}"
+        if global_id in indexed:
+            return global_id, None
+    if local_id in indexed:
+        return local_id, None
+    matches = [
+        candidate_id
+        for candidate_id, item in indexed.items()
+        if str(item.get("local_candidate_id") or "") == local_id
+    ]
+    if len(matches) == 1:
+        return matches[0], None
+    if len(matches) > 1:
+        return None, f"ambiguous candidate {local_id}: {', '.join(sorted(matches))}"
+    return None, f"unknown candidate {local_id}"
+
+
 def load_source(path: Path) -> list[dict]:
     if path.suffix.lower() in {".yml", ".yaml"}:
         data = yaml.safe_load(path.read_text(encoding="utf-8-sig")) or []
@@ -145,6 +197,15 @@ def validate_candidate(item: dict) -> list[str]:
             issues.append(f"{candidate_id}: decision/state mismatch")
     if item.get("lifecycle_class") not in LIFECYCLE_CLASSES:
         issues.append(f"{candidate_id}: invalid lifecycle_class")
+    package_id = str(item.get("package_id") or "").strip()
+    if package_id:
+        local_id = str(item.get("local_candidate_id") or "").strip()
+        if not local_id:
+            issues.append(f"{candidate_id}: missing local_candidate_id")
+        elif item.get("candidate_id") != f"{package_id}-{local_id}":
+            issues.append(f"{candidate_id}: candidate_id must equal package_id-local_candidate_id")
+        if not str(item.get("package_path") or "").strip():
+            issues.append(f"{candidate_id}: missing package_path")
     payload = item.get("payload")
     if (
         item.get("candidate_type") == "relation"
@@ -178,6 +239,12 @@ def canonical_candidate(item: dict) -> tuple[dict, list[str]]:
     """Normalize documented legacy spellings into the single current projection."""
     current = deepcopy({key: value for key, value in item.items() if not str(key).startswith("_")})
     normalizations: list[str] = []
+    if current.get("origin_type") == "semantic_unit":
+        # compact-v4 processing ledgers record the semantic-unit origin; the
+        # work-package contract only allows source, so map it to the source
+        # origin while keeping origin_ref (e.g. su002) for provenance.
+        current["origin_type"] = "source"
+        normalizations.append("origin_type_semantic_unit_to_source")
     decision = current.get("decision")
     if isinstance(decision, dict):
         if decision.get("status") == "applied" and current.get("state") == "applied":
@@ -288,6 +355,7 @@ def build(root: Path = BASE) -> tuple[list[dict], dict]:
     source_counts: Counter[str] = Counter()
     for path in sources:
         relative = path.relative_to(root).as_posix()
+        package = processing_package(path, root)
         try:
             records = load_source(path)
         except (OSError, ValueError, json.JSONDecodeError, yaml.YAMLError) as exc:
@@ -295,6 +363,8 @@ def build(root: Path = BASE) -> tuple[list[dict], dict]:
             continue
         source_counts[relative] = len(records)
         for raw in records:
+            if package:
+                raw = namespace_candidate(raw, *package)
             item, normalizations = canonical_candidate(raw)
             normalization_counts.update(normalizations)
             issues.extend(validate_candidate(item))
@@ -311,6 +381,7 @@ def build(root: Path = BASE) -> tuple[list[dict], dict]:
     applied_transition_counts: Counter[str] = Counter()
     for path in transition_sources:
         relative = path.relative_to(root).as_posix()
+        package = processing_package(path, root)
         try:
             transitions = read_jsonl(path)
         except (OSError, ValueError, json.JSONDecodeError) as exc:
@@ -318,17 +389,22 @@ def build(root: Path = BASE) -> tuple[list[dict], dict]:
             continue
         transition_source_counts[relative] = len(transitions)
         for line_number, transition in enumerate(transitions, start=1):
-            candidate_id = str(transition.get("candidate_id") or "")
-            current = indexed.get(candidate_id)
-            if current is None:
-                issues.append(f"{relative}:{line_number}: unknown candidate {candidate_id or '<missing>'}")
+            candidate_id = str(transition.get("candidate_id") or "<missing>")
+            resolved, error = resolve_candidate_id(
+                candidate_id,
+                package[0] if package else None,
+                indexed,
+            )
+            if error or resolved is None:
+                issues.append(f"{relative}:{line_number}: {error}")
                 continue
+            current = indexed[resolved]
             updated, transition_issues, normalizations = apply_candidate_transition(current, transition)
             if transition_issues:
                 issues.extend(f"{relative}:{line_number}: {issue}" for issue in transition_issues)
                 continue
             assert updated is not None
-            indexed[candidate_id] = updated
+            indexed[resolved] = updated
             normalization_counts.update(normalizations)
             applied_transition_counts[f"{current.get('state')}->{updated.get('state')}"] += 1
 
@@ -367,6 +443,9 @@ def build(root: Path = BASE) -> tuple[list[dict], dict]:
                 sorted(Counter(str(item.get("state") or "<missing>") for item in candidates).items())
             ),
             "by_lifecycle_class": dict(sorted(Counter(item["lifecycle_class"] for item in candidates).items())),
+            "by_package": dict(
+                sorted(Counter(str(item.get("package_id") or "<none>") for item in candidates).items())
+            ),
         },
         "actionable_candidate_counts": {
             "total": len(actionable),
@@ -378,6 +457,9 @@ def build(root: Path = BASE) -> tuple[list[dict], dict]:
             ),
             "by_state": dict(
                 sorted(Counter(str(item.get("state") or "<missing>") for item in actionable).items())
+            ),
+            "by_package": dict(
+                sorted(Counter(str(item.get("package_id") or "<none>") for item in actionable).items())
             ),
         },
         "legacy_projection_normalizations": dict(sorted(normalization_counts.items())),

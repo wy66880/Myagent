@@ -40,15 +40,23 @@ FILE_BACK_STATUSES = {
     "blocked",
     "filed_back",
 }
+# 排除的是“不是知识输出”的基础设施、第三方运行时和派生导航文件；
+# 正式输出与支撑资产必须通过 output-registry.yml 登记。
 EXCLUDED_OUTPUT_FILES = {
-    "05-outputs/README.md",
-    "05-outputs/drafts/README.md",
-    "05-outputs/drafts/.gitkeep",
-    "05-outputs/retrospects/.gitkeep",
-    "05-outputs/output-registry.yml",
-    "05-outputs/knowledge-graph-2d-manifest.json",
-    "05-outputs/index/README.md",
-    "05-outputs/index/output-gallery.md",
+    "05-outputs/README.md": "输出层说明文档，不是输出产物",
+    "05-outputs/drafts/README.md": "drafts 目录说明，不是输出产物",
+    "05-outputs/drafts/.gitkeep": "空目录占位文件",
+    "05-outputs/retrospects/.gitkeep": "空目录占位文件",
+    "05-outputs/output-registry.yml": "输出登记表本身，不是输出产物",
+    "05-outputs/knowledge-graph-2d-manifest.json": "二维快照 provenance/完整性清单，不是输出产物",
+    "05-outputs/index/README.md": "导航目录说明，不是输出产物",
+    "05-outputs/index/output-gallery.md": "由 build_output_gallery.py 生成的派生画廊",
+    "05-outputs/index/index.md": "由 build_output_gallery.py 同步指标行的派生导航快照",
+    "05-outputs/vendor/README.md": "第三方 D3 运行时说明，不是知识输出",
+    "05-outputs/vendor/d3.LICENSE.txt": "第三方许可证，不是知识输出",
+    "05-outputs/vendor/d3.v7.9.0.min.js": "第三方 D3 运行时，不是知识输出",
+    "05-outputs/exports/.gitkeep": "空目录占位文件",
+    "05-outputs/index/.gitkeep": "空目录占位文件",
 }
 
 

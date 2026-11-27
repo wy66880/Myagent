@@ -1,9 +1,159 @@
-generated: '2026-11-25'
-total: 1
+generated: '2026-11-27'
+total: 26
 index:
+- slug: terms/bireme
+  type: terms
+  name_en: Bireme
+  title: 双排桨快艇（Bireme）
+  name_original: ''
+  language_original: ''
+- slug: terms/bronze-inscriptions
+  type: terms
+  name_en: Bronze Inscriptions
+  title: 金文（Bronze Inscriptions）
+  name_original: ''
+  language_original: ''
+- slug: terms/cave-and-rock-art
+  type: terms
+  name_en: Cave and Rock Art
+  title: 洞穴与岩石艺术（Cave and Rock Art）
+  name_original: ''
+  language_original: ''
+- slug: terms/chariot
+  type: terms
+  name_en: Chariot
+  title: 战车（Chariot）
+  name_original: ''
+  language_original: ''
+- slug: terms/civilization-urban-society
+  type: terms
+  name_en: Civilization (Urban Society)
+  title: 文明（城市社会）（Civilization (Urban Society)）
+  name_original: ''
+  language_original: ''
+- slug: terms/cuneiform
+  type: terms
+  name_en: Cuneiform
+  title: 楔形文字（Cuneiform）
+  name_original: ''
+  language_original: ''
 - slug: terms/design
   type: terms
   name_en: design
   title: 设计（design）
+  name_original: ''
+  language_original: ''
+- slug: terms/ding-bronze-vessel
+  type: terms
+  name_en: Ding (Bronze Vessel)
+  title: 鼎（青铜礼器）（Ding (Bronze Vessel)）
+  name_original: ''
+  language_original: ''
+- slug: terms/early-civilizations-period
+  type: terms
+  name_en: Early Civilizations Period
+  title: 早期文明时期（Early Civilizations Period）
+  name_original: ''
+  language_original: ''
+- slug: terms/egyptian-hieroglyphs
+  type: terms
+  name_en: Egyptian Hieroglyphs
+  title: 埃及象形文字（Egyptian Hieroglyphs）
+  name_original: ''
+  language_original: ''
+- slug: terms/legalism
+  type: terms
+  name_en: Legalism
+  title: 法家（Legalism）
+  name_original: ''
+  language_original: ''
+- slug: terms/long-count-calendar
+  type: terms
+  name_en: Long Count Calendar
+  title: 长历法（Long Count Calendar）
+  name_original: ''
+  language_original: ''
+- slug: terms/mode-1-5-tool-classification
+  type: terms
+  name_en: Mode 1–5 Tool Classification
+  title: Mode 1—5 工具分类（Mode 1–5 Tool Classification）
+  name_original: ''
+  language_original: ''
+- slug: terms/neolithic
+  type: terms
+  name_en: Neolithic
+  title: 新石器时代（Neolithic）
+  name_original: ''
+  language_original: ''
+- slug: terms/oracle-bone-script
+  type: terms
+  name_en: Oracle Bone Script
+  title: 甲骨文（Oracle Bone Script）
+  name_original: ''
+  language_original: ''
+- slug: terms/papyrus
+  type: terms
+  name_en: Papyrus
+  title: 纸莎草纸（Papyrus）
+  name_original: ''
+  language_original: ''
+- slug: terms/pharaoh
+  type: terms
+  name_en: Pharaoh
+  title: 法老（Pharaoh）
+  name_original: ''
+  language_original: ''
+- slug: terms/phoenician-alphabet
+  type: terms
+  name_en: Phoenician Alphabet
+  title: 腓尼基字母（Phoenician Alphabet）
+  name_original: ''
+  language_original: ''
+- slug: terms/pictographic-writing
+  type: terms
+  name_en: Pictographic Writing
+  title: 象形文字（美索不达米亚）（Pictographic Writing）
+  name_original: ''
+  language_original: ''
+- slug: terms/plow
+  type: terms
+  name_en: Plow
+  title: 犁（Plow）
+  name_original: ''
+  language_original: ''
+- slug: terms/potters-wheel
+  type: terms
+  name_en: Potter's Wheel
+  title: 陶轮（Potter's Wheel）
+  name_original: ''
+  language_original: ''
+- slug: terms/proto-bantu
+  type: terms
+  name_en: Proto-Bantu
+  title: 原始班图语（Proto-Bantu）
+  name_original: ''
+  language_original: ''
+- slug: terms/small-seal-script
+  type: terms
+  name_en: Small Seal Script
+  title: 小篆（Small Seal Script）
+  name_original: ''
+  language_original: ''
+- slug: terms/stone-age-periods
+  type: terms
+  name_en: Stone Age Periods
+  title: 石器时代分期（Stone Age Periods）
+  name_original: ''
+  language_original: ''
+- slug: terms/trireme
+  type: terms
+  name_en: Trireme
+  title: 三排桨座战船（Trireme）
+  name_original: ''
+  language_original: ''
+- slug: publications/kaogongji
+  type: publications
+  name_en: Kaogongji
+  title: 考工记（Kaogongji）
   name_original: ''
   language_original: ''

@@ -39,7 +39,7 @@ rejected
 blocked
 ```
 
-`reviewed_no_candidates` 必须实际完成语义回溯且没有知识增量；`applied` 必须存在 candidate 和类型化写回证据。旧 `filed_back` 与四个 `new_candidate_*` 字段只读兼容。`candidate_refs` 指向 `06-runtime/state/candidate-index.jsonl` 中存在的 ID；Output Gallery 必须拒绝未知 ID，且不得制造空 apply plan。
+`reviewed_no_candidates` 必须实际完成语义回溯且没有知识增量；`applied` 必须存在 candidate 和类型化写回证据。旧 `filed_back` 与四个 `new_candidate_*` 字段只读兼容。`candidate_refs` 指向统一候选索引（`candidate-index.jsonl`）中存在的全局 `candidate_id`；处理包候选使用 `<package_id>-<local_candidate_id>`，原始本地 ID 保留在 `local_candidate_id`。Output Gallery 必须拒绝未知 ID，且不得制造空 apply plan。
 
 可回流内容包括新建/可合并 KU、证据绑定的 claim/relation、新 source/evidence 或 Theme/Topic/Cluster 候选。版式、摘要、文风和无来源解释不进入知识层。
 

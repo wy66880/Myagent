@@ -45,6 +45,126 @@ def test_partial_translation_coverage_affects_health_and_backlog():
     assert any(item["id"] == "P1-TRANSLATION-WORKS-TITLE_ORIGINAL" for item in items)
 
 
+def write_term(
+    root: Path,
+    *,
+    body_fields: dict[str, str] | None = None,
+    frontmatter_fields: dict[str, str] | None = None,
+) -> None:
+    path = root / "04-knowledge" / "units" / "terms" / "example.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["---", "title: Example"]
+    for key, value in (frontmatter_fields or {}).items():
+        lines.append(f"{key}: {value}")
+    lines.extend(["---", "## 知识主体", ""])
+    for key, value in (body_fields or {}).items():
+        lines.append(f"- **{key}**: {value}")
+    lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+CURRENT_TERM_BODY_FIELDS = {
+    "term_original": "design [S1，L10]",
+    "term_zh": "设计 [S1，L10]",
+    "academic_translation_status": "译名取自来源中英对举「设计（design）」[S1，L10]",
+}
+
+
+def test_term_translation_health_reads_body_fields():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_term(root, body_fields=CURRENT_TERM_BODY_FIELDS)
+
+        health = translation_health_check(root)
+
+    assert health["terms"]["coverage"] == {
+        "term_original": "1/1",
+        "term_zh": "1/1",
+        "academic_translation_status": "1/1",
+    }
+    assert health["terms"]["field_source"] == "body"
+    assert health["terms"]["warnings"] == {
+        "frontmatter_only": {},
+        "body_frontmatter_mismatch": {},
+    }
+
+
+def test_term_translation_health_frontmatter_only_is_reported_not_counted():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_term(
+            root,
+            frontmatter_fields={
+                "term_original": "design",
+                "term_zh": "设计",
+                "academic_translation_status": "provisional",
+            },
+        )
+
+        health = translation_health_check(root)
+
+    assert health["terms"]["coverage"]["term_original"] == "0/1"
+    assert health["terms"]["warnings"]["frontmatter_only"]["term_original"] == [
+        "04-knowledge/units/terms/example.md"
+    ]
+
+
+def test_term_translation_health_body_wins_over_frontmatter_mismatch():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_term(
+            root,
+            body_fields={"term_original": "design-body", "term_zh": "设计", "academic_translation_status": "provisional"},
+            frontmatter_fields={"term_original": "design-front", "term_zh": "设计", "academic_translation_status": "provisional"},
+        )
+
+        health = translation_health_check(root)
+
+    assert health["terms"]["coverage"]["term_original"] == "1/1"
+    assert health["terms"]["warnings"]["body_frontmatter_mismatch"]["term_original"] == [
+        "04-knowledge/units/terms/example.md"
+    ]
+
+
+def test_term_translation_health_missing_body_field_fails():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_term(root)
+
+        health = translation_health_check(root)
+
+    assert health["terms"]["coverage"]["term_original"] == "0/1"
+    assert health["terms"]["warnings"]["frontmatter_only"] == {}
+    assert health["terms"]["warnings"]["body_frontmatter_mismatch"] == {}
+
+
+def test_current_term_sample_no_longer_emits_translation_p1():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_term(root, body_fields=CURRENT_TERM_BODY_FIELDS)
+
+        health = translation_health_check(root)
+
+    assert health["terms"]["coverage"] == {
+        "term_original": "1/1",
+        "term_zh": "1/1",
+        "academic_translation_status": "1/1",
+    }
+    assert translation_coverage_gap_count(health) == 0
+    assert gen_p1({
+        "translation_health": health,
+        "translation_index_integrity": {
+            "index_exists": True,
+            "expected": 1,
+            "indexed": 1,
+            "missing": [],
+            "stale": [],
+            "duplicate": [],
+            "declared_total_mismatch": False,
+        },
+    }) == []
+
+
 def test_isolated_total_is_not_limited_to_preview_size():
     units = {f"terms/u-{index}.md" for index in range(125)}
     isolated = relation_audit.collect_isolated_units(units, defaultdict(int))

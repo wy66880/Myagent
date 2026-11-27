@@ -29,6 +29,109 @@ def coverage_gap(value: object) -> int:
     return max(0, int(right) - int(left)) if left.isdigit() and right.isdigit() else 1
 
 
+# Rule drift is heterogeneous: active-rule reference gaps, output registration
+# gaps and derived-navigation gaps must not share one P0. P0 is reserved for
+# executable gate/contract integrity; P2 for output/derived registration.
+RULE_DRIFT_SEVERITY = {
+    # P0: executable gate or required script/contract is broken
+    "active_reference_to_missing_script": "P0",
+    "sync_closure_missing": "P0",
+    "sync_closure_denied": "P0",
+    "sync_closure_not_confirmed": "P0",
+    "ci_sync_closure_command_missing": "P0",
+    "ci_sync_closure_command_invalid": "P0",
+    # P1: active references and integrity/coverage gaps
+    "missing_referenced_file": "P1",
+    "active_reference_target_missing": "P1",
+    "active_reference_to_retired_hierarchy_archive": "P1",
+    "active_reference_to_retired_growth_protocol": "P1",
+    "output_navigation_snapshot_input_missing": "P1",
+    "claim_registry_total_mismatch": "P1",
+    "verification_log_scope_unclear": "P1",
+    "relation_schema_missing": "P1",
+    "relation_schema_invalid": "P1",
+    "relation_schema_doc_not_linked": "P1",
+    "relation_schema_duplicated_in_code": "P1",
+    "query_eval_set_missing": "P1",
+    "query_eval_json_invalid": "P1",
+    "query_eval_deprecated_unit_type": "P1",
+    "query_eval_unit_missing": "P1",
+    "query_eval_semantic_replay_missing": "P1",
+    "query_eval_semantic_replay_incomplete": "P1",
+    "query_eval_semantic_replay_invalid": "P1",
+    "query_eval_required_claims_unreviewed": "P1",
+    "query_eval_forbidden_claims_unreviewed": "P1",
+    "query_eval_semantic_replay_stale": "P1",
+    "theme_deprecated_unit_type": "P1",
+    "theme_unit_missing": "P1",
+    "knowledge_graph_taxonomy_drift": "P1",
+    "knowledge_graph_document_taxonomy_drift": "P1",
+    "knowledge_graph_main_not_2d": "P1",
+    "knowledge_graph_manifest_invalid": "P1",
+    "knowledge_graph_manifest_hash_mismatch": "P1",
+    # P2: output registration and derived-artifact hygiene
+    "output_artifact_unregistered": "P2",
+    "output_gallery_stale": "P2",
+    "output_navigation_snapshot_stale": "P2",
+    "output_id_missing_or_duplicate": "P2",
+    "output_metadata_fields_missing": "P2",
+    "output_file_back_status_invalid": "P2",
+    "output_candidate_refs_missing": "P2",
+    "output_candidate_refs_invalid": "P2",
+    "output_candidate_ref_unknown": "P2",
+    "output_artifact_pattern_empty": "P2",
+    "runtime_index_missing": "P2",
+    "runtime_index_snapshot_missing": "P2",
+    "runtime_index_snapshot_stale": "P2",
+    "readme_dir_missing": "P2",
+}
+DEFAULT_RULE_DRIFT_SEVERITY = "P1"
+
+
+def rule_drift_items(health: dict, severity: str) -> list[dict]:
+    """Group rule-drift findings by issue class and emit only this severity."""
+    drift = health.get("rule_drift", {})
+    findings_count = drift.get("findings", 0)
+    if not isinstance(findings_count, int) or findings_count <= 0:
+        return []
+    details = drift.get("details") or []
+    if not details:
+        if severity != DEFAULT_RULE_DRIFT_SEVERITY:
+            return []
+        entry = item(
+            f"{severity}-RULE-DRIFT-DETAILS-MISSING",
+            "rule drift findings lack detail rows",
+            f"{findings_count} findings (details unavailable)",
+        )
+        entry["details"] = []
+        return [entry]
+    grouped: dict[str, list[dict]] = {}
+    for finding in details:
+        issue = str(finding.get("issue") or "unknown")
+        grouped.setdefault(issue, []).append(finding)
+    items: list[dict] = []
+    for issue, group in sorted(grouped.items()):
+        issue_severity = RULE_DRIFT_SEVERITY.get(issue, DEFAULT_RULE_DRIFT_SEVERITY)
+        if issue_severity != severity:
+            continue
+        entry = item(
+            f"{issue_severity}-RULE-DRIFT-{issue.upper()}",
+            f"rule drift: {issue}",
+            f"{len(group)} findings",
+        )
+        entry["details"] = group
+        items.append(entry)
+    if findings_count > len(details) and severity == DEFAULT_RULE_DRIFT_SEVERITY:
+        entry = item(
+            f"{severity}-RULE-DRIFT-DETAILS-MISSING",
+            "rule drift findings lack detail rows",
+            f"{findings_count - len(details)} findings (details unavailable)",
+        )
+        entry["details"] = []
+        items.append(entry)
+    return items
+
+
 def gen_p0(health: dict) -> list[dict]:
     items: list[dict] = []
     for field, files in health.get("required_field_missing", {}).items():
@@ -41,11 +144,11 @@ def gen_p0(health: dict) -> list[dict]:
     if conflicts:
         items.append(item("P0-VERIFY-STATE", "verification state conflicts", f"{len(conflicts)} files"))
     drift = health.get("rule_drift", {}).get("findings", 0)
-    if drift < 0:
+    if isinstance(drift, int) and drift < 0:
         detail = health.get("rule_drift", {}).get("error", "rule-drift audit unavailable")
         items.append(item("P0-RULE-AUDIT", "rule-drift audit could not run", str(detail)))
-    elif drift > 0:
-        items.append(item("P0-RULE-DRIFT", "active rules differ from repository facts", f"{drift} findings"))
+    else:
+        items.extend(rule_drift_items(health, "P0"))
     architecture = health.get("architecture_drift", {})
     if architecture.get("deprecated_type_drift", 0):
         items.append(item("P0-ARCH-TYPE", "deprecated type directories contain files", str(architecture["deprecated_type_drift"])))
@@ -106,6 +209,7 @@ def gen_p1(health: dict) -> list[dict]:
         ))
     if source_hash.get("source_hash_missing", 0):
         items.append(item("P1-SOURCE-HASH", "source hash missing", str(source_hash["source_hash_missing"])))
+    items.extend(rule_drift_items(health, "P1"))
     return items
 
 
@@ -170,6 +274,7 @@ def gen_p2_runtime(health: dict) -> list[dict]:
             "ephemeral runtime residue remains",
             f"{ephemeral} files",
         ))
+    items.extend(rule_drift_items(health, "P2"))
     return items
 
 
@@ -229,6 +334,22 @@ def render_section(title: str, items: list[dict]) -> list[str]:
     return lines
 
 
+def render_rule_drift_details(health: dict) -> list[str]:
+    """Keep every original rule-drift finding visible in the backlog."""
+    details = health.get("rule_drift", {}).get("details") or []
+    if not details:
+        return []
+    lines = ["## Rule drift details", "", "| Severity | Issue | File | Path |", "|---|---|---|---|"]
+    for finding in details:
+        issue = str(finding.get("issue") or "unknown")
+        severity = RULE_DRIFT_SEVERITY.get(issue, DEFAULT_RULE_DRIFT_SEVERITY)
+        file_ref = finding.get("file") or "-"
+        path_ref = finding.get("path") or finding.get("dir") or finding.get("script") or "-"
+        lines.append(f"| {severity} | {issue} | {file_ref} | {path_ref} |")
+    lines.append("")
+    return lines
+
+
 def generate_md(health: dict) -> str:
     generated_at = snapshot_datetime(health)
     structural = health.get("structural_health", {})
@@ -246,6 +367,7 @@ def generate_md(health: dict) -> str:
     lines.extend(render_section("System defects - P0", gen_p0(health)))
     lines.extend(render_section("System defects - P1", gen_p1(health) + gen_p1_content(health) + gen_p1_ingest_coverage(health)))
     lines.extend(render_section("System defects - P2", gen_p2_content(health) + gen_p2_runtime(health)))
+    lines.extend(render_rule_drift_details(health))
     lines.extend(render_section("Research debt (not a system defect)", gen_research_debt(health)))
     lines.extend(render_section("Candidate opportunities (not accepted knowledge)", gen_candidate_opportunities(health)))
     completed = [item(entry["id"], entry["issue"], entry["date"], "completed") for entry in gen_completed(health, as_of=generated_at)]
