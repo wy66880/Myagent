@@ -175,7 +175,14 @@ def check_ci_sync_closure_contract(base: Path = BASE) -> list[dict]:
 
 
 def run_git_command(base: Path, *args: str) -> str:
-    proc = subprocess.run(["git", *args], cwd=base, text=True, capture_output=True)
+    proc = subprocess.run(
+        ["git", *args],
+        cwd=base,
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     return proc.stdout if proc.returncode == 0 else ""
 
 

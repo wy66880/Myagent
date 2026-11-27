@@ -47,7 +47,14 @@ def changed_paths_from_git(base: Path = BASE) -> set[str] | None:
     )
     changed: set[str] = set()
     for command in commands:
-        proc = subprocess.run(command, cwd=base, text=True, capture_output=True)
+        proc = subprocess.run(
+            command,
+            cwd=base,
+            text=True,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+        )
         if proc.returncode != 0:
             return None
         changed.update(line.replace("\\", "/") for line in proc.stdout.splitlines() if line.strip())
