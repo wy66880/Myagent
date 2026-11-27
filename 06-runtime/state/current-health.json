@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-27T17:41:48",
+  "timestamp": "2026-11-27T18:23:55",
   "rule_authority": {
     "agents_dir_exists": true,
     "agents_settings_exists": true,
@@ -527,8 +527,9 @@
         "unit": 19
       },
       "by_state": {
+        "approved": 6,
         "deferred": 19,
-        "needs_evidence": 17
+        "needs_evidence": 11
       },
       "by_package": {
         "ch1": 12,
@@ -546,8 +547,9 @@
       },
       "by_state": {
         "applied": 52,
+        "approved": 6,
         "deferred": 19,
-        "needs_evidence": 17,
+        "needs_evidence": 11,
         "no_delta": 1,
         "rejected": 1
       },
@@ -564,7 +566,7 @@
       "single_source_units": 53,
       "tentative_units": 52,
       "low_confidence_units": 0,
-      "candidates_needing_evidence": 17,
+      "candidates_needing_evidence": 11,
       "units_missing_hierarchy_assignment": 53
     }
   },

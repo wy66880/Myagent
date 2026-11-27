@@ -2,13 +2,13 @@
   "schema_version": "1.1",
   "generator": "scripts/build_discovery_index.py",
   "parameters": [],
-  "baseline_input_fingerprint": "sha256:91ca91b3db92b0901c812ebbba250763eead3f2121d02ceb57dfd605861cf356",
+  "baseline_input_fingerprint": "sha256:d2930f95301e297ddb25b14d35ee75a54c9c20578e24cb24b5daed1126e73bec",
   "input_state": {
     "03-processing/web-2026-early-civilization-ch2/candidate-ledger.jsonl": "sha256:ba2263002c6a4453ad27d1e0f94ef711a54d91ef2a9a48e010b94fb71eedb603",
     "03-processing/web-2026-prehistory-ch1/candidate-ledger.jsonl": "sha256:c9d501d4ea9f0074e1d678f7995248e3a5c0a129ded5b1e7f3b6a4286e05306e",
     "04-knowledge/quality/relation-candidates.yml": "sha256:ccdcad35555a93c685390e7fb11d8457b51b3d9714e072b40736afbb60b7764a",
-    "03-processing/web-2026-early-civilization-ch2/candidate-decision-ledger.jsonl": "sha256:c65748aa8f3010c14a391ceda16e40322ffc4bc4c7f0d27a510148191da57932",
-    "03-processing/web-2026-prehistory-ch1/candidate-decision-ledger.jsonl": "sha256:194cd4f59e84bbe6a39d45537e3308caf756c82a4ca07d9a2e2afc16a84f07ba"
+    "03-processing/web-2026-early-civilization-ch2/candidate-decision-ledger.jsonl": "sha256:08cf7d1cd5ab871006c63d967326645b667794bc7309c13733035fb6c30e47ac",
+    "03-processing/web-2026-prehistory-ch1/candidate-decision-ledger.jsonl": "sha256:b98631365315632e5f7dfc38bc98b83dcd528b33123ad6d16530dd4b4269624d"
   },
   "source_counts": {
     "03-processing/web-2026-early-civilization-ch2/candidate-ledger.jsonl": 66,
@@ -16,8 +16,8 @@
     "04-knowledge/quality/relation-candidates.yml": 0
   },
   "candidate_transition_source_counts": {
-    "03-processing/web-2026-early-civilization-ch2/candidate-decision-ledger.jsonl": 67,
-    "03-processing/web-2026-prehistory-ch1/candidate-decision-ledger.jsonl": 24
+    "03-processing/web-2026-early-civilization-ch2/candidate-decision-ledger.jsonl": 88,
+    "03-processing/web-2026-prehistory-ch1/candidate-decision-ledger.jsonl": 31
   },
   "applied_candidate_transition_counts": {
     "approved->applied": 51,
@@ -26,8 +26,11 @@
     "approved->rejected": 1,
     "deferred->deferred": 1,
     "deferred->ready_for_review": 1,
-    "needs_evidence->needs_evidence": 17,
-    "ready_for_review->applied": 1
+    "needs_evidence->needs_evidence": 23,
+    "needs_evidence->ready_for_review": 11,
+    "ready_for_review->applied": 1,
+    "ready_for_review->approved": 6,
+    "ready_for_review->needs_evidence": 5
   },
   "candidate_counts": {
     "total": 90,
@@ -40,8 +43,9 @@
     },
     "by_state": {
       "applied": 52,
+      "approved": 6,
       "deferred": 19,
-      "needs_evidence": 17,
+      "needs_evidence": 11,
       "no_delta": 1,
       "rejected": 1
     },
@@ -64,8 +68,9 @@
       "unit": 19
     },
     "by_state": {
+      "approved": 6,
       "deferred": 19,
-      "needs_evidence": 17
+      "needs_evidence": 11
     },
     "by_package": {
       "ch1": 12,
@@ -78,6 +83,6 @@
   },
   "issues": [],
   "output_hashes": {
-    "06-runtime/state/candidate-index.jsonl": "sha256:8a79b037a2144bbcb02cda12c21a3f040f09b013ae13d08b033d8d6699039888"
+    "06-runtime/state/candidate-index.jsonl": "sha256:4e54eccd8fe4ac52ea9803224f0d6b10667b5dcd2e7354b8508819642dc0194b"
   }
 }
