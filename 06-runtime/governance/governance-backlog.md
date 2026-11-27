@@ -1,7 +1,7 @@
 # Governance Backlog
 
 > Derived status signal; it is not a semantic decision or proof of publication readiness.
-> Snapshot: 2026-11-27 15:29
+> Snapshot: 2026-11-27 15:31
 > Structural health: 116/130
 > Knowledge units: 1
 > Maturity metrics: unscored_semantic_maturity
@@ -30,6 +30,7 @@ No active items.
 |---|---|---|---|
 | RD-SINGLE_SOURCE_UNITS | knowledge units supported by one source | 1 | research_debt |
 | RD-TENTATIVE_UNITS | knowledge units with tentative consensus | 1 | research_debt |
+| RD-UNITS_MISSING_HIERARCHY_ASSIGNMENT | knowledge units missing complete hierarchy assignment | 1 | research_debt |
 
 ## Candidate opportunities (not accepted knowledge)
 

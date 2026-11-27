@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-27T15:29:50",
+  "timestamp": "2026-11-27T15:31:49",
   "rule_authority": {
     "agents_dir_exists": true,
     "agents_settings_exists": true,
@@ -29,13 +29,13 @@
   "hierarchy_structure_issues": [],
   "hierarchy_assignment": {
     "total_units": 1,
-    "complete_assignments": 1,
-    "units_missing_any_assignment": 0,
+    "complete_assignments": 0,
+    "units_missing_any_assignment": 1,
     "field_coverage": {
       "primary_domain": "1/1",
       "primary_dimension": "1/1",
       "primary_theme": "1/1",
-      "topic_memberships": "1/1"
+      "topic_memberships": "0/1"
     }
   },
   "counts_by_type": {
@@ -475,13 +475,13 @@
   "knowledge_structure_quality": {
     "score_kind": "knowledge_schema_and_state_integrity",
     "max_score": 65,
-    "total": 65,
+    "total": 55,
     "disambiguation": 15,
     "type_correctness": 10,
     "enum_validity": 10,
     "verification_coverage": 10,
     "recommended_fields": 10,
-    "hierarchy_assignment": 10
+    "hierarchy_assignment": 0
   },
   "evidence_quality": {
     "score_kind": "evidence_chain_integrity",
@@ -528,7 +528,7 @@
       "tentative_units": 1,
       "low_confidence_units": 0,
       "candidates_needing_evidence": 0,
-      "units_missing_hierarchy_assignment": 0
+      "units_missing_hierarchy_assignment": 1
     }
   },
   "content_quality": {

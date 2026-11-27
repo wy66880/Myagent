@@ -22,13 +22,9 @@ primary_dimension: A
 primary_theme: A.1
 secondary_themes: []
 role_in_theme: term_anchor
-topic_memberships:
-  - topic: topics/prehistoric-tool-making.md
-    role: term_anchor
-    primary: true
-    scope_note: "设计作为术语锚点，支撑史前工具制造议题的术语界定。"
+topic_memberships: []
 hierarchy_scope_note: >-
-  A.1 提供主导航；该 KU 为单来源 tentative 术语，完整主题与议题审查属研究债务。
+  A.1 仅作临时主主题代码；Dimension A、Theme A.1 与 Topic prehistoric-tool-making 均未 materialize，topic_memberships 暂置空，待 build-hierarchy 语义审查后回填。该 KU 为单来源 tentative 术语。
 ---
 
 ## 描述
