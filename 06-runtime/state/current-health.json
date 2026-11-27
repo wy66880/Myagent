@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T19:17:09",
+  "timestamp": "2026-11-27T15:29:50",
   "rule_authority": {
     "agents_dir_exists": true,
     "agents_settings_exists": true,
@@ -133,7 +133,7 @@
   },
   "dataflow_issues": [],
   "snapshot_disclaimer_missing": [],
-  "current_health_exists": false,
+  "current_health_exists": true,
   "governance_backlog_exists": true,
   "chunk_meta": {
     "total_chunks": 0,
@@ -226,27 +226,8 @@
     ]
   },
   "rule_drift": {
-    "findings": 44,
+    "findings": 32,
     "details": [
-      {
-        "issue": "missing_referenced_file",
-        "declared_in": "AGENTS.md key entries",
-        "path": "06-runtime/state/current-health.json"
-      },
-      {
-        "issue": "verification_log_scope_unclear",
-        "file": "04-knowledge/quality/verification-log.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": "AGENTS.md",
-        "path": "06-runtime/state/current-health.json"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": "README.md",
-        "path": "06-runtime/state/current-health.json"
-      },
       {
         "issue": "active_reference_target_missing",
         "file": "01-domain/index.md",
@@ -256,11 +237,6 @@
         "issue": "active_reference_target_missing",
         "file": "01-domain/index.md",
         "path": "04-knowledge/structure/taxonomy/type-candidates.md"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": "01-domain/index.md",
-        "path": "06-runtime/state/current-health.json"
       },
       {
         "issue": "active_reference_target_missing",
@@ -275,17 +251,7 @@
       {
         "issue": "active_reference_target_missing",
         "file": ".agents/skills/08-inspection/inspector/SKILL.md",
-        "path": "06-runtime/state/current-health.json"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/08-inspection/inspector/SKILL.md",
         "path": "06-runtime/state/discovery-manifest.json"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/08-inspection/system-review/SKILL.md",
-        "path": "06-runtime/state/current-health.json"
       },
       {
         "issue": "active_reference_target_missing",
@@ -331,17 +297,6 @@
         "issue": "active_reference_target_missing",
         "file": ".agents/skills/00-coordination/system-upgrade/references/runtime-artifact-retention.md",
         "path": "06-runtime/state/generated-projections-manifest.json"
-      },
-      {
-        "issue": "active_reference_target_missing",
-        "file": ".agents/skills/09-display/knowledge-graph/references/data-schema.md",
-        "path": "05-outputs/knowledge-graph-2d-manifest.json"
-      },
-      {
-        "issue": "claim_registry_total_mismatch",
-        "file": "04-knowledge/quality/claim-registry.yml",
-        "declared": null,
-        "actual": 0
       },
       {
         "issue": "output_artifact_unregistered",
@@ -412,22 +367,8 @@
         "file": "05-outputs/index/output-gallery.md"
       },
       {
-        "issue": "knowledge_graph_version_artifact_missing",
-        "path": "05-outputs/knowledge-graph-2d-manifest.json"
-      },
-      {
         "issue": "output_navigation_snapshot_input_missing",
         "file": "05-outputs/index/index.md"
-      },
-      {
-        "issue": "origin_fetch_not_main_only",
-        "refspecs": [
-          "+refs/heads/*:refs/remotes/origin/*"
-        ]
-      },
-      {
-        "issue": "origin_url_mismatch",
-        "url": "https://github.com/wy66880/Myagent.git"
       }
     ]
   },
@@ -485,11 +426,9 @@
   "translation_index_integrity": {
     "index_exists": true,
     "expected": 1,
-    "indexed": 0,
-    "declared_total": 0,
-    "missing": [
-      "terms/design"
-    ],
+    "indexed": 1,
+    "declared_total": 1,
+    "missing": [],
     "stale": [],
     "duplicate": [],
     "declared_total_mismatch": false
@@ -522,13 +461,13 @@
   "structural_health": {
     "score_kind": "structural_contract_health",
     "max_score": 130,
-    "total": 112,
+    "total": 116,
     "rule_authority": 20,
     "frontmatter": 17,
     "verification_semantics": 20,
     "traceability": 7,
     "dataflow": 10,
-    "report_freshness": 6,
+    "report_freshness": 10,
     "engineering_safety": 2,
     "recall_quality": 15,
     "semantic_artifact_integrity": 15

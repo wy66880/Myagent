@@ -883,7 +883,10 @@ def rule_authority_check(base: Path) -> dict:
             canonical[match.group(1)] = skill_file.parent.resolve()
 
     def claude_adapter_target(alias: Path) -> Path | None:
-        if alias.is_symlink():
+        # 手册第 9 节允许在 Windows 用 Junction 代替 symlink；Python 3.12+
+        # 才提供 is_junction()，旧版本保持原有的 file/symlink 判定。
+        is_junction = getattr(alias, "is_junction", None)
+        if alias.is_symlink() or (is_junction is not None and is_junction()):
             return alias.resolve()
         if not alias.is_file():
             return None

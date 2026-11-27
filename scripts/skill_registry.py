@@ -180,11 +180,22 @@ def duplicate_declared_names(skills_dir: Path = SKILLS_DIR) -> dict[str, list[Pa
     return {name: paths for name, paths in declared.items() if len(paths) > 1}
 
 
+def _is_link_or_junction(path: Path) -> bool:
+    is_junction = getattr(path, "is_junction", None)
+    return path.is_symlink() or (is_junction is not None and is_junction())
+
+
 def external_skill_files(base: Path = BASE) -> list[Path]:
     active_root = base / ".agents" / "skills"
     found: list[Path] = []
     for root, dirs, files in os.walk(base):
-        dirs[:] = [name for name in dirs if name not in SKIP_WALK_DIRS]
+        # 手册第 9 节的 .claude/skills/* 是 symlink/Junction 别名，
+        # 不是第二个 Skill 根；不要遍历其解引用后的内容。
+        dirs[:] = [
+            name for name in dirs
+            if name not in SKIP_WALK_DIRS
+            and not _is_link_or_junction(Path(root) / name)
+        ]
         root_path = Path(root)
         if "SKILL.md" not in files:
             continue
