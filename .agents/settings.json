@@ -28,7 +28,8 @@
       "Bash(python scripts/build_enrich_inventory.py *)",
       "Bash(python scripts/build_discovery_index.py *)",
       "Bash(python scripts/build_generated_projection_manifest.py *)",
-      "Bash(python scripts/validate_processing_package.py *)"
+      "Bash(python scripts/validate_processing_package.py *)",
+      "Bash(python scripts/validate_claim_registry.py *)"
     ],
     "confirm": [
       "Bash(python scripts/verify_collect_*.py *)",

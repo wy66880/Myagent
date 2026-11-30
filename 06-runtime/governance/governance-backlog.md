@@ -1,8 +1,8 @@
 # Governance Backlog
 
 > Derived status signal; it is not a semantic decision or proof of publication readiness.
-> Snapshot: 2026-11-27 18:23
-> Structural health: 122/130
+> Snapshot: 2026-11-30 21:25
+> Structural health: 128/130
 > Knowledge units: 53
 > Maturity metrics: unscored_semantic_maturity
 
@@ -38,7 +38,7 @@ No active items.
 
 | ID | Issue | Scope | Status |
 |---|---|---|---|
-| C-FM | required frontmatter coverage complete | 2026-11-27 | completed |
-| C-VERIFY | verification state conflicts absent | 2026-11-27 | completed |
-| C-SCHEMA | deprecated type drift absent | 2026-11-27 | completed |
-| C-CONTENT | mechanical content findings absent | 2026-11-27 | completed |
+| C-FM | required frontmatter coverage complete | 2026-11-30 | completed |
+| C-VERIFY | verification state conflicts absent | 2026-11-30 | completed |
+| C-SCHEMA | deprecated type drift absent | 2026-11-30 | completed |
+| C-CONTENT | mechanical content findings absent | 2026-11-30 | completed |

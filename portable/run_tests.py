@@ -18,6 +18,8 @@ import tempfile
 EXTRA_CURRENT_FILES = (
     "scripts/other_pool.py",
     "tests/test_other_pool.py",
+    "scripts/validate_claim_registry.py",
+    "tests/test_validate_claim_registry.py",
     "01-domain/other-pool.md",
     "04-knowledge/structure/taxonomy/README.md",
     "04-knowledge/structure/taxonomy/other-pool.jsonl",

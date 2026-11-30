@@ -335,50 +335,8 @@ for f, dname in iter_all_units():
                     "review_status": "weak_inference",
                 })
 
-# ── Source 5: claim-registry cross-references ──
-if CLAIM_YML.exists():
-    claims = yaml.safe_load(CLAIM_YML.read_text(encoding="utf-8")) or {}
-    if isinstance(claims, dict):
-        claim_iter = claims.items()
-    elif isinstance(claims, list):
-        claim_iter = ((c.get("claim_id"), c) for c in claims if isinstance(c, dict))
-    else:
-        claim_iter = []
-    for claim_id, claim_data in claim_iter:
-        if isinstance(claim_data, dict) and claim_id:
-            for ku_path in claim_data.get("supported_by", []):
-                rel_ku = ku_path.replace("\\", "/")
-                if "units/" in rel_ku:
-                    rel_ku = rel_ku.split("units/", 1)[1]
-                if rel_ku in all_paths:
-                    claim_target = f"claim/{claim_id}"
-                    evidence = f"claim-registry.supported_by: {claim_id} -> {rel_ku}"
-                    relations.append({
-                        "source": rel_ku, "source_type": _target_type_from_path(rel_ku),
-                        "target": claim_target,
-                        "target_type": "claim",
-                        "relation_type": "supports_claim",
-                        "note": "from claim-registry",
-                        "evidence": evidence,
-                        "evidence_ref": claim_data.get("source"),
-                        "confidence": "high",
-                        "relation_source": "explicit",
-                        "bidirectional_required": False,
-                        "review_status": "auto_validated",
-                    })
-                    relations.append({
-                        "source": claim_target, "source_type": "claim",
-                        "target": rel_ku,
-                        "target_type": _target_type_from_path(rel_ku),
-                        "relation_type": "supported_by",
-                        "note": "from claim-registry.supported_by",
-                        "evidence": evidence,
-                        "evidence_ref": claim_data.get("source"),
-                        "confidence": "high",
-                        "relation_source": "explicit",
-                        "bidirectional_required": False,
-                        "review_status": "auto_validated",
-                    })
+# ── Claim-registry supported_by is a claim-layer association, not a formal relation. ──
+# It must not be projected into relation-index; claim/evidence governance owns it.
 
 # ── Bidirectional completion ──
 bidir_add = []

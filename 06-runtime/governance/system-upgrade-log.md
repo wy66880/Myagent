@@ -141,3 +141,71 @@
 - `generated_clean`：10 个 projection rebuildable。
 - `entry_sync`：本次未修改 AGENTS / README 入口；规则落点在 `generate_governance_backlog.py` 与对应测试。
 - 删除边界：未删除 KU、候选或原始账本；未创建结构节点；未创建正式 relation；vendor/assets 保留；未执行 Git 提交或推送。
+
+## 2026-11-30 — claim 阶段收尾与旧快照纠正
+
+### 1. claim 落点与边界
+
+- `claim` 属于断言与证据层，不是 knowledge unit；本阶段唯一实体落点为 `04-knowledge/quality/claim-registry.yml`。
+- 6 条 verified claim 已写入 registry；未新增 KU，未创建结构节点，未创建正式 relation。
+- 候选池、原始来源与既有日志条目均保持原样；本节只追加收尾记录，不改写历史条目。
+
+### 2. 最小 schema 固化
+
+- 在 `.agents/skills/05-quality/lint/references/claim-evidence-governance.md` 固化 Claim Registry 最小条目 schema。
+- `claim_id` 采用 `claim-<slug>`；必填 `statement_zh`、`statement_en`、`claim_type`、`source.doc_id`、`source.source_span`。
+- `claim_type` 只使用 6 个短值：`factual`、`interpretive`、`synthetic`、`evaluative`、`contested`、`historiographic`；`source_claim` / `historiographic_claim` 属于 evidence 的 `claim_scope`，不是 registry 的 `claim_type`。
+- `supported_by` 只能指向现存 KU；`supports` 只能指向 evidence/claim ID；缺少 `source.doc_id` 时，`discussion_notes` 必须包含 `needs_evidence`。
+- registry 头部 `# total: N` 必须存在并与列表长度一致。
+- `.agents/guards/apply-gates.md` 的 Claim 入库 Gate 已链接该 schema 与校验器。
+
+### 3. 校验器与测试
+
+- 新增只读校验器 `scripts/validate_claim_registry.py`，校验列表形状、`# total`、必填字段、`claim_type` 枚举、`claim_id` 唯一性与格式、`source.doc_id`/`source_span`、`supported_by`/`supports` 边界及 `migrated_from` 类型。
+- 已接入 `scripts/run_sync_closure.py` 的 `validate claim registry` 步骤；`.agents/settings.json` 增加对应只读脚本权限。
+- 测试总数由 279 增至 289（+10）：9 个 claim schema 测试（初始 10 个，移除 1 个依赖真实 registry/沙箱的集成断言）+ 1 个 relation 投影回归测试；另有 16 subtests。
+
+### 4. 写入的 6 条 verified claim
+
+| claim_id | claim_type | supported_by | source |
+|---|---|---|---|
+| `claim-ch1-cand-023` | historiographic | `terms/cave-and-rock-art.md` | `web-2026-prehistory-ch1` L118-L128 |
+| `claim-ch2-cand-002` | factual | `terms/early-civilizations-period.md` | `web-2026-early-civilization-ch2` L5-L8 |
+| `claim-ch2-cand-043` | historiographic | `civilizations/indus-valley.md` | `web-2026-early-civilization-ch2` L179-L211 |
+| `claim-ch2-cand-048` | historiographic | `political_entities/xia-dynasty.md` | `web-2026-early-civilization-ch2` L212-L221 |
+| `claim-ch2-cand-054` | historiographic | `political_entities/shang-dynasty.md` | `web-2026-early-civilization-ch2` L220 |
+| `claim-ch2-cand-065` | historiographic | 空（不绑定 KU） | `web-2026-early-civilization-ch2` L268-L285 |
+
+- `ch2-cand-002` 按 verify 结论使用 `factual`；`ch2-cand-065` 无对应 KU，`supported_by` 保持为空。
+- registry 当前 `# total: 6`；6 条均有 source 与 source_span；5 条有 `supported_by`；所有 `supports` 为空。
+- 其余 5 条 `needs_more_evidence` 与 6 条 `evidence_not_found` 仍保留候选 `needs_evidence`，不进入 registry。
+
+### 5. relation-index 投影 bug 修复
+
+- 写入 claim 后，`build_relation_index.py` 的 claim-registry `supported_by` 投影曾生成 10 条关系与 3 个断裂目标。
+- 已移除该投影：claim `supported_by` 是 claim-layer 关联，不是正式 relation，由 claim/evidence 治理自管。
+- `tests/test_build_relation_index.py` 增加回归测试；relation-index 恢复为 0 条，断裂目标 0。
+
+### 6. 旧快照纠正（append-only）
+
+- 上一节第 12 条记录的“候选债务：36（deferred 19 + needs_evidence 17）”是 claim 三分类与 verify 之前的历史快照，不是当前值。
+- 当时的 17 条 needs_evidence 中：6 条完成验证转为 `approved`；5 条为 `needs_more_evidence`，仍为 `needs_evidence`；另有 6 条 `evidence_not_found` 仍为 `needs_evidence`。
+- 因此当前 `needs_evidence` 为 11，而非 17；active 候选 36 = `deferred` 19 + `needs_evidence` 11 + `approved` 6。
+- 当前事实入口为 `06-runtime/state/current-health.json` 与 `06-runtime/governance/governance-backlog.md`；历史条目不回改，只在此处纠正口径。
+
+### 7. 收尾最终状态
+
+- KU：53；类型覆盖 7/12；结构健康 128/130（traceability 分项 13/20）。
+- claim：6 条；source 6/6；source_span 6/6；`supported_by` 5/6；`supports` 0。
+- 候选：applied 52、approved 6、deferred 19、needs_evidence 11、no_delta 1、rejected 1；active 36 / terminal 54。
+- relation-index：0 条正式关系；断裂目标 0。
+- 治理积压：P0 0、P1 0、P2 0；规则漂移 0。
+- 研究债务：single-source 53、tentative 52、low-confidence 0、candidates_needing_evidence 11、hierarchy 未分配 53。
+
+### 8. 验收命令与边界
+
+- `python scripts/audit_rule_drift.py`：规则漂移 0。
+- `python scripts/write_current_health.py`：刷新当前健康快照。
+- `python scripts/run_sync_closure.py`：退出 0（6 个路由闭合步骤）。生成态复核：manifest 10/10 rebuildable；translation index 26/26。
+- `python -B portable/run_tests.py`：289 passed + 16 subtests。
+- 本阶段未新增 KU、未创建结构节点、未创建正式 relation、未改写原始来源或候选账本；未执行 Git 提交或推送。

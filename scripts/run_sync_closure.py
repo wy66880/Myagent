@@ -115,6 +115,7 @@ def build_steps(
         steps.append(Step("audit repository", script("audit_repo.py", "--summary")))
     steps.extend([
         Step("audit rule drift", script("audit_rule_drift.py")),
+        Step("validate claim registry", script("validate_claim_registry.py")),
         Step("validate skill registry", script("skill_registry.py")),
         Step("check whitespace", ["git", "diff", "--check"]),
     ])

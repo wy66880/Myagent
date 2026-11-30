@@ -5,10 +5,10 @@
 | 指标 | 当前值 | 边界 |
 |---|---|---|
 | 知识元总数 | **53**（以 `current-health.json` 当前快照为准） | — |
-| claim 数 | **0** | — |
+| claim 数 | **6** | — |
 | relation 数 | **0** | — |
-| structural_health | **122/130** | 目标 ≥ 120/130 |
-| traceability | **7/15** | 目标 15/15 |
+| structural_health | **128/130** | 目标 ≥ 120/130 |
+| traceability | **13/15** | 目标 15/15 |
 
 ## 入口
 

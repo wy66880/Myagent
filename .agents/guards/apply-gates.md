@@ -23,6 +23,8 @@
 4. 不得将术语直接写成 claim。
 5. 单一 source-backed claim 不得标记为 `confirmed`。
 
+条目字段与最小校验见 `.agents/skills/05-quality/lint/references/claim-evidence-governance.md` 的“Claim Registry 条目 Schema（最小）”，并运行 `python scripts/validate_claim_registry.py`。
+
 ## 三、Relation 入库 Gate
 
 写入 relation 前必须满足：

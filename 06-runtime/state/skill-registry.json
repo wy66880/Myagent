@@ -17,7 +17,8 @@
         ".agents/skills/05-quality/lint/references/claim-evidence-governance.md"
       ],
       "scripts": [
-        "scripts/audit_unverified_queue.py"
+        "scripts/audit_unverified_queue.py",
+        "scripts/validate_claim_registry.py"
       ]
     },
     "build-hierarchy": {
@@ -166,7 +167,9 @@
         ".agents/skills/05-quality/lint/references/claim-evidence-governance.md",
         ".agents/skills/05-quality/lint/references/relation-governance.md"
       ],
-      "scripts": []
+      "scripts": [
+        "scripts/validate_claim_registry.py"
+      ]
     },
     "query": {
       "path": ".agents/skills/07-output/query/SKILL.md",
@@ -206,7 +209,9 @@
       "references": [
         ".agents/skills/05-quality/lint/references/claim-evidence-governance.md"
       ],
-      "scripts": []
+      "scripts": [
+        "scripts/validate_claim_registry.py"
+      ]
     },
     "retrospect": {
       "path": ".agents/skills/07-output/retrospect/SKILL.md",

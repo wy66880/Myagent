@@ -1,3 +1,91 @@
-# 新项目断言表；尚无断言。
-# total: 0
-[]
+# 新项目断言表
+# total: 6
+
+- claim_id: claim-ch1-cand-023
+  statement_zh: >-
+    洞穴图像的解释存在争议：学者仍在争论这些图画的意义，近年否定了早期魔力说和洞穴作为朝拜场所的宗教预设，更倾向将其解释为对狩猎者实际观察的描述。
+  statement_en: >-
+    The interpretation of cave images is contested: scholars still debate their meaning and have recently rejected earlier magical and religious-site explanations, tending instead to read them as descriptions of hunters' actual observations.
+  claim_type: historiographic
+  source:
+    doc_id: web-2026-prehistory-ch1
+    source_span: L118-L128
+  supported_by:
+    - 04-knowledge/units/terms/cave-and-rock-art.md
+  supports: []
+  migrated_from: ch1-cand-023
+  discussion_notes: "single source; no external confirmation"
+
+- claim_id: claim-ch2-cand-002
+  statement_zh: >-
+    早期文明时期的主要成就包括船只设计、大城市、农田水利和建筑纪念碑，而机械与科学进展有限。
+  statement_en: >-
+    The main achievements of the Early Civilizations Period were ship design, large cities, irrigation agriculture and monumental architecture, while mechanical and scientific progress remained limited.
+  claim_type: factual
+  source:
+    doc_id: web-2026-early-civilization-ch2
+    source_span: L5-L8
+  supported_by:
+    - 04-knowledge/units/terms/early-civilizations-period.md
+  supports: []
+  migrated_from: ch2-cand-002
+  discussion_notes: "single source; no external confirmation"
+
+- claim_id: claim-ch2-cand-043
+  statement_zh: >-
+    关于印度河流域文明衰落的原因尚无一致意见，但人们普遍认为环境变化是一个因素。
+  statement_en: >-
+    There is no consensus on the cause of the Indus Valley Civilization's decline, but environmental change is widely considered a factor.
+  claim_type: historiographic
+  source:
+    doc_id: web-2026-early-civilization-ch2
+    source_span: L179-L211
+  supported_by:
+    - 04-knowledge/units/civilizations/indus-valley.md
+  supports: []
+  migrated_from: ch2-cand-043
+  discussion_notes: "single source; no external confirmation"
+
+- claim_id: claim-ch2-cand-048
+  statement_zh: >-
+    夏朝的存在性存在学术争议；莎拉·艾兰等学者认为商朝才是考古发现能证实存在的第一个朝代。
+  statement_en: >-
+    The existence of the Xia Dynasty is academically contested; scholars such as Sarah Allan argue that the Shang Dynasty is the first dynasty confirmed by archaeological evidence.
+  claim_type: historiographic
+  source:
+    doc_id: web-2026-early-civilization-ch2
+    source_span: L212-L221
+  supported_by:
+    - 04-knowledge/units/political_entities/xia-dynasty.md
+  supports: []
+  migrated_from: ch2-cand-048
+  discussion_notes: "single source; no external confirmation"
+
+- claim_id: claim-ch2-cand-054
+  statement_zh: >-
+    莎拉·艾兰认为，商朝（传统年代约公元前1600—前1046年）是考古发现能证实存在的第一个朝代。
+  statement_en: >-
+    Sarah Allan argues that the Shang Dynasty (traditionally c. 1600–1046 BCE) is the first dynasty confirmed by archaeological evidence.
+  claim_type: historiographic
+  source:
+    doc_id: web-2026-early-civilization-ch2
+    source_span: L220
+  supported_by:
+    - 04-knowledge/units/political_entities/shang-dynasty.md
+  supports: []
+  migrated_from: ch2-cand-054
+  discussion_notes: "single source; no external confirmation"
+
+- claim_id: claim-ch2-cand-065
+  statement_zh: >-
+    学界普遍认为非洲直接从石器时代跨越到铁器时代；冶铁是否受外部影响仍有争论。
+  statement_en: >-
+    It is widely held that Africa moved directly from the Stone Age to the Iron Age; whether ironworking was influenced from outside remains debated.
+  claim_type: historiographic
+  source:
+    doc_id: web-2026-early-civilization-ch2
+    source_span: L268-L285
+  supported_by: []
+  supports: []
+  migrated_from: ch2-cand-065
+  discussion_notes: "single source; no external confirmation"

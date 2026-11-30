@@ -24,6 +24,16 @@ class BuildRelationIndexTests(unittest.TestCase):
     def setUpClass(cls):
         cls.module = load_module()
 
+    def test_claim_registry_supported_by_is_not_a_relation(self):
+        self.assertFalse(
+            any(
+                relation.get("relation_type") in {"supports_claim", "supported_by"}
+                or relation.get("target_type") == "claim"
+                or relation.get("source_type") == "claim"
+                for relation in self.module.relations
+            )
+        )
+
     def test_inverse_of_evidence_backed_relation_is_auto_validated(self):
         inverse = self.module._build_inverse_relation(
             {

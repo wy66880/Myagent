@@ -43,6 +43,31 @@ notes: optional
 `evidence_status` 使用 `unverified / source_backed / partially_verified /
 externally_verified / model_supported`。两者不得再使用同名的两套枚举。
 
+## Claim Registry 条目 Schema（最小）
+
+`04-knowledge/quality/claim-registry.yml` 是 YAML list；顶部 `# total: N` 必须等于条目数。每条使用以下最小字段：
+
+```yaml
+# total: N
+- claim_id: claim-<slug>          # 唯一，格式 claim-<slug>
+  statement_zh: ""                # 必填
+  statement_en: ""                # 必填
+  claim_type: factual | interpretive | synthetic | evaluative | contested | historiographic
+  source:
+    doc_id: "<source doc-id>"      # 必须对应 02-sources/<doc_id>/
+    source_span: "L1-L2"          # doc_id 存在时必填
+  supported_by: []                 # 只放已存在的 04-knowledge/units/ 下的 KU 路径
+  supports: []                     # 只放 evidence / claim ID，不放 KU 路径
+  migrated_from: ""                # 可选，候选来源，如 ch2-cand-054
+  discussion_notes: ""             # doc_id 缺失时必须包含 needs_evidence
+```
+
+- `claim_type` 只使用六类短值；`source_claim`、`historiographic_claim` 等属于 evidence 的 `claim_scope`，不是 registry 的 `claim_type`。
+- 单一 source-backed claim 不得标记为 confirmed；本 registry 不存 `confidence`/`consensus`。
+- `supported_by` 与 `supports` 不得混写：前者只绑定 existing-KU，后者只绑定 evidence/claim。
+- 写入前必须通过 Claim 入库 Gate，并运行 `python scripts/validate_claim_registry.py`。
+- `# total` 与条目数不一致、`claim_id` 重复、`source.doc_id` 无法对应 `02-sources` 目录、`supported_by` 非 KU 路径或路径不存在、`supports` 含 KU 路径时，校验失败。
+
 ## 写回与日志
 
 ```text
