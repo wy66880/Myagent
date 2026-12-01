@@ -77,6 +77,18 @@ class RelationAuditExitGateTests(unittest.TestCase):
             "bidirectional_required": True,
         }))
 
+    def test_generated_backlink_expects_the_original_asymmetric_type(self):
+        relation = {
+            "relation_type": "contains",
+            "inverse_relation_type": "part_of",
+            "relation_source": "inferred_by_rule",
+            "bidirectional_required": True,
+        }
+        self.assertTrue(audit.requires_inverse(relation))
+        self.assertEqual(audit.expected_inverse_type(relation), "part_of")
+        relation["relation_source"] = "explicit"
+        self.assertEqual(audit.expected_inverse_type(relation), "member_of")
+
     def test_evidence_ref_satisfies_relation_evidence_gate(self):
         self.assertTrue(audit.has_direct_relation_evidence({
             "evidence_ref": {
@@ -84,6 +96,28 @@ class RelationAuditExitGateTests(unittest.TestCase):
                 "source_file": "02-sources/example/original.md",
             }
         }))
+
+    def test_relation_health_accepts_all_direct_evidence_fields(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            index = root / "04-knowledge" / "quality" / "relation-index.yml"
+            index.parent.mkdir(parents=True)
+            index.write_text(
+                """- confidence: medium
+  relation_type: derived_from
+  evidence: source text
+- confidence: medium
+  relation_type: derived_from
+  evidence_ref: {doc_id: example}
+- confidence: medium
+  relation_type: derived_from
+  claim_id: claim-example
+- confidence: medium
+  relation_type: derived_from
+""",
+                encoding="utf-8",
+            )
+            self.assertEqual(audit_repo.relation_health_check(root)["weak_evidence_count"], 1)
 
     def test_empty_evidence_fields_do_not_satisfy_gate(self):
         self.assertFalse(audit.has_direct_relation_evidence({

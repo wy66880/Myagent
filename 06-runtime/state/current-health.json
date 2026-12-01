@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T17:03:44",
+  "timestamp": "2026-12-01T19:46:15",
   "rule_authority": {
     "agents_dir_exists": true,
     "agents_settings_exists": true,
@@ -8,7 +8,26 @@
     "claude_settings_exists": true,
     "claude_skill_adapters_exist": true,
     "agent_guard_exists": true,
-    "adapter_issues": [],
+    "adapter_issues": [
+      "missing Claude Skill adapter: system-upgrade",
+      "missing Claude Skill adapter: ingest",
+      "missing Claude Skill adapter: verify",
+      "missing Claude Skill adapter: audit-confidence",
+      "missing Claude Skill adapter: lint",
+      "missing Claude Skill adapter: reconcile",
+      "missing Claude Skill adapter: build-hierarchy",
+      "missing Claude Skill adapter: enrich",
+      "missing Claude Skill adapter: evolve-hierarchy",
+      "missing Claude Skill adapter: synthesize",
+      "missing Claude Skill adapter: compose",
+      "missing Claude Skill adapter: query",
+      "missing Claude Skill adapter: retrospect",
+      "missing Claude Skill adapter: encoding-check",
+      "missing Claude Skill adapter: inspector",
+      "missing Claude Skill adapter: read-full",
+      "missing Claude Skill adapter: system-review",
+      "missing Claude Skill adapter: knowledge-graph"
+    ],
     "legacy_references": 0
   },
   "summary": {
@@ -263,8 +282,8 @@
   },
   "relation_traceability": {
     "relation_index_exists": true,
-    "explicit_relations": 0,
-    "explicit_relations_with_evidence": 0
+    "explicit_relations": 20,
+    "explicit_relations_with_evidence": 20
   },
   "source_hash": {
     "total_sources": 0,
@@ -333,8 +352,19 @@
     ]
   },
   "rule_drift": {
-    "findings": 0,
-    "details": []
+    "findings": 2,
+    "details": [
+      {
+        "issue": "missing_referenced_file",
+        "declared_in": "AGENTS.md key entries",
+        "path": "SKILL.md"
+      },
+      {
+        "issue": "agents_line_budget_exceeded",
+        "file": "AGENTS.md",
+        "lines": 174
+      }
+    ]
   },
   "architecture_drift": {
     "deprecated_type_drift": 0,
@@ -412,14 +442,14 @@
   },
   "relation_health": {
     "relation_index_exists": true,
-    "relation_index_total": 0,
-    "explicit_relation_count": 0,
-    "inferred_relation_count": 0,
+    "relation_index_total": 39,
+    "explicit_relation_count": 20,
+    "inferred_relation_count": 19,
     "migrated_from_related_count": 0,
     "weak_inference_count": 0,
     "weak_evidence_count": 0,
     "needs_evidence_count": 0,
-    "relation_type_coverage": "0/67"
+    "relation_type_coverage": "18/67"
   },
   "output_file_back": {
     "total_outputs": 3,
@@ -440,14 +470,14 @@
   "structural_health": {
     "score_kind": "structural_contract_health",
     "max_score": 130,
-    "total": 128,
-    "rule_authority": 20,
+    "total": 120,
+    "rule_authority": 15,
     "frontmatter": 20,
     "verification_semantics": 20,
-    "traceability": 13,
+    "traceability": 15,
     "dataflow": 10,
     "report_freshness": 10,
-    "engineering_safety": 5,
+    "engineering_safety": 0,
     "recall_quality": 15,
     "semantic_artifact_integrity": 15
   },
@@ -488,33 +518,32 @@
       "source_backed": 53
     },
     "isolated_units": {
-      "count": 53,
+      "count": 24,
       "sample": [
-        "civilizations/acheulean.md",
-        "civilizations/ancient-egypt.md",
         "civilizations/erlitou.md",
-        "civilizations/indus-valley.md",
         "civilizations/longshan.md",
         "civilizations/minoan.md",
-        "civilizations/oldowan.md",
         "civilizations/olmec.md",
-        "civilizations/phoenicians.md",
-        "civilizations/sumer.md",
-        "civilizations/ubaid.md",
-        "civilizations/uruk.md",
-        "civilizations/yangshao.md",
         "events/battle-of-kadesh.md",
-        "places/banpo-site.md",
-        "places/langdale-pike.md",
-        "places/mesopotamia.md",
-        "places/mohenjo-daro.md",
-        "places/olduvai-gorge.md",
-        "political_entities/carthage.md",
-        "political_entities/shang-dynasty.md",
         "political_entities/xia-dynasty.md",
-        "political_entities/zhou-dynasty.md",
         "procedures/levallois-technique.md",
-        "procedures/piece-mold-casting.md"
+        "procedures/pottery-making.md",
+        "publications/kaogongji.md",
+        "terms/bronze-inscriptions.md",
+        "terms/cave-and-rock-art.md",
+        "terms/chariot.md",
+        "terms/design.md",
+        "terms/ding-bronze-vessel.md",
+        "terms/early-civilizations-period.md",
+        "terms/legalism.md",
+        "terms/long-count-calendar.md",
+        "terms/mode-1-5-tool-classification.md",
+        "terms/oracle-bone-script.md",
+        "terms/pharaoh.md",
+        "terms/plow.md",
+        "terms/potters-wheel.md",
+        "terms/proto-bantu.md",
+        "terms/small-seal-script.md"
       ]
     },
     "candidate_debt": {

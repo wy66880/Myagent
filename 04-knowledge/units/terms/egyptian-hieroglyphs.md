@@ -29,6 +29,19 @@ role_in_theme: term_anchor
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 term 为单来源 tentative 记录。
+relations:
+- relation_type: created_by
+  target: ../civilizations/ancient-egypt.md
+  target_type: civilization
+  note: The source attributes the development of Egyptian hieroglyphs to ancient Egyptians.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 134
+    line_end: 134
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

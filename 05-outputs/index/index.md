@@ -6,9 +6,9 @@
 |---|---|---|
 | 知识元总数 | **53**（以 `current-health.json` 当前快照为准） | — |
 | claim 数 | **6** | — |
-| relation 数 | **0** | — |
-| structural_health | **128/130** | 目标 ≥ 120/130 |
-| traceability | **13/15** | 目标 15/15 |
+| relation 数 | **39** | — |
+| structural_health | **120/130** | 目标 ≥ 120/130 |
+| traceability | **15/15** | 目标 15/15 |
 
 ## 入口
 

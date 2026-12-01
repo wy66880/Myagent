@@ -29,6 +29,31 @@ role_in_theme: historical_context
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 civilization 为单来源 tentative 记录。
+relations:
+- relation_type: located_at
+  target: ../places/mesopotamia.md
+  target_type: place
+  note: The source locates the development of Uruk-period cities in southern Mesopotamia.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 31
+    line_end: 31
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: influenced
+  target: ../civilizations/sumer.md
+  target_type: civilization
+  note: The claim is limited to Uruk-period urban development and its role in shaping Sumerian urban and political organization.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 31
+    line_end: 31
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

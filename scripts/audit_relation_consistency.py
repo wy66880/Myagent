@@ -10,8 +10,10 @@ from collections import defaultdict
 
 try:
     from scripts._relation_schema import INVERSE_MAP, LEGACY_GENERIC_RELATION_TYPES, VALID_RELATION_TYPES
+    from scripts.audit_repo import BASE_UNIT_TYPES, has_direct_relation_evidence
 except ModuleNotFoundError:
     from _relation_schema import INVERSE_MAP, LEGACY_GENERIC_RELATION_TYPES, VALID_RELATION_TYPES
+    from audit_repo import BASE_UNIT_TYPES, has_direct_relation_evidence
 
 BASE = Path(__file__).resolve().parents[1]
 UNITS = BASE / "04-knowledge" / "units"
@@ -63,20 +65,25 @@ def blocking_issue_count(issues):
     return sum(len(issues.get(key, [])) for key in BLOCKING_ISSUE_KEYS)
 
 
+def expected_inverse_type(relation):
+    relation_type = relation.get("relation_type")
+    original_type = relation.get("inverse_relation_type")
+    # Generated backlinks point back to the original assertion, even for
+    # asymmetric mappings such as part_of -> contains -> member_of.
+    if (
+        relation.get("relation_source") == "inferred_by_rule"
+        and original_type in INVERSE_MAP
+        and INVERSE_MAP[original_type] == relation_type
+    ):
+        return original_type
+    return INVERSE_MAP.get(relation_type)
+
+
 def requires_inverse(relation):
     return (
-        relation.get("relation_type") in INVERSE_MAP
+        expected_inverse_type(relation) is not None
         and relation.get("review_status") not in {"weak_association", "defer_source_review"}
         and relation.get("bidirectional_required") is not False
-    )
-
-
-def has_direct_relation_evidence(relation):
-    """The relation contract accepts evidence text, evidence_ref, or claim_id."""
-    return bool(
-        relation.get("evidence")
-        or relation.get("evidence_ref")
-        or relation.get("claim_id")
     )
 
 
@@ -90,7 +97,7 @@ def load_jsonl(path):
     ]
 
 all_units = set()
-for dname in ["persons","institutions","places","works","publications","terms","procedures","events"]:
+for dname in BASE_UNIT_TYPES:
     d = UNITS / dname
     if d.exists():
         for f in d.rglob("*.md"):
@@ -168,8 +175,8 @@ for source, target, rel in normalized_relations:
         if rtype not in ("related_to","involves_person","relates_to_term","relates_to_work"):
             issues["weak_evidence"].append({"source":source,"target":target,"relation_type":rtype})
 
-    inv = INVERSE_MAP.get(rtype)
     if requires_inverse(rel):
+        inv = expected_inverse_type(rel)
         has_inv = (target, source, inv) in relation_keys
         if not has_inv:
             issues["missing_inverse"].append({"source":source,"target":target,"relation_type":rtype,"expected_inverse":inv})

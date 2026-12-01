@@ -1485,7 +1485,554 @@
       "hierarchy_scope_note": "C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 term 为单来源 tentative 记录。"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "source": "places:banpo-site",
+      "target": "civilizations:yangshao",
+      "relation_type": "part_of",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 214,
+        "line_end": 216
+      }
+    },
+    {
+      "source": "places:mohenjo-daro",
+      "target": "civilizations:indus-valley",
+      "relation_type": "part_of",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 181,
+        "line_end": 191
+      }
+    },
+    {
+      "source": "terms:cuneiform",
+      "target": "terms:pictographic-writing",
+      "relation_type": "derived_from",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 39,
+        "line_end": 39
+      }
+    },
+    {
+      "source": "terms:cuneiform",
+      "target": "civilizations:sumer",
+      "relation_type": "created_by",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 39,
+        "line_end": 39
+      }
+    },
+    {
+      "source": "terms:egyptian-hieroglyphs",
+      "target": "civilizations:ancient-egypt",
+      "relation_type": "created_by",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 134,
+        "line_end": 134
+      }
+    },
+    {
+      "source": "terms:papyrus",
+      "target": "civilizations:ancient-egypt",
+      "relation_type": "created_by",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 136,
+        "line_end": 136
+      }
+    },
+    {
+      "source": "terms:phoenician-alphabet",
+      "target": "civilizations:phoenicians",
+      "relation_type": "created_by",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 124,
+        "line_end": 124
+      }
+    },
+    {
+      "source": "terms:stone-age-periods",
+      "target": "terms:neolithic",
+      "relation_type": "contains",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 83,
+        "line_end": 83
+      }
+    },
+    {
+      "source": "terms:trireme",
+      "target": "terms:bireme",
+      "relation_type": "replaces",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 104,
+        "line_end": 104
+      }
+    },
+    {
+      "source": "procedures:polished-stone-axe-production",
+      "target": "places:langdale-pike",
+      "relation_type": "located_at",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 89,
+        "line_end": 98
+      }
+    },
+    {
+      "source": "political_entities:carthage",
+      "target": "civilizations:phoenicians",
+      "relation_type": "created_by",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 93,
+        "line_end": 95
+      }
+    },
+    {
+      "source": "political_entities:shang-dynasty",
+      "target": "procedures:piece-mold-casting",
+      "relation_type": "uses_procedure",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 224,
+        "line_end": 224
+      }
+    },
+    {
+      "source": "political_entities:zhou-dynasty",
+      "target": "political_entities:shang-dynasty",
+      "relation_type": "successor_of",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 232,
+        "line_end": 232
+      }
+    },
+    {
+      "source": "civilizations:oldowan",
+      "target": "places:olduvai-gorge",
+      "relation_type": "located_at",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 38,
+        "line_end": 38
+      }
+    },
+    {
+      "source": "civilizations:oldowan",
+      "target": "civilizations:acheulean",
+      "relation_type": "predecessor_of",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 40,
+        "line_end": 42
+      }
+    },
+    {
+      "source": "civilizations:sumer",
+      "target": "places:mesopotamia",
+      "relation_type": "located_at",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 13,
+        "line_end": 13
+      }
+    },
+    {
+      "source": "civilizations:sumer",
+      "target": "terms:civilization-urban-society",
+      "relation_type": "instantiates",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 11,
+        "line_end": 33
+      }
+    },
+    {
+      "source": "civilizations:ubaid",
+      "target": "places:mesopotamia",
+      "relation_type": "located_at",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 9,
+        "line_end": 15
+      }
+    },
+    {
+      "source": "civilizations:uruk",
+      "target": "places:mesopotamia",
+      "relation_type": "located_at",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 31,
+        "line_end": 31
+      }
+    },
+    {
+      "source": "civilizations:uruk",
+      "target": "civilizations:sumer",
+      "relation_type": "influenced",
+      "relation_source": "explicit",
+      "review_status": "evidence_backed_relation",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 31,
+        "line_end": 31
+      }
+    },
+    {
+      "source": "civilizations:yangshao",
+      "target": "places:banpo-site",
+      "relation_type": "contains",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 214,
+        "line_end": 216
+      }
+    },
+    {
+      "source": "civilizations:indus-valley",
+      "target": "places:mohenjo-daro",
+      "relation_type": "contains",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 181,
+        "line_end": 191
+      }
+    },
+    {
+      "source": "terms:pictographic-writing",
+      "target": "terms:cuneiform",
+      "relation_type": "source_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 39,
+        "line_end": 39
+      }
+    },
+    {
+      "source": "civilizations:sumer",
+      "target": "terms:cuneiform",
+      "relation_type": "creator_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 39,
+        "line_end": 39
+      }
+    },
+    {
+      "source": "civilizations:ancient-egypt",
+      "target": "terms:egyptian-hieroglyphs",
+      "relation_type": "creator_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 134,
+        "line_end": 134
+      }
+    },
+    {
+      "source": "civilizations:ancient-egypt",
+      "target": "terms:papyrus",
+      "relation_type": "creator_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 136,
+        "line_end": 136
+      }
+    },
+    {
+      "source": "civilizations:phoenicians",
+      "target": "terms:phoenician-alphabet",
+      "relation_type": "creator_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 124,
+        "line_end": 124
+      }
+    },
+    {
+      "source": "terms:neolithic",
+      "target": "terms:stone-age-periods",
+      "relation_type": "member_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 83,
+        "line_end": 83
+      }
+    },
+    {
+      "source": "places:langdale-pike",
+      "target": "procedures:polished-stone-axe-production",
+      "relation_type": "location_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 89,
+        "line_end": 98
+      }
+    },
+    {
+      "source": "civilizations:phoenicians",
+      "target": "political_entities:carthage",
+      "relation_type": "creator_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 93,
+        "line_end": 95
+      }
+    },
+    {
+      "source": "procedures:piece-mold-casting",
+      "target": "political_entities:shang-dynasty",
+      "relation_type": "procedure_used_by",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 224,
+        "line_end": 224
+      }
+    },
+    {
+      "source": "political_entities:shang-dynasty",
+      "target": "political_entities:zhou-dynasty",
+      "relation_type": "predecessor_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 232,
+        "line_end": 232
+      }
+    },
+    {
+      "source": "places:olduvai-gorge",
+      "target": "civilizations:oldowan",
+      "relation_type": "location_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 38,
+        "line_end": 38
+      }
+    },
+    {
+      "source": "civilizations:acheulean",
+      "target": "civilizations:oldowan",
+      "relation_type": "successor_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-prehistory-ch1",
+        "source_file": "02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md",
+        "line_start": 40,
+        "line_end": 42
+      }
+    },
+    {
+      "source": "places:mesopotamia",
+      "target": "civilizations:sumer",
+      "relation_type": "location_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 13,
+        "line_end": 13
+      }
+    },
+    {
+      "source": "terms:civilization-urban-society",
+      "target": "civilizations:sumer",
+      "relation_type": "exemplified_by",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 11,
+        "line_end": 33
+      }
+    },
+    {
+      "source": "places:mesopotamia",
+      "target": "civilizations:ubaid",
+      "relation_type": "location_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 9,
+        "line_end": 15
+      }
+    },
+    {
+      "source": "places:mesopotamia",
+      "target": "civilizations:uruk",
+      "relation_type": "location_of",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 31,
+        "line_end": 31
+      }
+    },
+    {
+      "source": "civilizations:sumer",
+      "target": "civilizations:uruk",
+      "relation_type": "influenced_by",
+      "relation_source": "inferred_by_rule",
+      "review_status": "auto_validated",
+      "confidence": "medium",
+      "evidence_ref": {
+        "doc_id": "web-2026-early-civilization-ch2",
+        "source_file": "02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md",
+        "line_start": 31,
+        "line_end": 31
+      }
+    }
+  ],
   "structure": {
     "domains": [
       {
@@ -1508,8 +2055,8 @@
   },
   "stats": {
     "total_nodes": 53,
-    "total_links": 0,
-    "relation_index_total": 0,
+    "total_links": 39,
+    "relation_index_total": 39,
     "skipped_non_unit_relations": 0,
     "by_type": {
       "person": 0,

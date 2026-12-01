@@ -1,8 +1,8 @@
 # Governance Backlog
 
 > Derived status signal; it is not a semantic decision or proof of publication readiness.
-> Snapshot: 2026-12-01 17:03
-> Structural health: 128/130
+> Snapshot: 2026-12-01 19:46
+> Structural health: 120/130
 > Knowledge units: 53
 > Maturity metrics: unscored_semantic_maturity
 
@@ -12,11 +12,21 @@ No active items.
 
 ## System defects - P1
 
-No active items.
+| ID | Issue | Scope | Status |
+|---|---|---|---|
+| P1-RULE-DRIFT-AGENTS_LINE_BUDGET_EXCEEDED | rule drift: agents_line_budget_exceeded | 1 findings | open |
+| P1-RULE-DRIFT-MISSING_REFERENCED_FILE | rule drift: missing_referenced_file | 1 findings | open |
 
 ## System defects - P2
 
 No active items.
+
+## Rule drift details
+
+| Severity | Issue | File | Path |
+|---|---|---|---|
+| P1 | missing_referenced_file | - | SKILL.md |
+| P1 | agents_line_budget_exceeded | AGENTS.md | - |
 
 ## Research debt (not a system defect)
 
@@ -31,7 +41,7 @@ No active items.
 
 | ID | Issue | Scope | Status |
 |---|---|---|---|
-| OPP-ISOLATED | isolated units may warrant relation review | 53 | candidate_opportunity |
+| OPP-ISOLATED | isolated units may warrant relation review | 24 | candidate_opportunity |
 | OPP-CANDIDATES | active discovery candidates | 35 | candidate_opportunity |
 
 ## Completed mechanical signals

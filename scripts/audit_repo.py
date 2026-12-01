@@ -1655,6 +1655,11 @@ def architecture_drift_check(base: Path, counts: dict) -> dict:
     }
 
 
+def has_direct_relation_evidence(relation: dict) -> bool:
+    """Recognize direct evidence in any of the supported relation fields."""
+    return bool(relation.get("evidence") or relation.get("evidence_ref") or relation.get("claim_id"))
+
+
 def relation_health_check(base: Path) -> dict:
     idx = base / "04-knowledge" / "quality" / "relation-index.yml"
     if not idx.exists():
@@ -1675,7 +1680,7 @@ def relation_health_check(base: Path) -> dict:
             1
             for r in relations
             if r.get("confidence") in ("low", "medium")
-            and not r.get("evidence")
+            and not has_direct_relation_evidence(r)
             and r.get("relation_type") not in broad_weak_types
         )
         return {

@@ -29,6 +29,31 @@ role_in_theme: historical_context
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 civilization 为单来源 tentative 记录。
+relations:
+- relation_type: located_at
+  target: ../places/olduvai-gorge.md
+  target_type: place
+  note: Olduvai Gorge is a documented findspot and the source of the Oldowan name.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 38
+    line_end: 38
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: predecessor_of
+  target: ../civilizations/acheulean.md
+  target_type: civilization
+  note: The source describes a succession of tool traditions, with Acheulean tools appearing as Oldowan toolmaking declined.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 40
+    line_end: 42
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述
