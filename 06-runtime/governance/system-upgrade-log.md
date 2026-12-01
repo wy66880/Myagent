@@ -209,3 +209,57 @@
 - `python scripts/run_sync_closure.py`：退出 0（6 个路由闭合步骤）。生成态复核：manifest 10/10 rebuildable；translation index 26/26。
 - `python -B portable/run_tests.py`：289 passed + 16 subtests。
 - 本阶段未新增 KU、未创建结构节点、未创建正式 relation、未改写原始来源或候选账本；未执行 Git 提交或推送。
+
+## 2026-12-01 — 候选终态与正式可用结论
+
+### 1. 90/90 候选终态
+
+- `applied`：52。
+- `approved`：6（verified claim；claim 属于断言与证据层，不是 KU）。
+- `deferred`：21 = 19 条既有 deferred（已含 `ch1-cand-003` 能人）+ 2 条本轮 demote（`ch2-cand-028`、`ch2-cand-066`）。Homo habilis 不重复计数，实际以 ledger 的 21 为准。
+- `needs_evidence`：8。
+- `no_delta`：1。
+- `rejected`：2（既有 1 条 + 本轮 `ch2-cand-022`）。
+- 派生 lifecycle：active 35 / terminal 55。
+- candidate debt：35 = approved 6 + deferred 21 + needs_evidence 8。
+
+### 2. 本轮 11 条 needs_evidence 收口
+
+- `keep_needs_evidence`：8 条 —— `ch1-cand-005`、`ch2-cand-007`、`ch2-cand-039`、`ch2-cand-060`、`ch1-cand-002`、`ch1-cand-024`、`ch2-cand-013`、`ch2-cand-034`。
+- `demote_deferred`：2 条 —— `ch2-cand-028`（腓尼基字母“最早”）、`ch2-cand-066`（腓尼基冶铁传播假说）。
+- `reject_unsupported`：1 条 —— `ch2-cand-022`（赫梯人最早使用铁制武器；原文仅“可能是第一个”）。
+- 契约没有 `keep_needs_evidence` 的 decision 枚举，keep 编码为 `state=needs_evidence` + `decision.status=pending`，reason 中显式记录 `final_destination=keep_needs_evidence`。
+- 每条只保留一个最终去向；未补造第二来源，未把 claim 写成 KU。
+
+### 3. 旧快照纠正（append-only）
+
+- 2026-11-23—27 条目中的 `needs_evidence: 17` 是 claim 三分类与 verify 前的历史值。
+- 2026-11-30 条目中的 `needs_evidence: 11` 是 claim 验证完成后的阶段性值。
+- 本轮 11 条最终去向落定后，当前 `needs_evidence` 为 8；当前事实入口为 `06-runtime/state/current-health.json` 与 `06-runtime/governance/governance-backlog.md`。
+- 历史条目不回改，仅在本节说明口径变化。
+
+### 4. 最终健康基线
+
+- KU：53；类型覆盖 7/12。
+- claim registry：6 条；schema 校验 `ok: true, total: 6`。
+- relation-index：0 条正式关系。
+- P0 / P1 / P2：0 / 0 / 0。
+- 规则漂移：0。
+- 结构健康：128 / 130。
+- 测试：289 passed + 16 subtests。
+- 门禁：`run_sync_closure.py` exit 0。
+- 生成态：10/10 projection `rebuildable`；translation index 26/26。
+
+### 5. 正式可用结论
+
+- 系统已达到可正式使用状态。
+- 剩余“为文献建立关系”属于后续增值阶段，不阻断使用；当前 relation-index 为 0 是已知边界，不是阻塞缺陷。
+- 研究债务仍以单来源、tentative、needs_evidence 与层级未分配的形式显式保留，不以“完成”伪装。
+
+### 6. 验收与边界
+
+- `python scripts/audit_rule_drift.py`：规则漂移 0。
+- `python scripts/write_current_health.py`：健康快照刷新，结构健康 128/130，P0/P1/P2 均为 0。
+- `python scripts/run_sync_closure.py`：exit 0。
+- `python -B portable/run_tests.py`：289 passed + 16 subtests。
+- 本步只追加日志；未新增 KU、未创建结构节点、未创建正式 relation、未修改 claim registry 已写入的 6 条；未执行 Git 提交或推送。
