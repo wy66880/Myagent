@@ -1271,6 +1271,17 @@ h3 {
   *::before,
   *::after { transition-duration: 0.01ms !important; }
 }
+
+.relation-key .key-line.research { border-top: 2px dotted var(--amber); }
+#graph .link.research { stroke: var(--amber); stroke-width: 1.7px; stroke-opacity: .9; stroke-dasharray: 2 4; }
+#graph .link.research.selected { stroke-width: 2.4px; stroke-opacity: 1; }
+#graph .link.research.dimmed { stroke-opacity: .12; }
+.research-details { margin: 16px 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); }
+.research-details h4 { margin: 0 0 5px; font-size: 13px; }
+.research-details ul { margin: 0; padding-left: 1.2em; }
+.research-details li + li { margin-top: 8px; }
+.research-details p { margin: 3px 0; font-size: 13px; }
+.research-details a { color: var(--cobalt); font-size: 12px; }
 </style>
 <link rel="stylesheet" href="knowledge-graph-v2.css">
 </head>
@@ -1380,11 +1391,11 @@ h3 {
           <aside class="graph-sidebar" aria-label="图谱筛选">
             <label class="search-label" for="searchInput">搜索标题、英文名或标签</label><input class="search-input" type="search" id="searchInput" placeholder="例如：设计、design" autocomplete="off">
             <div class="filter-heading">知识元类型</div><div class="legend" id="legend"></div><button class="reset-filter" type="button" id="resetFilterButton">清除筛选</button><p class="filter-status" id="filterStatus" aria-live="polite">正在载入图谱…</p>
-            <div class="filter-heading">连线语义</div><div class="relation-key"><span class="key-item"><i class="key-line"></i>显式关系</span><span class="key-item"><i class="key-line" style="border-top-style:dashed"></i>规则推断</span><span class="key-item"><i class="key-line strong"></i>选中邻接路径</span></div>
+            <div class="filter-heading">连线语义</div><div class="relation-key"><span class="key-item"><i class="key-line"></i>显式关系</span><span class="key-item"><i class="key-line" style="border-top-style:dashed"></i>规则推断</span><span class="key-item"><i class="key-line research"></i>研究线索</span><span class="key-item"><i class="key-line strong"></i>选中邻接路径</span></div>
           </aside>
           <div class="graph-stage" id="graphStage"><svg id="graph" role="img" aria-label="知识元关系力导向图"></svg><div class="graph-empty" id="graphEmpty">没有符合当前条件的知识元，请调整关键词或类型。</div><aside class="detail" id="detail" aria-label="知识元详情" aria-hidden="true"><button class="detail-close" type="button" id="detailCloseButton" aria-label="关闭知识元详情">×</button><div id="detailContent"></div></aside></div>
         </div>
-        <p class="graph-caption">图中呈现 KU-to-KU 关系；端点不是知识元的记录仍保留在权威关系索引中。页面及 D3 运行时均可离线加载。</p>
+        <p class="graph-caption">点开节点可查看研究线索的限定说明与原文出处。页面及 D3 运行时支持离线加载。</p>
       </div>
     </div>
   </section>
@@ -1550,7 +1561,8 @@ function updateProjectMetrics() {
   }
   document.getElementById("graphSummary").innerHTML = `
     <span>节点 <strong>${nodeCount}</strong></span>
-    <span>可视化关系 <strong>${numberFormat.format(stats.total_links)}</strong></span>
+    <span>图谱关系 <strong>${numberFormat.format(stats.total_links)}</strong></span>
+    ${stats.total_research_links ? `<span>研究线索 <strong>${numberFormat.format(stats.total_research_links)}</strong></span>` : ""}
     <span>类型 <strong>${Object.keys(stats.by_type).length}</strong></span>
   `;
 }
@@ -1660,13 +1672,20 @@ function applyFilters() {
   }
 
   const nodeIds = new Set(nodes.map((node) => node.id));
-  const links = graphData.links.filter((link) => nodeIds.has(endpointId(link.source)) && nodeIds.has(endpointId(link.target)));
-  renderGraph(nodes, links);
+  const visibleLink = (link) => nodeIds.has(endpointId(link.source)) && nodeIds.has(endpointId(link.target));
+  const links = graphData.links.filter(visibleLink);
+  const research = (graphData.research_links || []).filter(visibleLink);
+  renderGraph(nodes, [...links, ...research]);
 
   const typeText = currentType ? TYPE_ZH[currentType] : "全部类型";
   const queryText = query ? `，关键词“${currentQuery.trim()}”` : "";
-  document.getElementById("filterStatus").textContent = `${typeText}${queryText}：${numberFormat.format(nodes.length)} 个节点，${numberFormat.format(links.length)} 条关系。`;
+  document.getElementById("filterStatus").textContent = `${typeText}${queryText}：${numberFormat.format(nodes.length)} 个节点，${numberFormat.format(links.length)} 条关系${research.length ? `，${numberFormat.format(research.length)} 条研究线索` : ""}。`;
   document.getElementById("graphEmpty").classList.toggle("visible", nodes.length === 0);
+}
+
+function linkAppearance(item) {
+  if (item.relation_source === "research") return "research";
+  return item.relation_source?.startsWith("inferred") ? "inferred" : "explicit";
 }
 
 function renderGraph(nodes, links) {
@@ -1709,7 +1728,7 @@ function renderGraph(nodes, links) {
     .selectAll("line")
     .data(renderLinks)
     .join("line")
-    .attr("class", (item) => `link${item.relation_source === "inferred" ? " inferred" : ""}`);
+    .attr("class", (item) => `link ${linkAppearance(item)}`);
 
   const node = graphLayer.append("g")
     .selectAll("g")
@@ -1754,8 +1773,9 @@ function renderGraph(nodes, links) {
   activeNodeId = null;
 
   const charge = renderNodes.length > 800 ? -52 : renderNodes.length > 250 ? -78 : -138;
+  const linkStrength = { explicit: 0.25, inferred: 0.1, research: 0.08 };
   simulation = d3.forceSimulation(renderNodes)
-    .force("link", d3.forceLink(renderLinks).id((item) => item.id).distance(renderNodes.length > 800 ? 44 : 62).strength((item) => item.relation_source === "inferred" ? 0.1 : 0.25))
+    .force("link", d3.forceLink(renderLinks).id((item) => item.id).distance(renderNodes.length > 800 ? 44 : 62).strength((item) => linkStrength[linkAppearance(item)]))
     .force("charge", d3.forceManyBody().strength(charge))
     .force("center", d3.forceCenter(width / 2, height / 2).strength(0.035))
     .force("collision", d3.forceCollide().radius((item) => radiusFor(item) + 3))
@@ -1829,6 +1849,34 @@ function hideTooltip() {
   document.getElementById("tooltip").style.opacity = "0";
 }
 
+function addResearchDetails(container, nodeId) {
+  const leads = (graphData.research_links || []).filter((lead) => lead.source === nodeId || lead.target === nodeId);
+  if (!leads.length) return;
+
+  const section = document.createElement("section");
+  section.className = "research-details";
+  const heading = document.createElement("h4");
+  heading.textContent = "研究线索";
+  const list = document.createElement("ul");
+  for (const lead of leads) {
+    const otherId = lead.source === nodeId ? lead.target : lead.source;
+    const other = graphData.nodes.find((item) => item.id === otherId);
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = `${lead.label} · ${other?.title || otherId}`;
+    const note = document.createElement("p");
+    note.textContent = lead.note;
+    const source = document.createElement("a");
+    const { source_file, line_start, line_end } = lead.evidence_ref;
+    source.href = "../" + source_file.split("/").map(encodeURIComponent).join("/");
+    source.textContent = line_start === line_end ? `原文 · 第 ${line_start} 行` : `原文 · 第 ${line_start}–${line_end} 行`;
+    item.append(title, note, source);
+    list.append(item);
+  }
+  section.append(heading, list);
+  container.append(section);
+}
+
 function showDetail(node) {
   const detail = document.getElementById("detail");
   const content = document.getElementById("detailContent");
@@ -1849,6 +1897,7 @@ function showDetail(node) {
     ${node.description ? `<p class="detail-description">${escapeHtml(node.description)}</p>` : ""}
     <div class="detail-path">04-knowledge/units/${escapeHtml(node.path || "")}</div>
   `;
+  addResearchDetails(content, node.id);
   detail.classList.add("visible");
   detail.setAttribute("aria-hidden", "false");
 }
