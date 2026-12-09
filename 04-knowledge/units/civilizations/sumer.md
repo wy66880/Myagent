@@ -54,6 +54,42 @@ relations:
   confidence: medium
   relation_source: explicit
   review_status: evidence_backed_relation
+- relation_type: uses_equipment
+  target: ../terms/plow.md
+  target_type: term
+  note: The source records Sumerian use of the plow and a bronze-blade improvement.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 29
+    line_end: 29
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: manufactures
+  target: ../terms/chariot.md
+  target_type: term
+  note: The passage lists chariot manufacture among Sumerian artisans' activities.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 31
+    line_end: 33
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: occurs_in_period
+  target: ../terms/early-civilizations-period.md
+  target_type: term
+  note: The chapter explicitly describes Sumer as an early civilization in southern Mesopotamia.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 13
+    line_end: 13
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

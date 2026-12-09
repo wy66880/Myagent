@@ -1313,7 +1313,7 @@ h3 {
       <div class="hero-visual" aria-label="知识图谱预览">
         <span class="hero-preview-label">Live corpus preview</span>
         <svg id="heroGraph" role="img" aria-label="知识图谱节点与关系预览"></svg>
-        <div class="hero-graph-card"><strong>设计（design）</strong><span>术语 · 首篇写回 KU</span><p>来自真实来源的候选决策与证据链。图谱支持筛选、缩放和证据详情；当前仅 1 个已写回知识元。</p></div>
+        <div class="hero-graph-card"><strong>设计（design）</strong><span>术语 · 首篇写回 KU</span><p>来自真实来源的候选决策与证据链。图谱支持筛选、缩放和证据详情；当前展示 1,367 个已通过审查的知识元与 177 条关系。</p></div>
       </div>
     </div>
     <div class="hero-footer">
@@ -1370,7 +1370,7 @@ h3 {
       <div class="section-heading"><p class="eyebrow">Ingested sources</p><h2 id="books-title">真实来源，<br>可追溯处理包</h2><p class="section-lede">当前以两章 MinerU 转写来源跑通工作流：候选决策、证据链与首篇写回均可回溯。来源均为无作者/无出版年的捕获式描述，不虚构书目元数据。</p></div>
       <div class="book-list">
         <article class="book-card" aria-labelledby="brinton-book-title">
-          <div class="book-main"><div class="book-author">捕获式来源 · MinerU Markdown 转写</div><h3 class="book-title" id="brinton-book-title">第1章 史前时代</h3><p class="book-title-en">web-2026-prehistory-ch1</p><p class="book-citation">《第1章 史前时代》（MinerU Markdown 转写；无作者与出版年元数据）。工作流调试包，候选决策已留痕。</p><dl class="book-summary"><div><dt>处理状态</dt><dd>compact-v4 五类工件齐备，机械校验通过。</dd></div><div><dt>写回情况</dt><dd>首篇 KU「设计（design）」已由此来源写回。</dd></div></dl></div>
+          <div class="book-main"><div class="book-author">捕获式来源 · MinerU Markdown 转写</div><h3 class="book-title" id="brinton-book-title">第1章 史前时代</h3><p class="book-title-en">web-2026-prehistory-ch1</p><p class="book-citation">《第1章 史前时代》（MinerU Markdown 转写；无作者与出版年元数据）。工作流调试包，候选决策已留痕。</p><dl class="book-summary"><div><dt>处理状态</dt><dd>compact-v4 五类工件齐备，机械校验通过。</dd></div><div><dt>写回情况</dt><dd>此来源为早期工作流调试包；当前正式知识元以两卷来源统一审查后写回为准。</dd></div></dl></div>
           <aside class="book-data" aria-label="第1章处理数据"><h4 class="book-data-heading">候选统计</h4><div class="book-stat-grid"><div class="book-stat"><strong>24</strong><span>候选总数</span></div><div class="book-stat"><strong>19</strong><span>approved</span></div><div class="book-stat"><strong>4</strong><span>needs_evidence</span></div></div><div class="book-progress">1 deferred · 1 KU 已写回</div><div class="type-breakdown"><div>来源类型 <strong>web</strong></div><div>层级 <strong>domain</strong></div></div></aside>
         </article>
         <article class="book-card" aria-labelledby="lima-book-title">
@@ -1378,7 +1378,7 @@ h3 {
           <aside class="book-data" aria-label="第2章处理数据"><h4 class="book-data-heading">候选统计</h4><div class="book-stat-grid"><div class="book-stat"><strong>66</strong><span>候选总数</span></div><div class="book-stat"><strong>52</strong><span>approved</span></div><div class="book-stat"><strong>13</strong><span>needs_evidence</span></div></div><div class="book-progress">1 deferred · 0 KU 已写回</div><div class="type-breakdown"><div>来源类型 <strong>web</strong></div><div>改判 <strong>cand-006</strong></div></div></aside>
         </article>
       </div>
-      <div class="book-method-note"><strong>统计边界：</strong>候选状态取自各处理包 <code>candidate-ledger.jsonl</code> 的实时统计；追加裁决不改写原账本（R1）。当前仅 1 个 KU 写回，其余候选仍待写回或补证。来源 citation 为捕获式描述，不承诺书目真实性。</div>
+      <div class="book-method-note"><strong>统计边界：</strong>候选状态取自各处理包 <code>candidate-ledger.jsonl</code> 的实时统计；追加裁决不改写原账本（R1）。正式知识元 1,367 个、关系 177 条已通过证据审查并写回；两卷候选账本 7,308 条中未通过审查的实体不再进入图谱。来源 citation 为捕获式描述，不承诺书目真实性。</div>
     </section>
   </div>
 
@@ -1408,9 +1408,9 @@ h3 {
 
     <section id="progress" class="section content-width" aria-labelledby="progress-title">
       <div class="section-heading"><p class="eyebrow">Current progress</p><h2 id="progress-title">工作流已跑通，<br>写回刚刚起步</h2><p class="section-lede">完成事实、调试信号与未写回候选分开呈现。系统可运行不等于知识库已建成；结构健康以 health 快照实时统计为准。</p></div>
-      <div class="progress-facts"><article class="progress-fact"><strong>1</strong><h3>已写回 KU</h3><p>首篇「设计（design）」已通过审计写回；其余候选待写回。</p></article><article class="progress-fact"><strong>1</strong><h3>结构节点</h3><p>当前 materialize 1 个 domain；dimension/theme/topic 展开属研究债务。</p></article><article class="progress-fact"><strong>90</strong><h3>候选总数</h3><p>两章调试包 24 + 66，含 approved 与 needs_evidence 等状态。</p></article><article class="progress-fact"><strong>267</strong><h3>测试通过</h3><p>portable/run_tests.py 267 passed、16 subtests；内容质量发现 0。</p></article></div>
+      <div class="progress-facts"><article class="progress-fact"><strong>1,367</strong><h3>已写回 KU</h3><p>2026-12-09 批量审查新增 1,275 条；均经原文定位与专题边界复核。</p></article><article class="progress-fact"><strong>177</strong><h3>正式关系</h3><p>关系仅连接正式层知识元；研究线索 3 条单独标注。</p></article><article class="progress-fact"><strong>7,308</strong><h3>候选账本</h3><p>两卷提取层候选总量；未通过审查的实体不进入图谱。</p></article><article class="progress-fact"><strong>267</strong><h3>测试通过</h3><p>portable/run_tests.py 267 passed、16 subtests；内容质量发现 0。</p></article></div>
       <ol class="batch-timeline" aria-label="最近关键执行批次"><li class="batch-item"><div class="batch-id">WRITE-BACK 1</div><div><h3>首篇 KU 写回</h3><p>ch1 的 cand-001「设计（design）」写入 04-knowledge/units，必需字段与证据链审计通过。</p></div><div class="batch-result">KU 0 → 1</div></li><li class="batch-item"><div class="batch-id">REROUTE</div><div><h3>cand-006 边界改判</h3><p>新增 civilization 类型，奥贝德文明改判；追加式裁决留痕，原账本未改写。</p></div><div class="batch-result">类型 8 → 12</div></li><li class="batch-item"><div class="batch-id">INDEX 1</div><div><h3>索引与健康快照</h3><p>按手册 11.1 顺序生成 health、关系索引、翻译索引与图谱数据。</p></div><div class="batch-result">产物已生成</div></li></ol>
-      <div class="scope-note"><strong>当前边界：</strong>1 个 KU、1 个 domain 节点，90 个候选中大部分仍待写回或补证；topic 节点尚未 materialize，层级完整挂载仍是研究债务。CI 尚未启用，完整门禁 --full 的 5 项 fixture 依赖见手册 11.3。</div>
+      <div class="scope-note"><strong>当前边界：</strong>图谱仅展示 1,367 个通过审查的正式知识元、177 条关系；两卷候选账本 7,308 条中未通过审查的实体不进入图谱，也不参与关系统计。topic 节点尚未 materialize；CI 尚未启用，完整门禁 --full 的 5 项 fixture 依赖见手册 11.3。</div>
     </section>
 
     <section id="next" class="section content-width" aria-labelledby="next-title">

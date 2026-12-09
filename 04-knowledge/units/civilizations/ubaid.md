@@ -42,6 +42,30 @@ relations:
   confidence: medium
   relation_source: explicit
   review_status: evidence_backed_relation
+- relation_type: uses_equipment
+  target: ../terms/potters-wheel.md
+  target_type: term
+  note: The source describes Ubaid potters using the wheel. The priority claim is tentative.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 27
+    line_end: 27
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: predates
+  target: ../civilizations/sumer.md
+  target_type: civilization
+  note: The source places Ubaid earlier in time than Sumer.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 13
+    line_end: 13
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

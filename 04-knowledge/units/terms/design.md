@@ -25,6 +25,18 @@ role_in_theme: term_anchor
 topic_memberships: []
 hierarchy_scope_note: >-
   A.1 仅作临时主主题代码；Dimension A、Theme A.1 与 Topic prehistoric-tool-making 均未 materialize，topic_memberships 暂置空，待 build-hierarchy 语义审查后回填。该 KU 为单来源 tentative 术语。
+weak_associations:
+- target: ../terms/paleolithic.md
+  reason: source_interpretation
+  confidence: low
+  evidence_gap: 现有来源记录了该解释，待比较其他研究。
+  label: 作者解释
+  note: 原文把旧石器时代早期有目的的工具制造纳入设计史。这是作者对设计概念的解释。
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 8
+    line_end: 10
 ---
 
 ## 描述

@@ -29,6 +29,19 @@ role_in_theme: term_anchor
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 term 为单来源 tentative 记录。
+relations:
+- relation_type: occurs_in_period
+  target: ../terms/paleolithic.md
+  target_type: term
+  note: The attestation is limited to the examples in southwestern France and northern Spain that the source dates to the late Paleolithic.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 114
+    line_end: 116
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

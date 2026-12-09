@@ -29,6 +29,43 @@ role_in_theme: term_anchor
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 term 为单来源 tentative 记录。
+relations:
+- relation_type: classifies
+  target: ../civilizations/oldowan.md
+  target_type: civilization
+  note: Mode 1 labels the Oldowan stone tool industry in the classification described.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 40
+    line_end: 40
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: classifies
+  target: ../civilizations/acheulean.md
+  target_type: civilization
+  note: Mode 2 labels the Acheulean stone tool industry in the classification described.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 40
+    line_end: 42
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: classifies
+  target: ../civilizations/mousterian.md
+  target_type: civilization
+  note: The classification names the Mousterian tool tradition as Mode 3.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 75
+    line_end: 75
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

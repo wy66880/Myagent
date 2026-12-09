@@ -42,6 +42,18 @@ relations:
   confidence: medium
   relation_source: explicit
   review_status: evidence_backed_relation
+- relation_type: occurs_in_period
+  target: ../terms/neolithic.md
+  target_type: term
+  note: The source records production of polished stone implements during the Neolithic.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 98
+    line_end: 98
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

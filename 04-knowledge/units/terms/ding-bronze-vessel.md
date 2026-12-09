@@ -29,6 +29,19 @@ role_in_theme: term_anchor
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 term 为单来源 tentative 记录。
+relations:
+- relation_type: occurs_in_period
+  target: ../political_entities/shang-dynasty.md
+  target_type: political_entity
+  note: The source describes the ding as a popular bronze vessel form in the Shang context.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 228
+    line_end: 230
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

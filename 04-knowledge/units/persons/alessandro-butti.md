@@ -1,0 +1,51 @@
+---
+title: 亚历山德罗·布蒂
+name_en: Alessandro Butti
+type: person
+sources:
+- citation: 维克多·马格林，《世界设计史》第二卷，第27章《意大利、德国、苏联和葡萄牙》
+  location: L337–L356
+  evidence_ref:
+    doc_id: web-2026-world-history-of-design-v2
+    source_file: 02-sources/web-2026-world-history-of-design-v2/第27章意大利、德国、苏联和葡萄牙.md
+    line_start: 337
+    line_end: 356
+created: '2026-12-09'
+updated: '2026-12-09'
+confidence: medium
+consensus: tentative
+source_count: 1
+last_verified: '2026-12-09'
+review_due: '2027-01-08'
+version: 1
+evidence_status: source_backed
+status: active
+primary_domain: information-visualization-history-and-theory
+topic_memberships: []
+relations: []
+sub_type: person
+tags: []
+---
+
+## 描述
+
+**中文：** 贝尔蒂耶里、书籍学院和内比奥罗铸字厂兼顾历史字体复兴与现代字体开发。
+
+**English:** Alessandro Butti
+
+## 知识主体
+
+- **type**: 人物
+- **审查口径**：A 类（实体名在原文证据行号段内出现；专题核心词命中；非重复）
+- **批量审查日期**：2026-12-09
+
+## 来源语境
+
+- 《世界设计史》第二卷，第27章《意大利、德国、苏联和葡萄牙》，L337–L356。
+- 摄入候选 ch27-cand-135。
+
+## 验证状态
+
+- **证据状态**：source_backed
+- **核对日期**：2026-12-09
+- **核对方式**：实体名在原文证据行号段内机器验证 + 专题边界人工复核

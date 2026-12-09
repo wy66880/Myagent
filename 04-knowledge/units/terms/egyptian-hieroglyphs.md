@@ -42,6 +42,18 @@ relations:
   confidence: medium
   relation_source: explicit
   review_status: evidence_backed_relation
+- relation_type: written_on
+  target: ../terms/papyrus.md
+  target_type: term
+  note: This evidence concerns hieratic, the cursive form of Egyptian hieroglyphic writing used on papyrus scrolls.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 136
+    line_end: 136
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

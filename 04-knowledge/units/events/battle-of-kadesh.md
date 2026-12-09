@@ -29,6 +29,31 @@ role_in_theme: evidence_event
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 event 为单来源 tentative 记录。
+relations:
+- relation_type: uses_equipment
+  target: ../terms/chariot.md
+  target_type: term
+  note: The source says chariots were used in the Battle of Kadesh.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 89
+    line_end: 89
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: has_participant
+  target: ../civilizations/ancient-egypt.md
+  target_type: civilization
+  note: The participating party identified here is ancient Egypt.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 89
+    line_end: 89
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

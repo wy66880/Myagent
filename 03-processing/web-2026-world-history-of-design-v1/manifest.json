@@ -1,0 +1,344 @@
+{
+  "processing_profile": "compact-v4",
+  "doc_id": "web-2026-world-history-of-design-v1",
+  "fingerprint_mode": "text_crlf_to_lf_v1",
+  "source_assets": [
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/1目录.md",
+      "sha256": "sha256:ebbff97841138d197e4b276bcf0708c10dd176c5493b0ff86252636a1a667485",
+      "original_bytes_sha256": "sha256:ccd14430290e0a2b58aa34774efa2a157a1b914276af575ebca43099cde76d94",
+      "original_path": "E:\\设计史论文件夹\\1目录.md",
+      "role": "front_matter",
+      "language": "zh",
+      "line_count": 68,
+      "semantic_review": "pending"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/2主编序作者序.md",
+      "sha256": "sha256:b5c1658d0541a1834b5afffb50aad148dc0e8621f7d24e9100946ebb0228589c",
+      "original_bytes_sha256": "sha256:6cc300fe2ba6704ea59b9cd204fdd1ac8fdfc2861a5c8e6e3f29393fcde757b8",
+      "original_path": "E:\\设计史论文件夹\\2主编序作者序.md",
+      "role": "front_matter",
+      "language": "zh",
+      "line_count": 303,
+      "semantic_review": "pending"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/3总论.md",
+      "sha256": "sha256:f5303ffb2ffded7d7aef6017c55ca1a6db627b7f2a20fea8eb2c7aee68000186",
+      "original_bytes_sha256": "sha256:c48a950d124da233145d7dab559976991c998183ad83a0f265f30ed337969f35",
+      "original_path": "E:\\设计史论文件夹\\3总论.md",
+      "role": "front_matter",
+      "language": "zh",
+      "line_count": 474,
+      "semantic_review": "pending"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/4个人附记.md",
+      "sha256": "sha256:b3a17cc69b8f9a156acb54d8873d9b2ddf18fcbcba286efbc44f008794a479d6",
+      "original_bytes_sha256": "sha256:667bf0a4310b3dba40d6364c2e158dbfc003436676651a348d16f1ddcbdadd03",
+      "original_path": "E:\\设计史论文件夹\\4个人附记.md",
+      "role": "front_matter",
+      "language": "zh",
+      "line_count": 378,
+      "semantic_review": "pending"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/5第1章史前时代.md",
+      "sha256": "sha256:ac0c7a54711eb145aeacab29074b2bcc030ee9de9f499261800f5fb289f42923",
+      "original_bytes_sha256": "sha256:ac0c7a54711eb145aeacab29074b2bcc030ee9de9f499261800f5fb289f42923",
+      "original_path": "E:\\设计史论文件夹\\5第1章史前时代.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 114,
+      "semantic_review": "pending",
+      "chapter": 1,
+      "related_source_doc_id": "web-2026-prehistory-ch1",
+      "version_note": "Alternate transcription. Existing evidence offsets refer to the earlier asset."
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/6第2章早期文明.md",
+      "sha256": "sha256:49f8c1ed051e4b5f46a87b5dfdb43074b9be5c60900c2e63053cecc99c035d49",
+      "original_bytes_sha256": "sha256:1beecab91dbea4c992a131766f8c24e7595d5b1ea91e518f89c6dda87db0a4d0",
+      "original_path": "E:\\设计史论文件夹\\6第2章早期文明.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 278,
+      "semantic_review": "pending",
+      "chapter": 2,
+      "related_source_doc_id": "web-2026-early-civilization-ch2",
+      "version_note": "Alternate transcription. Existing evidence offsets refer to the earlier asset."
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第3章 古典时期和早期拜占庭.md",
+      "sha256": "sha256:cfa5c86df79fbfdd5733e458f63e993a7bffccde1513228eeb2671e0409916f2",
+      "original_bytes_sha256": "sha256:53b5ce77437c8b3f8c8ba32f5cf097e229483b0ffd011fb3e69330082ea95c9b",
+      "original_path": "E:\\设计史论文件夹\\第3章 古典时期和早期拜占庭.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 182,
+      "semantic_review": "accepted_with_findings",
+      "chapter": 3,
+      "processing_package": "03-processing/web-2026-world-history-of-design-v1"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第4章 中世纪欧洲和伊斯兰世界.md",
+      "sha256": "sha256:98140ee12e248cedc7c9848ead7b1a52a2bbf55f8047d84b4222b298916453e7",
+      "original_bytes_sha256": "sha256:ed0d26256ef9ed4f9e2f58345ecc7b4517a6082e774c768118343cf39acbbff0",
+      "original_path": "E:\\设计史论文件夹\\第4章 中世纪欧洲和伊斯兰世界.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 247,
+      "semantic_review": "accepted_with_findings",
+      "chapter": 4,
+      "processing_package": "03-processing/web-2026-world-history-of-design-v1"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第5章亚洲、非洲和美洲.md",
+      "sha256": "sha256:54b0bf8830069ba5e57bbf1969081111cb39971e3f2c7d0b32eb6860bad7ff54",
+      "original_bytes_sha256": "sha256:f7b88ef0767dc8b71b8a84284069878a883e7d1b4aa7517a05e212e471a40046",
+      "original_path": "E:\\设计史论文件夹\\第5章亚洲、非洲和美洲.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 269,
+      "semantic_review": "accepted_with_findings",
+      "chapter": 5,
+      "processing_package": "03-processing/web-2026-world-history-of-design-v1"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第6章 欧洲文艺复兴与奥斯曼帝国.md",
+      "sha256": "sha256:f610defc478a1b9bf22004178c54443fa4c6393bef1e46b76c4eb24a358de497",
+      "original_bytes_sha256": "sha256:e13538a3fa843bad2ff28d13386bfff20e29eff22fa2b6b14fae786984d717d0",
+      "original_path": "E:\\设计史论文件夹\\第6章 欧洲文艺复兴与奥斯曼帝国.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 748,
+      "semantic_review": "accepted_with_findings",
+      "chapter": 6,
+      "processing_package": "03-processing/web-2026-world-history-of-design-v1"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第7章文化的交汇.md",
+      "sha256": "sha256:043850be4d991904f0ce80c12a036c2d53d1fb8248f4f87371d858b878996477",
+      "original_bytes_sha256": "sha256:e362f683a15b5bf44fa8da0b0c44129968e8715c4131c23842197eca17a1df75",
+      "original_path": "E:\\设计史论文件夹\\第7章文化的交汇.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 572,
+      "semantic_review": "accepted_with_findings",
+      "chapter": 7,
+      "processing_package": "03-processing/web-2026-world-history-of-design-v1"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第8章 欧洲与美国的工业革命.md",
+      "sha256": "sha256:9e9282e5260157481ed2ec9f287590a79791ae4e35d27fd7cdbb41298cc3ec6e",
+      "original_bytes_sha256": "sha256:d8631641f7ba0a945b2435aca915dc4110f432ce7410a1a5f39a41cf14363d96",
+      "original_path": "E:\\设计史论文件夹\\第8章 欧洲与美国的工业革命.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 786,
+      "semantic_review": "accepted_with_findings",
+      "chapter": 8,
+      "processing_package": "03-processing/web-2026-world-history-of-design-v1"
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第9章博览会时代：英国.md",
+      "sha256": "sha256:b19fbda44d46d946ebec6322b3af736025553638423811345ab41f66df8ba1e6",
+      "original_bytes_sha256": "sha256:77c932f48878bb54f750f9e249e067fbff61ea8afba908235a058e8ca87eaf3e",
+      "original_path": "E:\\设计史论文件夹\\第9章博览会时代：英国.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 333,
+      "semantic_review": "pending",
+      "chapter": 9
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第10章手工艺理想与艺术运动：英国及其他地区.md",
+      "sha256": "sha256:6d7f2269a4a81855c6750910eafa8bb5340c0abbe309f3d7b58571a707cd702b",
+      "original_bytes_sha256": "sha256:4c6fb9f594d4b7a3637acaa840e120801e44bc250ea4e0184fcc96e98b96a143",
+      "original_path": "E:\\设计史论文件夹\\第10章手工艺理想与艺术运动：英国及其他地区.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 433,
+      "semantic_review": "pending",
+      "chapter": 10
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第11章 博览会时代：英国之外的欧洲.md",
+      "sha256": "sha256:db68b459e989dd9c6302386521390a26dd41232ca155fbe2bda29b832ddb2757",
+      "original_bytes_sha256": "sha256:08bec122778726cc9cc459ec50fdaeb3a618499b725109dbb8aa9b2c5a263389",
+      "original_path": "E:\\设计史论文件夹\\第11章 博览会时代：英国之外的欧洲.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 444,
+      "semantic_review": "pending",
+      "chapter": 11
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第12章 新艺术和装饰的冲动.md",
+      "sha256": "sha256:5e9207f78fd014cc1df9f02140df7dd45c92a772f02e212eeab262a4a3b6dce4",
+      "original_bytes_sha256": "sha256:6a78a52649144eebc629084c0e907ab6c5675216803193d01a0f00e6f0775104",
+      "original_path": "E:\\设计史论文件夹\\第12章 新艺术和装饰的冲动.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 730,
+      "semantic_review": "pending",
+      "chapter": 12
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第13章美国.md",
+      "sha256": "sha256:a208728f2af4a0330018d99a679c7f7984e02698defa8c0a4e0a3fc4ab96260a",
+      "original_bytes_sha256": "sha256:eae74727fa7e9816f76583fe32d51fcf4b8cb0cd06f0544e4483af80bb5a241e",
+      "original_path": "E:\\设计史论文件夹\\第13章美国.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 1058,
+      "semantic_review": "pending",
+      "chapter": 13
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第14章 加拿大、澳大利亚和新西兰.md",
+      "sha256": "sha256:0daa2e3e3a2aabe0e9b9fade244d1b669a40ea757b52f6f90e5ce8d74d57fb4f",
+      "original_bytes_sha256": "sha256:b3b7abb68bc43296d5aaee82734617802fd9c69bff5951af397293eb91a2daf8",
+      "original_path": "E:\\设计史论文件夹\\第14章 加拿大、澳大利亚和新西兰.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 503,
+      "semantic_review": "pending",
+      "chapter": 14
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第15章其他各个地区的初步工业化.md",
+      "sha256": "sha256:bdde614b5cf6dcf77da88825f31408c477cb8c8ece33e8807ef4056e30ef6790",
+      "original_bytes_sha256": "sha256:f193ea702a83fded60d3a70ff275182a9585febc8e6531af7d5d7f817f15d354",
+      "original_path": "E:\\设计史论文件夹\\第15章其他各个地区的初步工业化.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 656,
+      "semantic_review": "pending",
+      "chapter": 15
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第16章亚非地区及前工业化国家.md",
+      "sha256": "sha256:8202f6fd9b13b142be76d2603277ae0126f00c9051fa10bba76204bcef961bc0",
+      "original_bytes_sha256": "sha256:b20c0d39d73ceba973cafac94de3aaa7d2a35216fa362f39a7d5674a3a442b09",
+      "original_path": "E:\\设计史论文件夹\\第16章亚非地区及前工业化国家.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 326,
+      "semantic_review": "pending",
+      "chapter": 16
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第17章 欧美现代设计.md",
+      "sha256": "sha256:e6e9ecb19e75f75482f549901a6981aab6c2b5e9f1e4bc82a0f73a3df1754710",
+      "original_bytes_sha256": "sha256:f3cee27cd8e0f550085b3c804a533c33d05fc6fc647ae5021c3ae500a9b71d35",
+      "original_path": "E:\\设计史论文件夹\\第17章 欧美现代设计.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 827,
+      "semantic_review": "pending",
+      "chapter": 17
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第18章 先锋派的艺术与文学.md",
+      "sha256": "sha256:8a60e8c1a8ddaf134559cb22c82d58b407b5e16441c6e026a3f780cf07847547",
+      "original_bytes_sha256": "sha256:e6f5c89852c1c9501aa0bec8dcf83ce881a66033280a983b56b8ad40f7eaf37f",
+      "original_path": "E:\\设计史论文件夹\\第18章 先锋派的艺术与文学.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 630,
+      "semantic_review": "pending",
+      "chapter": 18
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/第19章第一次世界大战.md",
+      "sha256": "sha256:3064decca23f2723dea986ef4b8d11e1c7fe1608abec6f92e91e529ed7897a4b",
+      "original_bytes_sha256": "sha256:d215fde121f0eae3d3b89f1a756a3f311ad50b33e06431dcd52e9cbff8606d87",
+      "original_path": "E:\\设计史论文件夹\\第19章第一次世界大战.md",
+      "role": "primary_text",
+      "language": "zh",
+      "line_count": 125,
+      "semantic_review": "pending",
+      "chapter": 19
+    },
+    {
+      "path": "02-sources/web-2026-world-history-of-design-v1/译后记.md",
+      "sha256": "sha256:a679262cc11bb552b42a1d769616c9649eb3a7c8c191957744e10b5af33239de",
+      "original_bytes_sha256": "sha256:4f92ebd0c7fd84a4d861b472d0ee786564345b1aec835820e3f463aa8e73c2de",
+      "original_path": "E:\\设计史论文件夹\\译后记.md",
+      "role": "translator_afterword",
+      "language": "zh",
+      "line_count": 27,
+      "semantic_review": "pending"
+    }
+  ],
+  "input_fingerprint": "sha256:f9531131d01a6e6af8e16f23ffa3e366ea42b2f8a5f05a34e8e1e47dec0f2e12",
+  "status": "completed",
+  "processing_scope": {
+    "mode": "full_asset",
+    "assets": [
+      "02-sources/web-2026-world-history-of-design-v1/第3章 古典时期和早期拜占庭.md",
+      "02-sources/web-2026-world-history-of-design-v1/第4章 中世纪欧洲和伊斯兰世界.md",
+      "02-sources/web-2026-world-history-of-design-v1/第5章亚洲、非洲和美洲.md",
+      "02-sources/web-2026-world-history-of-design-v1/第6章 欧洲文艺复兴与奥斯曼帝国.md",
+      "02-sources/web-2026-world-history-of-design-v1/第7章文化的交汇.md",
+      "02-sources/web-2026-world-history-of-design-v1/第8章 欧洲与美国的工业革命.md",
+      "02-sources/web-2026-world-history-of-design-v1/第9章博览会时代：英国.md",
+      "02-sources/web-2026-world-history-of-design-v1/第10章手工艺理想与艺术运动：英国及其他地区.md",
+      "02-sources/web-2026-world-history-of-design-v1/第11章 博览会时代：英国之外的欧洲.md",
+      "02-sources/web-2026-world-history-of-design-v1/第12章 新艺术和装饰的冲动.md",
+      "02-sources/web-2026-world-history-of-design-v1/第13章美国.md",
+      "02-sources/web-2026-world-history-of-design-v1/第14章 加拿大、澳大利亚和新西兰.md",
+      "02-sources/web-2026-world-history-of-design-v1/第15章其他各个地区的初步工业化.md",
+      "02-sources/web-2026-world-history-of-design-v1/第16章亚非地区及前工业化国家.md",
+      "02-sources/web-2026-world-history-of-design-v1/第17章 欧美现代设计.md",
+      "02-sources/web-2026-world-history-of-design-v1/第18章 先锋派的艺术与文学.md",
+      "02-sources/web-2026-world-history-of-design-v1/第19章第一次世界大战.md",
+      "02-sources/web-2026-world-history-of-design-v1/1目录.md",
+      "02-sources/web-2026-world-history-of-design-v1/2主编序作者序.md",
+      "02-sources/web-2026-world-history-of-design-v1/3总论.md",
+      "02-sources/web-2026-world-history-of-design-v1/4个人附记.md",
+      "02-sources/web-2026-world-history-of-design-v1/5第1章史前时代.md",
+      "02-sources/web-2026-world-history-of-design-v1/6第2章早期文明.md",
+      "02-sources/web-2026-world-history-of-design-v1/译后记.md"
+    ]
+  },
+  "coverage": {
+    "source_blocks_total": 750,
+    "source_blocks_reviewed": 750,
+    "unread_blocks": 0,
+    "blocks_without_candidate_review": 0,
+    "scope_assets_total": 24,
+    "scope_assets_reviewed": 24,
+    "scope_lines_total": 10511,
+    "scope_lines_reviewed": 10511
+  },
+  "candidate_counts": {
+    "total": 2956,
+    "by_state": {
+      "ready_for_review": 2802,
+      "needs_evidence": 154
+    },
+    "by_candidate_type": {
+      "unit": 2422,
+      "claim": 522,
+      "relation": 12
+    }
+  },
+  "output_hashes": {
+    "source-map.jsonl": "sha256:3e7389d9bb9aa35c1014090a52db6e7ac9d02f4f2aa54fb6057c82f7e0e34ff3",
+    "semantic-units.jsonl": "sha256:b56ef25ed06811093bba0c382bab288cf2bd4c949b91ba424f552dd782858de2",
+    "candidate-ledger.jsonl": "sha256:6b8e648556ea1e9135995a549d73635cc36f52484ce3e767a2bf52a67f4931b6",
+    "summary.md": "sha256:9a53051ddffe4338fb537cfe7036dd9d88eac2f39fcd6b49445e4afae88eaaff"
+  },
+  "semantic_acceptance": {
+    "reread_status": "accepted_with_findings",
+    "reviewer_kind": "agent",
+    "reviewer_id": "Codex",
+    "reviewed_at": "2026-12-04T16:24:41+08:00",
+    "source_version": "sha256:f9531131d01a6e6af8e16f23ffa3e366ea42b2f8a5f05a34e8e1e47dec0f2e12",
+    "omission_count": 0,
+    "acceptance_boundary": "本批仅验收第3章 Markdown 正文、图注、版权行与书目。图片文件与外部事实校核在范围外。保留章首年代转写、查士丁尼铭文纪元、波特兰花瓶年代分歧、拜占庭段落截断及未核书目。候选待审。 本批验收第4章 Markdown 正文、图注、版权行与书目。图片文件和外部事实核验在范围外。保留第4.07图注错位疑点、断行、时祷书不同制作阶段以及加扎利著作年代冲突。 本批验收第5章 Markdown 正文、图注、版权行与书目。含第5.04、5.05图注粘连、北美段落与书目交错、年代和归属疑点。图片文件及外部事实核验在范围外。候选待审。 第6章 Markdown 全章语义摄入，包含正文、图注及书目。图版识别残片按来源保留；正文中断、异译、年代或归属疑点已标注。候选待审。 第7章 Markdown 全章语义摄入，包含正文、图注、图版文字与书目。跨页续接、日期差异、术语异译及传播推断已标注。候选待审。 第8章 Markdown 全章语义摄入，覆盖正文、图注、样张识别文字和文献。跨页续句、版本日期、工艺首创及影响关系已标注，候选待审。 第9章 Markdown 全章语义摄入，涵盖正文、图注、报纸及广告图版文字和书目。正文跨页续接、参考文献中的正文及出处疑点已标注，候选待审。 第10章 Markdown 全章整理，包含正文、图注、印刷图版识别文字和书目。断句、日期分歧、部分归属和影响关系已作标注，候选待审。 第11章全章整理，覆盖正文、图注、广告识别文字及书目。已标出跨页续接、译名、年代和历史影响的待核事项。候选待审。 第12章全章整理，涵盖各地区的新艺术实践、图版和文字样张、参考文献。保留断句、异译、归属和风格影响等核验线索。 第13章全章整理，覆盖正文、展品图注、识别图版及书目。已标注跨页续接、展会称谓、优先权及影响推断。 第14章全章整理，覆盖正文、图注、期刊和广告图版文字及书目。保留跨页续接、年代和首创归属待核线索。 第15章全章整理，覆盖正文、图注、图版识别文字及书目。标注跨页续接、人物译名、年代和优先权问题，候选待审。 第16章全章整理，覆盖正文、图注、展览和广告图版文字及书目。记录跨页续接、日期分歧及殖民叙事的来源语境。 第17章全章整理，覆盖正文、插图说明、字体样张识别文字和书目。记录跨页中断、图版归属与待核年代，候选待审。 第18章全章整理，覆盖正文、插图说明、报刊和视觉诗图版识别文字及书目。保留续接、题名异译、版本年代与归属待核线索，候选待审。 第19章覆盖正文、六幅编号图注和书目。记录图注打断的正文、迟接的版权行与彭内尔段落缺尾。标出英国招募海报版本、军用机具型号与服役年代等待证线索。候选等待审核与外部验证。 目录、主编序与作者序、总论、个人附记与卷一导论、译后记均已逐段整理。第1、2章对照已验收的早期转写：第1章规范化文字一致，第2章仅图2.05图注挪位及网址下划线转义差异，均建立本版行号映射并复用旧候选。新候选仍待审核，外部事实与图片文件未另行验证。"
+  }
+}

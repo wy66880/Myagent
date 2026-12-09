@@ -30,6 +30,18 @@ role_in_theme: historical_context
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 political_entity 为单来源 disputed 记录。
+weak_associations:
+- target: ../civilizations/longshan.md
+  reason: disputed_traditional_chronology
+  confidence: low
+  evidence_gap: 传统纪年与考古证据的对应仍待核。
+  label: 传统纪年
+  note: 按原文转述的传统纪年，夏朝与龙山文化的年代有重叠。夏朝的存在性仍有学术争议。
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 220
+    line_end: 220
 ---
 
 ## 描述

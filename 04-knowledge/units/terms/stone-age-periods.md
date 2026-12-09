@@ -42,6 +42,18 @@ relations:
   confidence: medium
   relation_source: explicit
   review_status: evidence_backed_relation
+- relation_type: contains
+  target: ../terms/paleolithic.md
+  target_type: term
+  note: In the source's period scheme the Paleolithic is one of the three subdivisions of the Stone Age.
+  evidence_ref:
+    doc_id: web-2026-prehistory-ch1
+    source_file: 02-sources/web-2026-prehistory-ch1/MinerU_markdown_202611241705552_ee9381dc.md
+    line_start: 83
+    line_end: 83
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

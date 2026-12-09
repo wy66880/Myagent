@@ -29,6 +29,19 @@ role_in_theme: historical_context
 topic_memberships: []
 hierarchy_scope_note: >-
   C.1 仅作临时主主题代码；Theme/Topic 未 materialize，完整层级审查属研究债务。该 civilization 为单来源 tentative 记录。
+relations:
+- relation_type: overlaps_in_time
+  target: ../political_entities/shang-dynasty.md
+  target_type: political_entity
+  note: 'The approximate spans given in this source intersect at c. 1600-1500 BCE: Erlitou c. 2000-1500 BCE and Shang c. 1600-1046 BCE. This is an interval comparison.'
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 222
+    line_end: 228
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述

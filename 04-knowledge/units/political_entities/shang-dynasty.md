@@ -42,6 +42,42 @@ relations:
   confidence: medium
   relation_source: explicit
   review_status: evidence_backed_relation
+- relation_type: uses_equipment
+  target: ../terms/plow.md
+  target_type: term
+  note: The source describes stone plows used for cultivation in the Shang section.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 228
+    line_end: 230
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: uses_equipment
+  target: ../terms/chariot.md
+  target_type: term
+  note: The source describes bronze fittings for chariots in the Shang context.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 228
+    line_end: 230
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
+- relation_type: uses_script
+  target: ../terms/oracle-bone-script.md
+  target_type: term
+  note: The source describes the use of oracle bone script for divination in the Shang period.
+  evidence_ref:
+    doc_id: web-2026-early-civilization-ch2
+    source_file: 02-sources/web-2026-early-civilization-ch2/MinerU_markdown_202611251519326_412f7187.md
+    line_start: 252
+    line_end: 252
+  confidence: medium
+  relation_source: explicit
+  review_status: evidence_backed_relation
 ---
 
 ## 描述
